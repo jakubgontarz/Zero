@@ -1,0 +1,11 @@
+import { BUILTINS, CATEGORY_ORDER, CONSTANTS } from '../src/core/Builtins.ts';
+let out = '# Funkcje wbudowane\n\n_Plik generowany z rejestru `BUILTINS` (`src/core/Builtins.ts`) poleceniem `npm run docs:functions` – nie edytuj go ręcznie._\n\nNazwa przed nawiasem to wywołanie funkcji: `sin(x)`, `max(a, b, c)`. Funkcje użytkownika (`f(x) := …`) i zmienne o tej samej nazwie mają pierwszeństwo przed wbudowanymi. Kąty w radianach (`30·deg` = 30°). Silnię zapisujemy wykrzyknikiem (`n!`, także `(a+b)!`). Funkcje liczbowe działają też na macierzach (element po elemencie). Funkcje elementarne (trygonometryczne, hiperboliczne, `exp`, `ln`, `log`, `sqrt`) przyjmują też liczby zespolone, a poza dziedziną rzeczywistą dają wynik zespolony (`asin(2)`, `ln(−1)`). Argumenty trygonometryczne, wykładnicze i logarytmiczne muszą być bez jednostki; `abs`, `max`, `min`, `sum`, `mean`, `sqrt`, `mod`, `lsolve` itd. zachowują jednostki. Lista jest też w programie: **Pomoc › Funkcje wbudowane…**\n';
+for (const cat of CATEGORY_ORDER) {
+  out += `\n### ${cat}\n\n| Zapis | Opis |\n|---|---|\n`;
+  for (const [n, b] of Object.entries(BUILTINS)) if (b.cat === cat) out += `| \`${b.sig.replace(/\|/g,'\\|')}\` | ${b.doc.replace(/\|/g,'\\|')} |\n`;
+}
+out += '\n### Stałe\n\n| Nazwa | Znaczenie |\n|---|---|\n';
+for (const [n, c] of Object.entries(CONSTANTS)) out += `| \`${n}\` | ${c.doc} |\n`;
+out += '\nUwagi: `polyroots` zwraca wszystkie pierwiastki (także zespolone); `max`, `min`, `median`, `stdev`, `var`, `prod`, `sort`, `mod`, `floor`, `round`, `rank`, `rref`, `root` wymagają liczb rzeczywistych; `eigenvals`/`eigenvecs` działają dla macierzy symetrycznych, niesymetrycznych i zespolonych (wartości malejąco; wektory długości 1 z dodatnią pierwszą niezerową składową – jak w Mathcadzie); `root(f(x), x)` wymaga wartości początkowej zmiennej (`x := 1`), a `root(f(x), x, a, b)` szuka w przedziale; `root(z, n)` to pierwiastek n-tego stopnia. Tolerancja `TOL` nie jest używana – wyniki `root` są liczone z dużą dokładnością. Nazwa wbudowana nie może być użyta jako zmienna przed nawiasem (np. `min(…)`), ale `min` bez nawiasu nadal oznacza minuty.\n';
+console.log(out);
+const n = Object.keys(BUILTINS).length; console.error('funkcji:', n); void n;

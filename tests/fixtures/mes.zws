@@ -1,0 +1,7014 @@
+{
+  "format": "zero-worksheet",
+  "version": 1,
+  "page": {
+    "width": 794,
+    "height": 1123
+  },
+  "options": {
+    "precision": 3,
+    "fontSize": 18
+  },
+  "regions": [
+    {
+      "id": "r1fomz",
+      "kind": "math",
+      "x": 40,
+      "y": 20,
+      "body": [
+        {
+          "id": "n10uv",
+          "t": "ch",
+          "c": "O"
+        },
+        {
+          "id": "n2er7",
+          "t": "ch",
+          "c": "R"
+        },
+        {
+          "id": "n3y8b",
+          "t": "ch",
+          "c": "I"
+        },
+        {
+          "id": "n45yq",
+          "t": "ch",
+          "c": "G"
+        },
+        {
+          "id": "n531o",
+          "t": "ch",
+          "c": "I"
+        },
+        {
+          "id": "n6hbb",
+          "t": "ch",
+          "c": "N"
+        },
+        {
+          "id": "n7qal",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n8isu",
+          "t": "ch",
+          "c": "1"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r1oppk",
+      "kind": "math",
+      "x": 40,
+      "y": 60,
+      "body": [
+        {
+          "id": "n95m6",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "naode",
+          "t": "ch",
+          "c": "e"
+        },
+        {
+          "id": "nbfhi",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nc2yi",
+          "t": "ch",
+          "c": "5"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r1w0mi",
+      "kind": "math",
+      "x": 180,
+      "y": 60,
+      "body": [
+        {
+          "id": "nd17w",
+          "t": "ch",
+          "c": "e"
+        },
+        {
+          "id": "nec02",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nfscj",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "ngg13",
+          "t": "ch",
+          "c": ".."
+        },
+        {
+          "id": "nhfkn",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "ni9uz",
+          "t": "ch",
+          "c": "e"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r23xwl",
+      "kind": "math",
+      "x": 40,
+      "y": 140,
+      "body": [
+        {
+          "id": "njits",
+          "t": "ch",
+          "c": "X"
+        },
+        {
+          "id": "nkmyp",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "np60h",
+          "t": "mat",
+          "r": 4,
+          "c": 1,
+          "s": [
+            [
+              {
+                "id": "nly2a",
+                "t": "ch",
+                "c": "0"
+              }
+            ],
+            [
+              {
+                "id": "nm7sl",
+                "t": "ch",
+                "c": "0"
+              }
+            ],
+            [
+              {
+                "id": "nnzee",
+                "t": "ch",
+                "c": "2"
+              }
+            ],
+            [
+              {
+                "id": "no44t",
+                "t": "ch",
+                "c": "5"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nqtk6",
+          "t": "ch",
+          "c": "m"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r2cs8l",
+      "kind": "math",
+      "x": 180,
+      "y": 140,
+      "body": [
+        {
+          "id": "nrhil",
+          "t": "ch",
+          "c": "Y"
+        },
+        {
+          "id": "nslk1",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nzeqa",
+          "t": "mat",
+          "r": 4,
+          "c": 1,
+          "s": [
+            [
+              {
+                "id": "ntytz",
+                "t": "ch",
+                "c": "0"
+              }
+            ],
+            [
+              {
+                "id": "nukqb",
+                "t": "ch",
+                "c": "3"
+              }
+            ],
+            [
+              {
+                "id": "nv8w2",
+                "t": "ch",
+                "c": "0"
+              },
+              {
+                "id": "nwdrp",
+                "t": "ch",
+                "c": "."
+              },
+              {
+                "id": "nx40b",
+                "t": "ch",
+                "c": "8"
+              }
+            ],
+            [
+              {
+                "id": "nyi14",
+                "t": "ch",
+                "c": "2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "n10iq8",
+          "t": "ch",
+          "c": "m"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r2o5ky",
+      "kind": "math",
+      "x": 20,
+      "y": 280,
+      "body": [
+        {
+          "id": "n11dus",
+          "t": "ch",
+          "c": "W"
+        },
+        {
+          "id": "n120ft",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "n139g7",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n19eey",
+          "t": "mat",
+          "r": 5,
+          "c": 1,
+          "s": [
+            [
+              {
+                "id": "n145vf",
+                "t": "ch",
+                "c": "1"
+              }
+            ],
+            [
+              {
+                "id": "n153vs",
+                "t": "ch",
+                "c": "1"
+              }
+            ],
+            [
+              {
+                "id": "n16yhc",
+                "t": "ch",
+                "c": "3"
+              }
+            ],
+            [
+              {
+                "id": "n17fi1",
+                "t": "ch",
+                "c": "2"
+              }
+            ],
+            [
+              {
+                "id": "n18c0d",
+                "t": "ch",
+                "c": "2"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r379oa",
+      "kind": "math",
+      "x": 180,
+      "y": 280,
+      "body": [
+        {
+          "id": "n1a83c",
+          "t": "ch",
+          "c": "W"
+        },
+        {
+          "id": "n1bhee",
+          "t": "ch",
+          "c": "k"
+        },
+        {
+          "id": "n1cywr",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n1isu4",
+          "t": "mat",
+          "r": 5,
+          "c": 1,
+          "s": [
+            [
+              {
+                "id": "n1duri",
+                "t": "ch",
+                "c": "2"
+              }
+            ],
+            [
+              {
+                "id": "n1ey1w",
+                "t": "ch",
+                "c": "3"
+              }
+            ],
+            [
+              {
+                "id": "n1f9cb",
+                "t": "ch",
+                "c": "4"
+              }
+            ],
+            [
+              {
+                "id": "n1gm1u",
+                "t": "ch",
+                "c": "3"
+              }
+            ],
+            [
+              {
+                "id": "n1h0to",
+                "t": "ch",
+                "c": "4"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r3ksgv",
+      "kind": "math",
+      "x": 20,
+      "y": 400,
+      "body": [
+        {
+          "id": "n1jir2",
+          "t": "ch",
+          "c": "E"
+        },
+        {
+          "id": "n1k43g",
+          "t": "ch",
+          "c": "x"
+        },
+        {
+          "id": "n1mphi",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "n1lv5s",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "n1nd6e",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n20pio",
+          "t": "mat",
+          "r": 2,
+          "c": 1,
+          "s": [
+            [
+              {
+                "id": "n1ojmy",
+                "t": "ch",
+                "c": "X"
+              },
+              {
+                "id": "n1t0sf",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n1p5vg",
+                      "t": "ch",
+                      "c": "W"
+                    },
+                    {
+                      "id": "n1qdg2",
+                      "t": "ch",
+                      "c": "p"
+                    },
+                    {
+                      "id": "n1s4fp",
+                      "t": "idx",
+                      "s": [
+                        [
+                          {
+                            "id": "n1rn4d",
+                            "t": "ch",
+                            "c": "e"
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              {
+                "id": "n1uzoh",
+                "t": "ch",
+                "c": "X"
+              },
+              {
+                "id": "n1zjee",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n1vvm8",
+                      "t": "ch",
+                      "c": "W"
+                    },
+                    {
+                      "id": "n1wp7z",
+                      "t": "ch",
+                      "c": "k"
+                    },
+                    {
+                      "id": "n1y8m1",
+                      "t": "idx",
+                      "s": [
+                        [
+                          {
+                            "id": "n1xjer",
+                            "t": "ch",
+                            "c": "e"
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r47t3l",
+      "kind": "math",
+      "x": 200,
+      "y": 400,
+      "body": [
+        {
+          "id": "n213jn",
+          "t": "ch",
+          "c": "E"
+        },
+        {
+          "id": "n22qvz",
+          "t": "ch",
+          "c": "y"
+        },
+        {
+          "id": "n24d9v",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "n23b9k",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "n25guf",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n2ic9y",
+          "t": "mat",
+          "r": 2,
+          "c": 1,
+          "s": [
+            [
+              {
+                "id": "n26v9u",
+                "t": "ch",
+                "c": "Y"
+              },
+              {
+                "id": "n2b96y",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n275rg",
+                      "t": "ch",
+                      "c": "W"
+                    },
+                    {
+                      "id": "n288iy",
+                      "t": "ch",
+                      "c": "p"
+                    },
+                    {
+                      "id": "n2a399",
+                      "t": "idx",
+                      "s": [
+                        [
+                          {
+                            "id": "n299ll",
+                            "t": "ch",
+                            "c": "e"
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              {
+                "id": "n2ckv2",
+                "t": "ch",
+                "c": "Y"
+              },
+              {
+                "id": "n2hpa8",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n2dsav",
+                      "t": "ch",
+                      "c": "W"
+                    },
+                    {
+                      "id": "n2eur7",
+                      "t": "ch",
+                      "c": "k"
+                    },
+                    {
+                      "id": "n2gwhk",
+                      "t": "idx",
+                      "s": [
+                        [
+                          {
+                            "id": "n2fkiz",
+                            "t": "ch",
+                            "c": "e"
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r4rw79",
+      "kind": "math",
+      "x": 40,
+      "y": 480,
+      "body": [
+        {
+          "id": "n2jlh7",
+          "t": "ch",
+          "c": "A"
+        },
+        {
+          "id": "n2k5yv",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "n2ldnj",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n2mtks",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "n2n231",
+          "t": "ch",
+          "c": "2"
+        },
+        {
+          "id": "n2o6ha",
+          "t": "ch",
+          "c": "."
+        },
+        {
+          "id": "n2p2vf",
+          "t": "ch",
+          "c": "6"
+        },
+        {
+          "id": "n2qx54",
+          "t": "ch",
+          "c": "c"
+        },
+        {
+          "id": "n2rnr7",
+          "t": "ch",
+          "c": "m"
+        },
+        {
+          "id": "n2tdso",
+          "t": "sup",
+          "s": [
+            [
+              {
+                "id": "n2s9ss",
+                "t": "ch",
+                "c": "2"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r53nfi",
+      "kind": "math",
+      "x": 240,
+      "y": 480,
+      "body": [
+        {
+          "id": "n2uny0",
+          "t": "ch",
+          "c": "A"
+        },
+        {
+          "id": "n2vt7n",
+          "t": "ch",
+          "c": "2"
+        },
+        {
+          "id": "n2w275",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n2xusq",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "n2y538",
+          "t": "ch",
+          "c": "7"
+        },
+        {
+          "id": "n2zjdk",
+          "t": "ch",
+          "c": "."
+        },
+        {
+          "id": "n30bzl",
+          "t": "ch",
+          "c": "4"
+        },
+        {
+          "id": "n313u8",
+          "t": "ch",
+          "c": "c"
+        },
+        {
+          "id": "n328hl",
+          "t": "ch",
+          "c": "m"
+        },
+        {
+          "id": "n34dwu",
+          "t": "sup",
+          "s": [
+            [
+              {
+                "id": "n336bg",
+                "t": "ch",
+                "c": "2"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r5gfou",
+      "kind": "math",
+      "x": 400,
+      "y": 480,
+      "body": [
+        {
+          "id": "n35qzr",
+          "t": "ch",
+          "c": "A"
+        },
+        {
+          "id": "n36q9i",
+          "t": "ch",
+          "c": "3"
+        },
+        {
+          "id": "n37taz",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n38oj7",
+          "t": "ch",
+          "c": "5"
+        },
+        {
+          "id": "n39wlg",
+          "t": "ch",
+          "c": "."
+        },
+        {
+          "id": "n3av4b",
+          "t": "ch",
+          "c": "5"
+        },
+        {
+          "id": "n3b48d",
+          "t": "ch",
+          "c": "9"
+        },
+        {
+          "id": "n3cqf6",
+          "t": "ch",
+          "c": "c"
+        },
+        {
+          "id": "n3dhos",
+          "t": "ch",
+          "c": "m"
+        },
+        {
+          "id": "n3fr89",
+          "t": "sup",
+          "s": [
+            [
+              {
+                "id": "n3e34r",
+                "t": "ch",
+                "c": "2"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r5sya2",
+      "kind": "math",
+      "x": 40,
+      "y": 560,
+      "body": [
+        {
+          "id": "n3gy1u",
+          "t": "ch",
+          "c": "A"
+        },
+        {
+          "id": "n3h2tx",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n3sl0q",
+          "t": "mat",
+          "r": 5,
+          "c": 1,
+          "s": [
+            [
+              {
+                "id": "n3in5x",
+                "t": "ch",
+                "c": "A"
+              },
+              {
+                "id": "n3jxtf",
+                "t": "ch",
+                "c": "2"
+              }
+            ],
+            [
+              {
+                "id": "n3ky9x",
+                "t": "ch",
+                "c": "A"
+              },
+              {
+                "id": "n3lnxy",
+                "t": "ch",
+                "c": "1"
+              }
+            ],
+            [
+              {
+                "id": "n3mnue",
+                "t": "ch",
+                "c": "A"
+              },
+              {
+                "id": "n3nof7",
+                "t": "ch",
+                "c": "1"
+              }
+            ],
+            [
+              {
+                "id": "n3oqac",
+                "t": "ch",
+                "c": "A"
+              },
+              {
+                "id": "n3pkee",
+                "t": "ch",
+                "c": "3"
+              }
+            ],
+            [
+              {
+                "id": "n3q9la",
+                "t": "ch",
+                "c": "A"
+              },
+              {
+                "id": "n3rple",
+                "t": "ch",
+                "c": "2"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r6cdoj",
+      "kind": "math",
+      "x": 180,
+      "y": 560,
+      "body": [
+        {
+          "id": "n3t60k",
+          "t": "ch",
+          "c": "E"
+        },
+        {
+          "id": "n3u4jc",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n3vgfx",
+          "t": "ch",
+          "c": "2"
+        },
+        {
+          "id": "n3wjil",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "n3xb25",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "n3ylvd",
+          "t": "ch",
+          "c": "G"
+        },
+        {
+          "id": "n3zr7i",
+          "t": "ch",
+          "c": "P"
+        },
+        {
+          "id": "n40w6c",
+          "t": "ch",
+          "c": "a"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r6s1lo",
+      "kind": "math",
+      "x": 480,
+      "y": 20,
+      "body": [
+        {
+          "id": "n41a1n",
+          "t": "ch",
+          "c": "G"
+        },
+        {
+          "id": "n42ci5",
+          "t": "ch",
+          "c": "P"
+        },
+        {
+          "id": "n43bi9",
+          "t": "ch",
+          "c": "a"
+        },
+        {
+          "id": "n442l6",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n457g7",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "n464zp",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "n47ve1",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "n48nqa",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "n49fa6",
+          "t": "ch",
+          "c": "M"
+        },
+        {
+          "id": "n4a5nt",
+          "t": "ch",
+          "c": "P"
+        },
+        {
+          "id": "n4blte",
+          "t": "ch",
+          "c": "a"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r7ib3m",
+      "kind": "math",
+      "x": 0,
+      "y": 680,
+      "body": [
+        {
+          "id": "n4cavw",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "n4dtdj",
+          "t": "ch",
+          "c": "x"
+        },
+        {
+          "id": "n4fy3w",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "n4ebeh",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "n4gdrr",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n4hv6j",
+          "t": "ch",
+          "c": "X"
+        },
+        {
+          "id": "n4mfqf",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "n4iv8p",
+                "t": "ch",
+                "c": "W"
+              },
+              {
+                "id": "n4jo1q",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "n4lpa7",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n4kd87",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "n4nhdj",
+          "t": "ch",
+          "c": "-"
+        },
+        {
+          "id": "n4opsv",
+          "t": "ch",
+          "c": "X"
+        },
+        {
+          "id": "n4teid",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "n4pxi7",
+                "t": "ch",
+                "c": "W"
+              },
+              {
+                "id": "n4qj43",
+                "t": "ch",
+                "c": "p"
+              },
+              {
+                "id": "n4safs",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n4rqyc",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r8qj7i",
+      "kind": "math",
+      "x": 200,
+      "y": 680,
+      "body": [
+        {
+          "id": "n4uhf2",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "n4vhjx",
+          "t": "ch",
+          "c": "y"
+        },
+        {
+          "id": "n4x9ie",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "n4wvxw",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "n4ywwt",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n4zge3",
+          "t": "ch",
+          "c": "Y"
+        },
+        {
+          "id": "n54f5d",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "n5082y",
+                "t": "ch",
+                "c": "W"
+              },
+              {
+                "id": "n51b9t",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "n5389t",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n521oe",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "n55ip1",
+          "t": "ch",
+          "c": "-"
+        },
+        {
+          "id": "n56jd6",
+          "t": "ch",
+          "c": "Y"
+        },
+        {
+          "id": "n5bxik",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "n57rt9",
+                "t": "ch",
+                "c": "W"
+              },
+              {
+                "id": "n58r5x",
+                "t": "ch",
+                "c": "p"
+              },
+              {
+                "id": "n5ayx3",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n595vs",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "ra31zx",
+      "kind": "math",
+      "x": 400,
+      "y": 680,
+      "body": [
+        {
+          "id": "n5chas",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "n5ewcj",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "n5djve",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "n5furn",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n5ttm7",
+          "t": "sqrt",
+          "s": [
+            [],
+            [
+              {
+                "id": "n5gey2",
+                "t": "ch",
+                "c": "L"
+              },
+              {
+                "id": "n5hdek",
+                "t": "ch",
+                "c": "x"
+              },
+              {
+                "id": "n5j9v6",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n5i89q",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "n5ltlj",
+                "t": "sup",
+                "s": [
+                  [
+                    {
+                      "id": "n5kqw7",
+                      "t": "ch",
+                      "c": "2"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "n5mkpn",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "n5nvro",
+                "t": "ch",
+                "c": "L"
+              },
+              {
+                "id": "n5odat",
+                "t": "ch",
+                "c": "y"
+              },
+              {
+                "id": "n5qlxy",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n5puhz",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "n5siwo",
+                "t": "sup",
+                "s": [
+                  [
+                    {
+                      "id": "n5rl40",
+                      "t": "ch",
+                      "c": "2"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rl7ji1",
+      "kind": "math",
+      "x": 0,
+      "y": 760,
+      "body": [
+        {
+          "id": "n5u15f",
+          "t": "ch",
+          "c": "J"
+        },
+        {
+          "id": "n5wlj1",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "n5vbl5",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "n5xga9",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n685a1",
+          "t": "frac",
+          "s": [
+            [
+              {
+                "id": "n5yuwt",
+                "t": "ch",
+                "c": "E"
+              },
+              {
+                "id": "n5zcyl",
+                "t": "ch",
+                "c": "*"
+              },
+              {
+                "id": "n60fj6",
+                "t": "ch",
+                "c": "A"
+              },
+              {
+                "id": "n628dj",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n61qgm",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              {
+                "id": "n63dnq",
+                "t": "ch",
+                "c": "L"
+              },
+              {
+                "id": "n65b8s",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n644ch",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "n67fnl",
+                "t": "sup",
+                "s": [
+                  [
+                    {
+                      "id": "n66klp",
+                      "t": "ch",
+                      "c": "3"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "n73r21",
+          "t": "mat",
+          "r": 2,
+          "c": 2,
+          "s": [
+            [
+              {
+                "id": "n69039",
+                "t": "ch",
+                "c": "L"
+              },
+              {
+                "id": "n6ab1p",
+                "t": "ch",
+                "c": "x"
+              },
+              {
+                "id": "n6c85y",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n6bcub",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "n6e7bu",
+                "t": "sup",
+                "s": [
+                  [
+                    {
+                      "id": "n6dnx9",
+                      "t": "ch",
+                      "c": "2"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              {
+                "id": "n6f375",
+                "t": "ch",
+                "c": "L"
+              },
+              {
+                "id": "n6guqv",
+                "t": "ch",
+                "c": "x"
+              },
+              {
+                "id": "n6i7hw",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n6hqi8",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "n6jldx",
+                "t": "ch",
+                "c": "*"
+              },
+              {
+                "id": "n6kmon",
+                "t": "ch",
+                "c": "L"
+              },
+              {
+                "id": "n6lr11",
+                "t": "ch",
+                "c": "y"
+              },
+              {
+                "id": "n6n7rx",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n6mx4a",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              {
+                "id": "n6on3y",
+                "t": "ch",
+                "c": "L"
+              },
+              {
+                "id": "n6pmdl",
+                "t": "ch",
+                "c": "x"
+              },
+              {
+                "id": "n6r86j",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n6qxhm",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "n6sibj",
+                "t": "ch",
+                "c": "*"
+              },
+              {
+                "id": "n6tefz",
+                "t": "ch",
+                "c": "L"
+              },
+              {
+                "id": "n6um51",
+                "t": "ch",
+                "c": "y"
+              },
+              {
+                "id": "n6wb4l",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n6v3ck",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              {
+                "id": "n6xwqb",
+                "t": "ch",
+                "c": "L"
+              },
+              {
+                "id": "n6yczu",
+                "t": "ch",
+                "c": "y"
+              },
+              {
+                "id": "n70yct",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n6z5ai",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "n72rbn",
+                "t": "sup",
+                "s": [
+                  [
+                    {
+                      "id": "n71r5e",
+                      "t": "ch",
+                      "c": "2"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rnbvhw",
+      "kind": "math",
+      "x": 280,
+      "y": 760,
+      "body": [
+        {
+          "id": "n74lk6",
+          "t": "ch",
+          "c": "J"
+        },
+        {
+          "id": "n765xt",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "n75kaj",
+                "t": "ch",
+                "c": "5"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": true,
+      "unit": [
+        {
+          "id": "n7aw6w",
+          "t": "frac",
+          "s": [
+            [
+              {
+                "id": "n77d9m",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "n78y6f",
+                "t": "ch",
+                "c": "N"
+              }
+            ],
+            [
+              {
+                "id": "n79orl",
+                "t": "ch",
+                "c": "m"
+              }
+            ]
+          ]
+        }
+      ],
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "raygau",
+      "kind": "math",
+      "x": 0,
+      "y": 840,
+      "body": [
+        {
+          "id": "n7bt7c",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "n7c6y1",
+          "t": "ch",
+          "c": "s"
+        },
+        {
+          "id": "n7ducf",
+          "t": "ch",
+          "c": "s"
+        },
+        {
+          "id": "n7ezl0",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n7fpg2",
+          "t": "ch",
+          "c": "2"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rbizh2",
+      "kind": "math",
+      "x": 100,
+      "y": 840,
+      "body": [
+        {
+          "id": "n7gqaw",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "n7hpu8",
+          "t": "ch",
+          "c": "w"
+        },
+        {
+          "id": "n7izl6",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n7jgxa",
+          "t": "ch",
+          "c": "4"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rbn834",
+      "kind": "math",
+      "x": 200,
+      "y": 840,
+      "body": [
+        {
+          "id": "n7kn4c",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "n7lhpb",
+          "t": "ch",
+          "c": "r"
+        },
+        {
+          "id": "n7m08x",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n7nvup",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "n7om4q",
+          "t": "ch",
+          "c": "s"
+        },
+        {
+          "id": "n7ps95",
+          "t": "ch",
+          "c": "s"
+        },
+        {
+          "id": "n7quu5",
+          "t": "ch",
+          "c": "*"
+        },
+        {
+          "id": "n7rtxc",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "n7sb8j",
+          "t": "ch",
+          "c": "w"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rbykgg",
+      "kind": "math",
+      "x": 0,
+      "y": 880,
+      "body": [
+        {
+          "id": "n7tpmc",
+          "t": "ch",
+          "c": "i"
+        },
+        {
+          "id": "n7u8l0",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n7v5nq",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "n7wk41",
+          "t": "ch",
+          "c": ".."
+        },
+        {
+          "id": "n7xrnm",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "n7y9g0",
+          "t": "ch",
+          "c": "r"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rc59y4",
+      "kind": "math",
+      "x": 120,
+      "y": 880,
+      "body": [
+        {
+          "id": "n7zzs6",
+          "t": "ch",
+          "c": "j"
+        },
+        {
+          "id": "n80yvd",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n817wi",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "n8238f",
+          "t": "ch",
+          "c": ".."
+        },
+        {
+          "id": "n83iz3",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "n84xvn",
+          "t": "ch",
+          "c": "r"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rcikte",
+      "kind": "math",
+      "x": 20,
+      "y": 940,
+      "body": [],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rd3hri",
+      "kind": "math",
+      "x": 0,
+      "y": 940,
+      "body": [
+        {
+          "id": "n85isv",
+          "t": "ch",
+          "c": "K"
+        },
+        {
+          "id": "n86t61",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "n8aurq",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "n87o2p",
+                "t": "ch",
+                "c": "i"
+              },
+              {
+                "id": "n88tc3",
+                "t": "ch",
+                "c": ","
+              },
+              {
+                "id": "n89mn9",
+                "t": "ch",
+                "c": "j"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "n8b5jp",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n8cs30",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "n8gpzz",
+          "t": "frac",
+          "s": [
+            [
+              {
+                "id": "n8d69c",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "n8ef4m",
+                "t": "ch",
+                "c": "N"
+              }
+            ],
+            [
+              {
+                "id": "n8fuq4",
+                "t": "ch",
+                "c": "m"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rdfkcj",
+      "kind": "math",
+      "x": 0,
+      "y": 1000,
+      "body": [
+        {
+          "id": "n8hjc6",
+          "t": "ch",
+          "c": "n"
+        },
+        {
+          "id": "n8jknn",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "n8i63m",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "n8kigv",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n8l0xt",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "n8mf2z",
+          "t": "ch",
+          "c": "s"
+        },
+        {
+          "id": "n8noxe",
+          "t": "ch",
+          "c": "s"
+        },
+        {
+          "id": "n8obpu",
+          "t": "ch",
+          "c": "*"
+        },
+        {
+          "id": "n8v41o",
+          "t": "paren",
+          "s": [
+            [
+              {
+                "id": "n8p9ca",
+                "t": "ch",
+                "c": "W"
+              },
+              {
+                "id": "n8q4s9",
+                "t": "ch",
+                "c": "p"
+              },
+              {
+                "id": "n8stib",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n8r87l",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "n8tghr",
+                "t": "ch",
+                "c": "-"
+              },
+              {
+                "id": "n8ua0b",
+                "t": "ch",
+                "c": "1"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rdvq1m",
+      "kind": "math",
+      "x": 200,
+      "y": 1000,
+      "body": [
+        {
+          "id": "n8wd7j",
+          "t": "ch",
+          "c": "k"
+        },
+        {
+          "id": "n8ysx7",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "n8xuon",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "n8zbiv",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n90sam",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "n914mu",
+          "t": "ch",
+          "c": "s"
+        },
+        {
+          "id": "n92b38",
+          "t": "ch",
+          "c": "s"
+        },
+        {
+          "id": "n930zq",
+          "t": "ch",
+          "c": "*"
+        },
+        {
+          "id": "n9az2r",
+          "t": "paren",
+          "s": [
+            [
+              {
+                "id": "n94cfb",
+                "t": "ch",
+                "c": "W"
+              },
+              {
+                "id": "n95qcw",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "n975ls",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n96map",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "n98dfm",
+                "t": "ch",
+                "c": "-"
+              },
+              {
+                "id": "n99qmh",
+                "t": "ch",
+                "c": "1"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "refs6a",
+      "kind": "math",
+      "x": 0,
+      "y": 1200,
+      "body": [
+        {
+          "id": "n9br3v",
+          "t": "ch",
+          "c": "i"
+        },
+        {
+          "id": "n9cnke",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n9d20x",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "n9exyc",
+          "t": "ch",
+          "c": ".."
+        },
+        {
+          "id": "n9f68k",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "n9g3zj",
+          "t": "ch",
+          "c": "s"
+        },
+        {
+          "id": "n9hz4a",
+          "t": "ch",
+          "c": "s"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "renrdj",
+      "kind": "math",
+      "x": 120,
+      "y": 1200,
+      "body": [
+        {
+          "id": "n9i8ub",
+          "t": "ch",
+          "c": "j"
+        },
+        {
+          "id": "n9jwzy",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "n9k5hn",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "n9lgk7",
+          "t": "ch",
+          "c": ".."
+        },
+        {
+          "id": "n9mk4w",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "n9n9ix",
+          "t": "ch",
+          "c": "s"
+        },
+        {
+          "id": "n9okht",
+          "t": "ch",
+          "c": "s"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "revwvg",
+      "kind": "math",
+      "x": 0,
+      "y": 1240,
+      "body": [
+        {
+          "id": "n9pmt6",
+          "t": "ch",
+          "c": "K"
+        },
+        {
+          "id": "n9ql3w",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "na2krq",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "n9rj1t",
+                "t": "ch",
+                "c": "n"
+              },
+              {
+                "id": "n9thih",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n9sqbf",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "n9ugqk",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "n9vuxn",
+                "t": "ch",
+                "c": "i"
+              },
+              {
+                "id": "n9woek",
+                "t": "ch",
+                "c": ","
+              },
+              {
+                "id": "n9xqhw",
+                "t": "ch",
+                "c": "n"
+              },
+              {
+                "id": "n9z1cv",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "n9ysaq",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "na03sl",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "na18y5",
+                "t": "ch",
+                "c": "j"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "na33pe",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "na4uto",
+          "t": "ch",
+          "c": "K"
+        },
+        {
+          "id": "na5o3l",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "nahbe4",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "na6jq5",
+                "t": "ch",
+                "c": "n"
+              },
+              {
+                "id": "na8y6o",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "na7v5c",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "na9vbm",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "naa7nn",
+                "t": "ch",
+                "c": "i"
+              },
+              {
+                "id": "nabz7y",
+                "t": "ch",
+                "c": ","
+              },
+              {
+                "id": "nacsnf",
+                "t": "ch",
+                "c": "n"
+              },
+              {
+                "id": "nae3pc",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nad5m4",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "naft6w",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nag0e8",
+                "t": "ch",
+                "c": "j"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "naimbj",
+          "t": "ch",
+          "c": "+"
+        },
+        {
+          "id": "namuh5",
+          "t": "paren",
+          "s": [
+            [
+              {
+                "id": "najwg0",
+                "t": "ch",
+                "c": "J"
+              },
+              {
+                "id": "nal68h",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nakc7x",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "naqhhe",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nanyjf",
+                "t": "ch",
+                "c": "i"
+              },
+              {
+                "id": "naobr3",
+                "t": "ch",
+                "c": ","
+              },
+              {
+                "id": "napb0q",
+                "t": "ch",
+                "c": "j"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rhe4jg",
+      "kind": "math",
+      "x": 300,
+      "y": 1240,
+      "body": [
+        {
+          "id": "narkpy",
+          "t": "ch",
+          "c": "K"
+        },
+        {
+          "id": "nasde7",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "nb4gko",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nattls",
+                "t": "ch",
+                "c": "n"
+              },
+              {
+                "id": "navew1",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nauqt4",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nawxj7",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nax3ol",
+                "t": "ch",
+                "c": "i"
+              },
+              {
+                "id": "nay4g1",
+                "t": "ch",
+                "c": ","
+              },
+              {
+                "id": "nazvkr",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "nb1fum",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nb05fi",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nb2sl5",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nb3der",
+                "t": "ch",
+                "c": "j"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nb5f3a",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nb6dq2",
+          "t": "ch",
+          "c": "K"
+        },
+        {
+          "id": "nb7epu",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "nbjdtw",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nb83j9",
+                "t": "ch",
+                "c": "n"
+              },
+              {
+                "id": "nbaqe2",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nb9zc6",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nbbd66",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nbc5d3",
+                "t": "ch",
+                "c": "i"
+              },
+              {
+                "id": "nbdlj8",
+                "t": "ch",
+                "c": ","
+              },
+              {
+                "id": "nbefrm",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "nbgw9s",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nbfqma",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nbh91g",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nbi4qi",
+                "t": "ch",
+                "c": "j"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nbkb8e",
+          "t": "ch",
+          "c": "-"
+        },
+        {
+          "id": "nbohap",
+          "t": "paren",
+          "s": [
+            [
+              {
+                "id": "nbljtn",
+                "t": "ch",
+                "c": "J"
+              },
+              {
+                "id": "nbnmoj",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nbmpje",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nbsau1",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nbpe5e",
+                "t": "ch",
+                "c": "i"
+              },
+              {
+                "id": "nbq31m",
+                "t": "ch",
+                "c": ","
+              },
+              {
+                "id": "nbr6fw",
+                "t": "ch",
+                "c": "j"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "riioz6",
+      "kind": "math",
+      "x": 0,
+      "y": 1280,
+      "body": [
+        {
+          "id": "nbtb47",
+          "t": "ch",
+          "c": "K"
+        },
+        {
+          "id": "nbu3xj",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "nc69fs",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nbv1z3",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "nbxn34",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nbwse9",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nby071",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nbzjzn",
+                "t": "ch",
+                "c": "i"
+              },
+              {
+                "id": "nc0hgg",
+                "t": "ch",
+                "c": ","
+              },
+              {
+                "id": "nc16tu",
+                "t": "ch",
+                "c": "n"
+              },
+              {
+                "id": "nc3vyl",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nc25uv",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nc4254",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nc5utr",
+                "t": "ch",
+                "c": "j"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nc7hbe",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nc8x9q",
+          "t": "ch",
+          "c": "K"
+        },
+        {
+          "id": "nc9nso",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "ncl6jp",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "ncaxhb",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "ncczsu",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "ncb8kz",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "ncd7tj",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nceaox",
+                "t": "ch",
+                "c": "i"
+              },
+              {
+                "id": "ncfbgx",
+                "t": "ch",
+                "c": ","
+              },
+              {
+                "id": "ncg4xg",
+                "t": "ch",
+                "c": "n"
+              },
+              {
+                "id": "nci0mk",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nchl9x",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "ncjtsp",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nck09o",
+                "t": "ch",
+                "c": "j"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "ncmp49",
+          "t": "ch",
+          "c": "-"
+        },
+        {
+          "id": "ncq25x",
+          "t": "paren",
+          "s": [
+            [
+              {
+                "id": "ncnbte",
+                "t": "ch",
+                "c": "J"
+              },
+              {
+                "id": "ncpxig",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "ncoi85",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "ncu1nh",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "ncrj3j",
+                "t": "ch",
+                "c": "i"
+              },
+              {
+                "id": "ncskmy",
+                "t": "ch",
+                "c": ","
+              },
+              {
+                "id": "nctxp1",
+                "t": "ch",
+                "c": "j"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rjmn4o",
+      "kind": "math",
+      "x": 300,
+      "y": 1280,
+      "body": [
+        {
+          "id": "ncvil9",
+          "t": "ch",
+          "c": "K"
+        },
+        {
+          "id": "ncwp8r",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "nd80yw",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "ncx7c5",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "nczb7p",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "ncy68l",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nd0ewp",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nd1yar",
+                "t": "ch",
+                "c": "i"
+              },
+              {
+                "id": "nd22at",
+                "t": "ch",
+                "c": ","
+              },
+              {
+                "id": "nd3a5k",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "nd5t70",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nd4obt",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nd6y6l",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nd79kz",
+                "t": "ch",
+                "c": "j"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nd9nr8",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nda4nb",
+          "t": "ch",
+          "c": "K"
+        },
+        {
+          "id": "ndb4iz",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "ndnesh",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "ndc5wq",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "ndeoh2",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nddnmc",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "ndfxi9",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "ndg1pf",
+                "t": "ch",
+                "c": "i"
+              },
+              {
+                "id": "ndhh39",
+                "t": "ch",
+                "c": ","
+              },
+              {
+                "id": "ndi6xp",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "ndkztq",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "ndjth0",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "ndlgra",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "ndms98",
+                "t": "ch",
+                "c": "j"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "ndosk5",
+          "t": "ch",
+          "c": "+"
+        },
+        {
+          "id": "ndsb2x",
+          "t": "paren",
+          "s": [
+            [
+              {
+                "id": "ndpdn0",
+                "t": "ch",
+                "c": "J"
+              },
+              {
+                "id": "ndrbde",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "ndqgcl",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "ndw94c",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "ndtcfb",
+                "t": "ch",
+                "c": "i"
+              },
+              {
+                "id": "nduh9e",
+                "t": "ch",
+                "c": ","
+              },
+              {
+                "id": "ndvrpr",
+                "t": "ch",
+                "c": "j"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rdo3sw",
+      "kind": "math",
+      "x": 0,
+      "y": 1400,
+      "body": [
+        {
+          "id": "ndx093",
+          "t": "ch",
+          "c": "K"
+        },
+        {
+          "id": "ndypkx",
+          "t": "ch",
+          "c": "0"
+        }
+      ],
+      "text": "",
+      "result": true,
+      "unit": [
+        {
+          "id": "ne2sj6",
+          "t": "frac",
+          "s": [
+            [
+              {
+                "id": "ndzzr5",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "ne0st4",
+                "t": "ch",
+                "c": "N"
+              }
+            ],
+            [
+              {
+                "id": "ne14vg",
+                "t": "ch",
+                "c": "m"
+              }
+            ]
+          ]
+        }
+      ],
+      "fontSize": 16,
+      "precision": 0
+    },
+    {
+      "id": "r4k3g",
+      "kind": "text",
+      "x": 20,
+      "y": 1520,
+      "body": [],
+      "text": "Obciążenie konstrukcji statycznymi siłami skupionymi",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r18gtj",
+      "kind": "math",
+      "x": 20,
+      "y": 1560,
+      "body": [
+        {
+          "id": "ne3dce",
+          "t": "ch",
+          "c": "r"
+        },
+        {
+          "id": "ne4314",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "ne58bg",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "ne64uj",
+          "t": "ch",
+          "c": ".."
+        },
+        {
+          "id": "ne7jro",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "ne8zkg",
+          "t": "ch",
+          "c": "r"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r1h4ag",
+      "kind": "math",
+      "x": 20,
+      "y": 1620,
+      "body": [
+        {
+          "id": "ne9ny2",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "neanwj",
+          "t": "ch",
+          "c": "S"
+        },
+        {
+          "id": "neczvo",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "neb4jk",
+                "t": "ch",
+                "c": "r"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "ned310",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "need0p",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "nef7s5",
+          "t": "ch",
+          "c": "k"
+        },
+        {
+          "id": "negd3v",
+          "t": "ch",
+          "c": "N"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r1wsx4",
+      "kind": "math",
+      "x": 20,
+      "y": 1680,
+      "body": [
+        {
+          "id": "nehvv8",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nei53c",
+          "t": "ch",
+          "c": "S"
+        },
+        {
+          "id": "nekad9",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nejcew",
+                "t": "ch",
+                "c": "6"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nelbhi",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nem1xq",
+          "t": "ch",
+          "c": "-"
+        },
+        {
+          "id": "nennoa",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "neopl1",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "nepzkv",
+          "t": "ch",
+          "c": "k"
+        },
+        {
+          "id": "neq43j",
+          "t": "ch",
+          "c": "N"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r278cz",
+      "kind": "math",
+      "x": 180,
+      "y": 1680,
+      "body": [
+        {
+          "id": "nerfk5",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nesrar",
+          "t": "ch",
+          "c": "S"
+        },
+        {
+          "id": "neuwzf",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "net1r5",
+                "t": "ch",
+                "c": "7"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nevc9m",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "newnyv",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "nexp78",
+          "t": "ch",
+          "c": "5"
+        },
+        {
+          "id": "neyws7",
+          "t": "ch",
+          "c": "k"
+        },
+        {
+          "id": "neztms",
+          "t": "ch",
+          "c": "N"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r2h81z",
+      "kind": "math",
+      "x": 20,
+      "y": 1780,
+      "body": [
+        {
+          "id": "nf0r0x",
+          "t": "ch",
+          "c": "ρ"
+        },
+        {
+          "id": "nf1ucm",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nf2lvd",
+          "t": "ch",
+          "c": "7"
+        },
+        {
+          "id": "nf3u94",
+          "t": "ch",
+          "c": "8"
+        },
+        {
+          "id": "nf42ds",
+          "t": "ch",
+          "c": "5"
+        },
+        {
+          "id": "nf5lqu",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "nfbmhy",
+          "t": "frac",
+          "s": [
+            [
+              {
+                "id": "nf6slj",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "nf7yh4",
+                "t": "ch",
+                "c": "g"
+              }
+            ],
+            [
+              {
+                "id": "nf8jt6",
+                "t": "ch",
+                "c": "m"
+              },
+              {
+                "id": "nfa9wu",
+                "t": "sup",
+                "s": [
+                  [
+                    {
+                      "id": "nf9vb1",
+                      "t": "ch",
+                      "c": "3"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r2w8q0",
+      "kind": "math",
+      "x": 180,
+      "y": 1780,
+      "body": [
+        {
+          "id": "nfccrb",
+          "t": "ch",
+          "c": "g"
+        },
+        {
+          "id": "nfda6a",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nfeku8",
+          "t": "ch",
+          "c": "9"
+        },
+        {
+          "id": "nff644",
+          "t": "ch",
+          "c": "."
+        },
+        {
+          "id": "nfgpn4",
+          "t": "ch",
+          "c": "8"
+        },
+        {
+          "id": "nfhf6s",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "nfirzr",
+          "t": "ch",
+          "c": "7"
+        },
+        {
+          "id": "nfnr3x",
+          "t": "frac",
+          "s": [
+            [
+              {
+                "id": "nfjmhx",
+                "t": "ch",
+                "c": "m"
+              }
+            ],
+            [
+              {
+                "id": "nfkr1y",
+                "t": "ch",
+                "c": "s"
+              },
+              {
+                "id": "nfmbat",
+                "t": "sup",
+                "s": [
+                  [
+                    {
+                      "id": "nfl91i",
+                      "t": "ch",
+                      "c": "2"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r3922b",
+      "kind": "math",
+      "x": 20,
+      "y": 1840,
+      "body": [
+        {
+          "id": "nfopr1",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nfp5o9",
+          "t": "ch",
+          "c": "G"
+        },
+        {
+          "id": "nfrahl",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nfqvek",
+                "t": "ch",
+                "c": "r"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nfswr1",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nftm6z",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "nful2u",
+          "t": "ch",
+          "c": "k"
+        },
+        {
+          "id": "nfvxod",
+          "t": "ch",
+          "c": "N"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r3ib4k",
+      "kind": "text",
+      "x": 0,
+      "y": 1160,
+      "body": [],
+      "text": "Agregacja macierzy sztywności",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r3jjeg",
+      "kind": "math",
+      "x": 20,
+      "y": 1900,
+      "body": [
+        {
+          "id": "nfwyyt",
+          "t": "ch",
+          "c": "G"
+        },
+        {
+          "id": "nfyc8q",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nfxxda",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nfzcku",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "ng0hxe",
+          "t": "ch",
+          "c": "-"
+        },
+        {
+          "id": "ngd7bj",
+          "t": "frac",
+          "s": [
+            [
+              {
+                "id": "ng11od",
+                "t": "ch",
+                "c": "ρ"
+              },
+              {
+                "id": "ng2leb",
+                "t": "ch",
+                "c": "*"
+              },
+              {
+                "id": "ng3mh9",
+                "t": "ch",
+                "c": "g"
+              },
+              {
+                "id": "ng4tw2",
+                "t": "ch",
+                "c": "*"
+              },
+              {
+                "id": "ng51ie",
+                "t": "ch",
+                "c": "L"
+              },
+              {
+                "id": "ng750b",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "ng67bj",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "ng8p96",
+                "t": "ch",
+                "c": "*"
+              },
+              {
+                "id": "ng92wd",
+                "t": "ch",
+                "c": "A"
+              },
+              {
+                "id": "ngbsfa",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "ngaoch",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              {
+                "id": "ngcs5i",
+                "t": "ch",
+                "c": "2"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r455of",
+      "kind": "text",
+      "x": 20,
+      "y": 1720,
+      "body": [],
+      "text": "Uwzględnienie ciężaru własnego",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r46ter",
+      "kind": "math",
+      "x": 20,
+      "y": 1960,
+      "body": [
+        {
+          "id": "nge97f",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "ngfeql",
+          "t": "ch",
+          "c": "G"
+        },
+        {
+          "id": "nglw7v",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nggf2k",
+                "t": "ch",
+                "c": "n"
+              },
+              {
+                "id": "ngi3ve",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nghttc",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "ngjsqw",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "ngkuye",
+                "t": "ch",
+                "c": "2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "ngmadb",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "ngntpr",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "ngokqz",
+          "t": "ch",
+          "c": "G"
+        },
+        {
+          "id": "ngukz4",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "ngpgfv",
+                "t": "ch",
+                "c": "n"
+              },
+              {
+                "id": "ngrixn",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "ngqooo",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "ngsx06",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "ngth8y",
+                "t": "ch",
+                "c": "2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "ngvkma",
+          "t": "ch",
+          "c": "+"
+        },
+        {
+          "id": "ngwdav",
+          "t": "ch",
+          "c": "G"
+        },
+        {
+          "id": "ngykxp",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "ngxl7v",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r5mnid",
+      "kind": "math",
+      "x": 260,
+      "y": 1960,
+      "body": [
+        {
+          "id": "ngzo0n",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nh0hhw",
+          "t": "ch",
+          "c": "G"
+        },
+        {
+          "id": "nh6ccx",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nh1t9b",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "nh3onm",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nh2ixp",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nh4wzi",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nh5hl3",
+                "t": "ch",
+                "c": "2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nh7us8",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nh8wuq",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nh904d",
+          "t": "ch",
+          "c": "G"
+        },
+        {
+          "id": "nhfjwo",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nhaeex",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "nhc7wz",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nhb513",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nhd5w4",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nhepfd",
+                "t": "ch",
+                "c": "2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nhgt2u",
+          "t": "ch",
+          "c": "+"
+        },
+        {
+          "id": "nhh2vf",
+          "t": "ch",
+          "c": "G"
+        },
+        {
+          "id": "nhjpo8",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nhiuoy",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r6d506",
+      "kind": "text",
+      "x": 20,
+      "y": 2020,
+      "body": [],
+      "text": "Uwzględnienie obciążenia temperaturą",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r6e0e6",
+      "kind": "math",
+      "x": 20,
+      "y": 2060,
+      "body": [
+        {
+          "id": "nhks8v",
+          "t": "ch",
+          "c": "α"
+        },
+        {
+          "id": "nhl28g",
+          "t": "ch",
+          "c": "t"
+        },
+        {
+          "id": "nhmv1f",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nhnl3v",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "nho2q4",
+          "t": "ch",
+          "c": "."
+        },
+        {
+          "id": "nhp4ux",
+          "t": "ch",
+          "c": "2"
+        },
+        {
+          "id": "nhq7b7",
+          "t": "ch",
+          "c": "*"
+        },
+        {
+          "id": "nhroid",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "nhseh1",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "nhvn48",
+          "t": "sup",
+          "s": [
+            [
+              {
+                "id": "nhtfbh",
+                "t": "ch",
+                "c": "-"
+              },
+              {
+                "id": "nhuf5e",
+                "t": "ch",
+                "c": "5"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r7a682",
+      "kind": "math",
+      "x": 20,
+      "y": 2140,
+      "body": [
+        {
+          "id": "nhwrkm",
+          "t": "ch",
+          "c": "T"
+        },
+        {
+          "id": "nhx5b3",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "ni6tqb",
+          "t": "mat",
+          "r": 5,
+          "c": 1,
+          "s": [
+            [
+              {
+                "id": "nhy9j8",
+                "t": "ch",
+                "c": "0"
+              }
+            ],
+            [
+              {
+                "id": "nhzv6f",
+                "t": "ch",
+                "c": "0"
+              }
+            ],
+            [
+              {
+                "id": "ni0kqr",
+                "t": "ch",
+                "c": "0"
+              }
+            ],
+            [
+              {
+                "id": "ni19zd",
+                "t": "ch",
+                "c": "-"
+              },
+              {
+                "id": "ni2vhf",
+                "t": "ch",
+                "c": "1"
+              },
+              {
+                "id": "ni3dqc",
+                "t": "ch",
+                "c": "0"
+              }
+            ],
+            [
+              {
+                "id": "ni4kla",
+                "t": "ch",
+                "c": "2"
+              },
+              {
+                "id": "ni532s",
+                "t": "ch",
+                "c": "0"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r7ms6c",
+      "kind": "math",
+      "x": 0,
+      "y": 2280,
+      "body": [
+        {
+          "id": "ni7u3s",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "ni8zru",
+          "t": "ch",
+          "c": "T"
+        },
+        {
+          "id": "niapmu",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "ni9rel",
+                "t": "ch",
+                "c": "r"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nibobb",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nic4mo",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "nid5xb",
+          "t": "ch",
+          "c": "k"
+        },
+        {
+          "id": "nievn1",
+          "t": "ch",
+          "c": "N"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r7wovz",
+      "kind": "math",
+      "x": 0,
+      "y": 2340,
+      "body": [
+        {
+          "id": "nif90p",
+          "t": "ch",
+          "c": "P"
+        },
+        {
+          "id": "nig2qz",
+          "t": "ch",
+          "c": "X"
+        },
+        {
+          "id": "niium2",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nih4g1",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nijqzv",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nikc7s",
+          "t": "ch",
+          "c": "E"
+        },
+        {
+          "id": "nilrsy",
+          "t": "ch",
+          "c": "*"
+        },
+        {
+          "id": "nim2he",
+          "t": "ch",
+          "c": "A"
+        },
+        {
+          "id": "nio181",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "ninr1c",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nip4j5",
+          "t": "ch",
+          "c": "*"
+        },
+        {
+          "id": "niqf8p",
+          "t": "ch",
+          "c": "α"
+        },
+        {
+          "id": "nirezo",
+          "t": "ch",
+          "c": "t"
+        },
+        {
+          "id": "nisc4x",
+          "t": "ch",
+          "c": "*"
+        },
+        {
+          "id": "nit04s",
+          "t": "ch",
+          "c": "T"
+        },
+        {
+          "id": "nivpei",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "niukp9",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "niwj0a",
+          "t": "ch",
+          "c": "*"
+        },
+        {
+          "id": "nj446c",
+          "t": "frac",
+          "s": [
+            [
+              {
+                "id": "nixi9c",
+                "t": "ch",
+                "c": "L"
+              },
+              {
+                "id": "niy4sf",
+                "t": "ch",
+                "c": "x"
+              },
+              {
+                "id": "nj0259",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nizk4f",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              {
+                "id": "nj1jhu",
+                "t": "ch",
+                "c": "L"
+              },
+              {
+                "id": "nj3m6j",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nj2b11",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r9gh6b",
+      "kind": "math",
+      "x": 260,
+      "y": 2340,
+      "body": [
+        {
+          "id": "nj55eo",
+          "t": "ch",
+          "c": "P"
+        },
+        {
+          "id": "nj6l7a",
+          "t": "ch",
+          "c": "Y"
+        },
+        {
+          "id": "nj8lcm",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nj7d8g",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nj9kb0",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "njaxto",
+          "t": "ch",
+          "c": "E"
+        },
+        {
+          "id": "njbhqq",
+          "t": "ch",
+          "c": "*"
+        },
+        {
+          "id": "njcfd5",
+          "t": "ch",
+          "c": "A"
+        },
+        {
+          "id": "nje7lj",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "njd1tn",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "njfcms",
+          "t": "ch",
+          "c": "*"
+        },
+        {
+          "id": "njgabr",
+          "t": "ch",
+          "c": "α"
+        },
+        {
+          "id": "njhf8k",
+          "t": "ch",
+          "c": "t"
+        },
+        {
+          "id": "njiw4d",
+          "t": "ch",
+          "c": "*"
+        },
+        {
+          "id": "njj05o",
+          "t": "ch",
+          "c": "T"
+        },
+        {
+          "id": "njlp9w",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "njkrdp",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "njmnfj",
+          "t": "ch",
+          "c": "*"
+        },
+        {
+          "id": "njubqd",
+          "t": "frac",
+          "s": [
+            [
+              {
+                "id": "njnny5",
+                "t": "ch",
+                "c": "L"
+              },
+              {
+                "id": "njo3em",
+                "t": "ch",
+                "c": "y"
+              },
+              {
+                "id": "njqjd4",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "njp83z",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              {
+                "id": "njrply",
+                "t": "ch",
+                "c": "L"
+              },
+              {
+                "id": "njt2yb",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "njsrhm",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "raarj0",
+      "kind": "math",
+      "x": 0,
+      "y": 2400,
+      "body": [
+        {
+          "id": "njv8hx",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "njwmec",
+          "t": "ch",
+          "c": "T"
+        },
+        {
+          "id": "nk26uy",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "njxuhe",
+                "t": "ch",
+                "c": "n"
+              },
+              {
+                "id": "njzry6",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "njy25z",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nk0m07",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nk18n1",
+                "t": "ch",
+                "c": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nk3nvc",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nk4537",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nk5p3f",
+          "t": "ch",
+          "c": "T"
+        },
+        {
+          "id": "nkbt5v",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nk6k3i",
+                "t": "ch",
+                "c": "n"
+              },
+              {
+                "id": "nk8jp5",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nk7ac4",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nk9qm7",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nkahn2",
+                "t": "ch",
+                "c": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nkcz29",
+          "t": "ch",
+          "c": "-"
+        },
+        {
+          "id": "nkdme0",
+          "t": "ch",
+          "c": "P"
+        },
+        {
+          "id": "nkejlf",
+          "t": "ch",
+          "c": "X"
+        },
+        {
+          "id": "nkgbl5",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nkfn77",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rbypc1",
+      "kind": "math",
+      "x": 280,
+      "y": 2400,
+      "body": [
+        {
+          "id": "nkhhiz",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nkiqgb",
+          "t": "ch",
+          "c": "T"
+        },
+        {
+          "id": "nko6ao",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nkjg6h",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "nklc6y",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nkk18r",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nkmnug",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nkn3fz",
+                "t": "ch",
+                "c": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nkp3s7",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nkqkd8",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nkrbpq",
+          "t": "ch",
+          "c": "T"
+        },
+        {
+          "id": "nkxymv",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nks8s8",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "nkuj8h",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nktphy",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nkvzb0",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nkwnar",
+                "t": "ch",
+                "c": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nky4k5",
+          "t": "ch",
+          "c": "+"
+        },
+        {
+          "id": "nkzc7m",
+          "t": "ch",
+          "c": "P"
+        },
+        {
+          "id": "nl0pys",
+          "t": "ch",
+          "c": "X"
+        },
+        {
+          "id": "nl22mw",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nl1np3",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rcoi0p",
+      "kind": "math",
+      "x": 0,
+      "y": 2440,
+      "body": [
+        {
+          "id": "nl3ar0",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nl4v44",
+          "t": "ch",
+          "c": "T"
+        },
+        {
+          "id": "nla1pq",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nl5b3k",
+                "t": "ch",
+                "c": "n"
+              },
+              {
+                "id": "nl7tpk",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nl6w8l",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nl8qzt",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nl9nc9",
+                "t": "ch",
+                "c": "2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nlbj29",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nlcf8p",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nldvbi",
+          "t": "ch",
+          "c": "T"
+        },
+        {
+          "id": "nljsh4",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nleixc",
+                "t": "ch",
+                "c": "n"
+              },
+              {
+                "id": "nlg9fu",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nlfdc0",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nlhlpj",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nli4so",
+                "t": "ch",
+                "c": "2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nlkbf5",
+          "t": "ch",
+          "c": "-"
+        },
+        {
+          "id": "nlleig",
+          "t": "ch",
+          "c": "P"
+        },
+        {
+          "id": "nlmoby",
+          "t": "ch",
+          "c": "Y"
+        },
+        {
+          "id": "nlodcw",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nlncld",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "re1tup",
+      "kind": "math",
+      "x": 280,
+      "y": 2440,
+      "body": [
+        {
+          "id": "nlpzzs",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nlqrpo",
+          "t": "ch",
+          "c": "T"
+        },
+        {
+          "id": "nlwvzo",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nlrhay",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "nltm1w",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nlso6m",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nluyqm",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nlv7z4",
+                "t": "ch",
+                "c": "2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nlxo95",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nly2by",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nlzz6b",
+          "t": "ch",
+          "c": "T"
+        },
+        {
+          "id": "nm5b68",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nm07z3",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "nm2ves",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nm1ddr",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nm337j",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nm4zg5",
+                "t": "ch",
+                "c": "2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nm6uo5",
+          "t": "ch",
+          "c": "+"
+        },
+        {
+          "id": "nm79zq",
+          "t": "ch",
+          "c": "P"
+        },
+        {
+          "id": "nm8fkd",
+          "t": "ch",
+          "c": "Y"
+        },
+        {
+          "id": "nmaw52",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nm9ee2",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "resc3z",
+      "kind": "math",
+      "x": 0,
+      "y": 2500,
+      "body": [
+        {
+          "id": "nmb4fm",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nmcghw",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nmd5zx",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nme5r6",
+          "t": "ch",
+          "c": "S"
+        },
+        {
+          "id": "nmf66l",
+          "t": "ch",
+          "c": "+"
+        },
+        {
+          "id": "nmgrza",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nmhtou",
+          "t": "ch",
+          "c": "G"
+        },
+        {
+          "id": "nmi2qm",
+          "t": "ch",
+          "c": "+"
+        },
+        {
+          "id": "nmj3fi",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nmk1f5",
+          "t": "ch",
+          "c": "T"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rf3gfe",
+      "kind": "math",
+      "x": 0,
+      "y": 2540,
+      "body": [
+        {
+          "id": "nmlodr",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nmmpx6",
+          "t": "ch",
+          "c": "P"
+        },
+        {
+          "id": "nmn7ep",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nmo0oe",
+          "t": "ch",
+          "c": "p"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rf8m7r",
+      "kind": "text",
+      "x": 0,
+      "y": 2580,
+      "body": [],
+      "text": "Uwzględnienie warunków brzegowych",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rf9o12",
+      "kind": "math",
+      "x": 0,
+      "y": 2640,
+      "body": [
+        {
+          "id": "nmp3wz",
+          "t": "ch",
+          "c": "s"
+        },
+        {
+          "id": "nmqa77",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nmuq5p",
+          "t": "mat",
+          "r": 3,
+          "c": 1,
+          "s": [
+            [
+              {
+                "id": "nmr0ai",
+                "t": "ch",
+                "c": "1"
+              }
+            ],
+            [
+              {
+                "id": "nms28k",
+                "t": "ch",
+                "c": "2"
+              }
+            ],
+            [
+              {
+                "id": "nmtbya",
+                "t": "ch",
+                "c": "3"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rfg0x7",
+      "kind": "math",
+      "x": 0,
+      "y": 2720,
+      "body": [
+        {
+          "id": "nmvvij",
+          "t": "ch",
+          "c": "K"
+        },
+        {
+          "id": "nmwkjt",
+          "t": "ch",
+          "c": "P"
+        },
+        {
+          "id": "nmx448",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nmydax",
+          "t": "ch",
+          "c": "K"
+        },
+        {
+          "id": "nmz3b8",
+          "t": "ch",
+          "c": "0"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rfowsa",
+      "kind": "math",
+      "x": 0,
+      "y": 2760,
+      "body": [
+        {
+          "id": "nn0kg0",
+          "t": "ch",
+          "c": "i"
+        },
+        {
+          "id": "nn1gtw",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nn2s4r",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "nn34r4",
+          "t": "ch",
+          "c": ".."
+        },
+        {
+          "id": "nn43hy",
+          "t": "ch",
+          "c": "3"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rg1o82",
+      "kind": "math",
+      "x": 0,
+      "y": 2820,
+      "body": [
+        {
+          "id": "nn54lj",
+          "t": "ch",
+          "c": "K"
+        },
+        {
+          "id": "nn6xnr",
+          "t": "ch",
+          "c": "P"
+        },
+        {
+          "id": "nnciop",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nn7ic3",
+                "t": "ch",
+                "c": "s"
+              },
+              {
+                "id": "nn9ab6",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nn83tn",
+                      "t": "ch",
+                      "c": "i"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nnavwc",
+                "t": "ch",
+                "c": ","
+              },
+              {
+                "id": "nnbqol",
+                "t": "ch",
+                "c": "r"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nnd0yv",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nne3rm",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "nniwfb",
+          "t": "frac",
+          "s": [
+            [
+              {
+                "id": "nnfjtm",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "nngql4",
+                "t": "ch",
+                "c": "N"
+              }
+            ],
+            [
+              {
+                "id": "nnhfnf",
+                "t": "ch",
+                "c": "m"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rgh0v4",
+      "kind": "math",
+      "x": 180,
+      "y": 2820,
+      "body": [
+        {
+          "id": "nnjct9",
+          "t": "ch",
+          "c": "K"
+        },
+        {
+          "id": "nnklzu",
+          "t": "ch",
+          "c": "P"
+        },
+        {
+          "id": "nnstin",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nnl2pb",
+                "t": "ch",
+                "c": "s"
+              },
+              {
+                "id": "nnnpk4",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nnmgon",
+                      "t": "ch",
+                      "c": "i"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nnoqf0",
+                "t": "ch",
+                "c": ","
+              },
+              {
+                "id": "nnp2u0",
+                "t": "ch",
+                "c": "s"
+              },
+              {
+                "id": "nnr4bt",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nnqe96",
+                      "t": "ch",
+                      "c": "i"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nnts2j",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nnu179",
+          "t": "ch",
+          "c": "1"
+        },
+        {
+          "id": "nnyecb",
+          "t": "frac",
+          "s": [
+            [
+              {
+                "id": "nnvu74",
+                "t": "ch",
+                "c": "k"
+              },
+              {
+                "id": "nnwnme",
+                "t": "ch",
+                "c": "N"
+              }
+            ],
+            [
+              {
+                "id": "nnxiq3",
+                "t": "ch",
+                "c": "m"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "rgy5s6",
+      "kind": "math",
+      "x": 0,
+      "y": 2960,
+      "body": [
+        {
+          "id": "nnzl2v",
+          "t": "ch",
+          "c": "K"
+        },
+        {
+          "id": "no0s68",
+          "t": "ch",
+          "c": "P"
+        }
+      ],
+      "text": "",
+      "result": true,
+      "unit": null,
+      "fontSize": null,
+      "precision": 0
+    },
+    {
+      "id": "rhhi67",
+      "kind": "math",
+      "x": 0,
+      "y": 3100,
+      "body": [
+        {
+          "id": "no42qj",
+          "t": "det",
+          "s": [
+            [
+              {
+                "id": "no1wgc",
+                "t": "ch",
+                "c": "K"
+              },
+              {
+                "id": "no22hf",
+                "t": "ch",
+                "c": "P"
+              },
+              {
+                "id": "nuoxje",
+                "t": "ch",
+                "c": "*"
+              },
+              {
+                "id": "n10rw4n",
+                "t": "frac",
+                "s": [
+                  [
+                    {
+                      "id": "n107xjv",
+                      "t": "ch",
+                      "c": "m"
+                    }
+                  ],
+                  [
+                    {
+                      "id": "n1175ny",
+                      "t": "ch",
+                      "c": "k"
+                    },
+                    {
+                      "id": "n11nzsb",
+                      "t": "ch",
+                      "c": "N"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": true,
+      "unit": null,
+      "fontSize": null,
+      "precision": 3
+    },
+    {
+      "id": "r26j6xo",
+      "kind": "math",
+      "x": 0,
+      "y": 3160,
+      "body": [
+        {
+          "id": "nog73l",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "noh450",
+          "t": "ch",
+          "c": "P"
+        },
+        {
+          "id": "nolu8f",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "noi9p1",
+                "t": "ch",
+                "c": "s"
+              },
+              {
+                "id": "nokv5m",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nojuaf",
+                      "t": "ch",
+                      "c": "i"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nomuho",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nonjg6",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "nooq1d",
+          "t": "ch",
+          "c": "k"
+        },
+        {
+          "id": "nopaoa",
+          "t": "ch",
+          "c": "N"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r28ppsh",
+      "kind": "math",
+      "x": 0,
+      "y": 3260,
+      "body": [
+        {
+          "id": "noq7ah",
+          "t": "ch",
+          "c": "u"
+        },
+        {
+          "id": "norj33",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nossz4",
+          "t": "ch",
+          "c": "K"
+        },
+        {
+          "id": "not2bd",
+          "t": "ch",
+          "c": "P"
+        },
+        {
+          "id": "nowk2b",
+          "t": "sup",
+          "s": [
+            [
+              {
+                "id": "nouzue",
+                "t": "ch",
+                "c": "-"
+              },
+              {
+                "id": "nov7y9",
+                "t": "ch",
+                "c": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "noxa57",
+          "t": "ch",
+          "c": "*"
+        },
+        {
+          "id": "noy09l",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "nozo4f",
+          "t": "ch",
+          "c": "P"
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r2a4dgf",
+      "kind": "math",
+      "x": 200,
+      "y": 3260,
+      "body": [
+        {
+          "id": "np0coj",
+          "t": "ch",
+          "c": "u"
+        }
+      ],
+      "text": "",
+      "result": true,
+      "unit": [
+        {
+          "id": "np1won",
+          "t": "ch",
+          "c": "m"
+        },
+        {
+          "id": "np2tsy",
+          "t": "ch",
+          "c": "m"
+        }
+      ],
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r2ayfp6",
+      "kind": "text",
+      "x": 0,
+      "y": 3400,
+      "body": [],
+      "text": "Reakcje",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r2cbtpr",
+      "kind": "math",
+      "x": 0,
+      "y": 3520,
+      "body": [
+        {
+          "id": "np3uu9",
+          "t": "ch",
+          "c": "R"
+        },
+        {
+          "id": "np4a83",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "np5wmd",
+          "t": "ch",
+          "c": "K"
+        },
+        {
+          "id": "np67nc",
+          "t": "ch",
+          "c": "0"
+        },
+        {
+          "id": "np70bb",
+          "t": "ch",
+          "c": "*"
+        },
+        {
+          "id": "np84ej",
+          "t": "ch",
+          "c": "u"
+        },
+        {
+          "id": "np9lj4",
+          "t": "ch",
+          "c": "-"
+        },
+        {
+          "id": "npa69t",
+          "t": "ch",
+          "c": "p"
+        }
+      ],
+      "text": "",
+      "result": true,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r2em9wq",
+      "kind": "text",
+      "x": 0,
+      "y": 3660,
+      "body": [],
+      "text": "Wydłużenia prętów",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r2hnjgm",
+      "kind": "math",
+      "x": 0,
+      "y": 3720,
+      "body": [
+        {
+          "id": "npbmmw",
+          "t": "ch",
+          "c": "Δ"
+        },
+        {
+          "id": "npcihb",
+          "t": "ch",
+          "c": "L"
+        },
+        {
+          "id": "npeglr",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "npdh7r",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "npf8kh",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nqq1n8",
+          "t": "frac",
+          "s": [
+            [
+              {
+                "id": "npvuo4",
+                "t": "paren",
+                "s": [
+                  [
+                    {
+                      "id": "npgf3n",
+                      "t": "ch",
+                      "c": "u"
+                    },
+                    {
+                      "id": "npmy9f",
+                      "t": "idx",
+                      "s": [
+                        [
+                          {
+                            "id": "nphjz0",
+                            "t": "ch",
+                            "c": "k"
+                          },
+                          {
+                            "id": "npj1x4",
+                            "t": "idx",
+                            "s": [
+                              [
+                                {
+                                  "id": "npiu39",
+                                  "t": "ch",
+                                  "c": "e"
+                                }
+                              ]
+                            ]
+                          },
+                          {
+                            "id": "npkaka",
+                            "t": "ch",
+                            "c": "+"
+                          },
+                          {
+                            "id": "nplyc8",
+                            "t": "ch",
+                            "c": "1"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "id": "npnbvj",
+                      "t": "ch",
+                      "c": "-"
+                    },
+                    {
+                      "id": "npopcm",
+                      "t": "ch",
+                      "c": "u"
+                    },
+                    {
+                      "id": "npupvm",
+                      "t": "idx",
+                      "s": [
+                        [
+                          {
+                            "id": "nppxwn",
+                            "t": "ch",
+                            "c": "n"
+                          },
+                          {
+                            "id": "npray1",
+                            "t": "idx",
+                            "s": [
+                              [
+                                {
+                                  "id": "npqe50",
+                                  "t": "ch",
+                                  "c": "e"
+                                }
+                              ]
+                            ]
+                          },
+                          {
+                            "id": "npszp3",
+                            "t": "ch",
+                            "c": "+"
+                          },
+                          {
+                            "id": "nptw5k",
+                            "t": "ch",
+                            "c": "1"
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "npw4v7",
+                "t": "ch",
+                "c": "*"
+              },
+              {
+                "id": "npxueq",
+                "t": "ch",
+                "c": "L"
+              },
+              {
+                "id": "npy9gq",
+                "t": "ch",
+                "c": "x"
+              },
+              {
+                "id": "nq0f63",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "npze82",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nq1jju",
+                "t": "ch",
+                "c": "+"
+              },
+              {
+                "id": "nqhic9",
+                "t": "paren",
+                "s": [
+                  [
+                    {
+                      "id": "nq29uy",
+                      "t": "ch",
+                      "c": "u"
+                    },
+                    {
+                      "id": "nq8q66",
+                      "t": "idx",
+                      "s": [
+                        [
+                          {
+                            "id": "nq3oy0",
+                            "t": "ch",
+                            "c": "k"
+                          },
+                          {
+                            "id": "nq5by0",
+                            "t": "idx",
+                            "s": [
+                              [
+                                {
+                                  "id": "nq41y8",
+                                  "t": "ch",
+                                  "c": "e"
+                                }
+                              ]
+                            ]
+                          },
+                          {
+                            "id": "nq6wit",
+                            "t": "ch",
+                            "c": "+"
+                          },
+                          {
+                            "id": "nq72tt",
+                            "t": "ch",
+                            "c": "2"
+                          }
+                        ]
+                      ]
+                    },
+                    {
+                      "id": "nq9h11",
+                      "t": "ch",
+                      "c": "-"
+                    },
+                    {
+                      "id": "nqaink",
+                      "t": "ch",
+                      "c": "u"
+                    },
+                    {
+                      "id": "nqg2wc",
+                      "t": "idx",
+                      "s": [
+                        [
+                          {
+                            "id": "nqbioe",
+                            "t": "ch",
+                            "c": "n"
+                          },
+                          {
+                            "id": "nqdzmw",
+                            "t": "idx",
+                            "s": [
+                              [
+                                {
+                                  "id": "nqcxxh",
+                                  "t": "ch",
+                                  "c": "e"
+                                }
+                              ]
+                            ]
+                          },
+                          {
+                            "id": "nqepau",
+                            "t": "ch",
+                            "c": "+"
+                          },
+                          {
+                            "id": "nqfc23",
+                            "t": "ch",
+                            "c": "2"
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nqint9",
+                "t": "ch",
+                "c": "*"
+              },
+              {
+                "id": "nqjr5h",
+                "t": "ch",
+                "c": "L"
+              },
+              {
+                "id": "nqk75w",
+                "t": "ch",
+                "c": "y"
+              },
+              {
+                "id": "nqmhq2",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nqlltw",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              {
+                "id": "nqn2e1",
+                "t": "ch",
+                "c": "L"
+              },
+              {
+                "id": "nqpg8a",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nqoe7w",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r2u3v97",
+      "kind": "math",
+      "x": 500,
+      "y": 3720,
+      "body": [
+        {
+          "id": "nqrw1n",
+          "t": "ch",
+          "c": "Δ"
+        },
+        {
+          "id": "nqsph9",
+          "t": "ch",
+          "c": "L"
+        }
+      ],
+      "text": "",
+      "result": true,
+      "unit": [
+        {
+          "id": "nqt8f4",
+          "t": "ch",
+          "c": "m"
+        },
+        {
+          "id": "nquhtk",
+          "t": "ch",
+          "c": "m"
+        }
+      ],
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r2vma7q",
+      "kind": "math",
+      "x": 0,
+      "y": 3860,
+      "body": [
+        {
+          "id": "nqv9xb",
+          "t": "ch",
+          "c": "N"
+        },
+        {
+          "id": "nqx1cu",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nqwf9f",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nqyqiw",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nqzu1w",
+          "t": "ch",
+          "c": "E"
+        },
+        {
+          "id": "nr0hxk",
+          "t": "ch",
+          "c": "*"
+        },
+        {
+          "id": "nr1l5g",
+          "t": "ch",
+          "c": "A"
+        },
+        {
+          "id": "nr3ayy",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nr234d",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nr4nee",
+          "t": "ch",
+          "c": "*"
+        },
+        {
+          "id": "nrkrol",
+          "t": "paren",
+          "s": [
+            [
+              {
+                "id": "nrcak9",
+                "t": "frac",
+                "s": [
+                  [
+                    {
+                      "id": "nr51sp",
+                      "t": "ch",
+                      "c": "Δ"
+                    },
+                    {
+                      "id": "nr6o0i",
+                      "t": "ch",
+                      "c": "L"
+                    },
+                    {
+                      "id": "nr8yda",
+                      "t": "idx",
+                      "s": [
+                        [
+                          {
+                            "id": "nr7qsl",
+                            "t": "ch",
+                            "c": "e"
+                          }
+                        ]
+                      ]
+                    }
+                  ],
+                  [
+                    {
+                      "id": "nr9juc",
+                      "t": "ch",
+                      "c": "L"
+                    },
+                    {
+                      "id": "nrb8yo",
+                      "t": "idx",
+                      "s": [
+                        [
+                          {
+                            "id": "nraqkm",
+                            "t": "ch",
+                            "c": "e"
+                          }
+                        ]
+                      ]
+                    }
+                  ]
+                ]
+              },
+              {
+                "id": "nrd8hd",
+                "t": "ch",
+                "c": "-"
+              },
+              {
+                "id": "nresl1",
+                "t": "ch",
+                "c": "α"
+              },
+              {
+                "id": "nrfwcr",
+                "t": "ch",
+                "c": "t"
+              },
+              {
+                "id": "nrg6cv",
+                "t": "ch",
+                "c": "*"
+              },
+              {
+                "id": "nrhqfs",
+                "t": "ch",
+                "c": "T"
+              },
+              {
+                "id": "nrj0x7",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nritkg",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r32mqkr",
+      "kind": "math",
+      "x": 300,
+      "y": 3860,
+      "body": [
+        {
+          "id": "nrl1bh",
+          "t": "ch",
+          "c": "N"
+        }
+      ],
+      "text": "",
+      "result": true,
+      "unit": [
+        {
+          "id": "nrm1g8",
+          "t": "ch",
+          "c": "k"
+        },
+        {
+          "id": "nrnv2r",
+          "t": "ch",
+          "c": "N"
+        }
+      ],
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r34or8g",
+      "kind": "text",
+      "x": 0,
+      "y": 3780,
+      "body": [],
+      "text": "Siły normalne",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r37102z",
+      "kind": "text",
+      "x": 0,
+      "y": 3960,
+      "body": [],
+      "text": "Naprężenia",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r3985o9",
+      "kind": "math",
+      "x": 0,
+      "y": 4040,
+      "body": [
+        {
+          "id": "nronvu",
+          "t": "ch",
+          "c": "σ"
+        },
+        {
+          "id": "nrq4vs",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nrpmd1",
+                "t": "ch",
+                "c": "e"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nrry06",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "nryukg",
+          "t": "frac",
+          "s": [
+            [
+              {
+                "id": "nrsuhd",
+                "t": "ch",
+                "c": "N"
+              },
+              {
+                "id": "nruose",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nrtt6a",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ],
+            [
+              {
+                "id": "nrvv8c",
+                "t": "ch",
+                "c": "A"
+              },
+              {
+                "id": "nrxono",
+                "t": "idx",
+                "s": [
+                  [
+                    {
+                      "id": "nrwkgh",
+                      "t": "ch",
+                      "c": "e"
+                    }
+                  ]
+                ]
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": false,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r3dym2m",
+      "kind": "math",
+      "x": 160,
+      "y": 4040,
+      "body": [
+        {
+          "id": "nrzop3",
+          "t": "ch",
+          "c": "σ"
+        }
+      ],
+      "text": "",
+      "result": true,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r3hpafp",
+      "kind": "math",
+      "x": 0,
+      "y": 4220,
+      "body": [
+        {
+          "id": "ns0k96",
+          "t": "ch",
+          "c": "F"
+        },
+        {
+          "id": "ns1mfu",
+          "t": "ch",
+          "c": ":="
+        },
+        {
+          "id": "ns2ubm",
+          "t": "ch",
+          "c": "p"
+        },
+        {
+          "id": "ns3t1m",
+          "t": "ch",
+          "c": "+"
+        },
+        {
+          "id": "ns4zj0",
+          "t": "ch",
+          "c": "R"
+        }
+      ],
+      "text": "",
+      "result": true,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r3k1a2n",
+      "kind": "math",
+      "x": 320,
+      "y": 4240,
+      "body": [
+        {
+          "id": "ns56j9",
+          "t": "ch",
+          "c": "F"
+        },
+        {
+          "id": "ns7bsl",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "ns647g",
+                "t": "ch",
+                "c": "1"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "ns8rd2",
+          "t": "ch",
+          "c": "+"
+        },
+        {
+          "id": "ns99fl",
+          "t": "ch",
+          "c": "F"
+        },
+        {
+          "id": "nsbmep",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nsa1vn",
+                "t": "ch",
+                "c": "3"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nscwow",
+          "t": "ch",
+          "c": "+"
+        },
+        {
+          "id": "nsdzke",
+          "t": "ch",
+          "c": "F"
+        },
+        {
+          "id": "nsfato",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nsezhy",
+                "t": "ch",
+                "c": "5"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nsgj8q",
+          "t": "ch",
+          "c": "+"
+        },
+        {
+          "id": "nsh54j",
+          "t": "ch",
+          "c": "F"
+        },
+        {
+          "id": "nsjdsk",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nsii99",
+                "t": "ch",
+                "c": "7"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": true,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    },
+    {
+      "id": "r3qh420",
+      "kind": "math",
+      "x": 320,
+      "y": 4280,
+      "body": [
+        {
+          "id": "nskv5k",
+          "t": "ch",
+          "c": "F"
+        },
+        {
+          "id": "nsmap9",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nslw8y",
+                "t": "ch",
+                "c": "2"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nsn3s3",
+          "t": "ch",
+          "c": "+"
+        },
+        {
+          "id": "nsoigp",
+          "t": "ch",
+          "c": "F"
+        },
+        {
+          "id": "nsqlw6",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nsphtl",
+                "t": "ch",
+                "c": "4"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nsreqh",
+          "t": "ch",
+          "c": "+"
+        },
+        {
+          "id": "nss3dn",
+          "t": "ch",
+          "c": "F"
+        },
+        {
+          "id": "nsuhac",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nstot8",
+                "t": "ch",
+                "c": "6"
+              }
+            ]
+          ]
+        },
+        {
+          "id": "nsvff9",
+          "t": "ch",
+          "c": "+"
+        },
+        {
+          "id": "nswtli",
+          "t": "ch",
+          "c": "F"
+        },
+        {
+          "id": "nsyfz0",
+          "t": "idx",
+          "s": [
+            [
+              {
+                "id": "nsxcrt",
+                "t": "ch",
+                "c": "8"
+              }
+            ]
+          ]
+        }
+      ],
+      "text": "",
+      "result": true,
+      "unit": null,
+      "fontSize": null,
+      "precision": null
+    }
+  ]
+}

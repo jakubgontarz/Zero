@@ -1,0 +1,170 @@
+/* Zapis matematyczny w polach arkusza. Ten plik trafia też do wydruku (import ?raw), więc nie używa zmiennych motywu. */
+
+.mreg {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 3px 7px;
+  line-height: 1.6;
+  white-space: nowrap;
+  color: #000;
+  font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', 'Times New Roman', serif;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: move;
+}
+.mreg:hover:not(.editing) { border-color: rgba(0, 0, 0, 0.28); border-style: dashed; }
+.mreg.editing { border-color: rgba(30, 90, 200, 0.55); border-style: solid; background: rgba(30, 90, 200, 0.04); cursor: move; }
+.mreg.sel, .mreg.sel:hover { border-color: #1e5ac8; border-style: solid; background: rgba(30, 90, 200, 0.1); }
+.mreg.text { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+
+.mcontent { display: inline-block; cursor: text; user-select: none; }
+.mcontent * { user-select: none; }
+
+.mseq { display: inline-block; min-width: 1px; }
+/* złamanie wiersza (Equation Break): wiersze jeden pod drugim, linia bazowa pierwszego */
+.mseq.mseq-ml { display: inline-flex; flex-direction: column; align-items: flex-start; }
+.mline { display: block; white-space: nowrap; }
+.mline + .mline { margin-top: 0.2em; }
+.mc.mbrk { color: inherit; font-style: normal; font-size: 0.8em; padding: 0 0.15em 0 0.25em; }
+.mc.mbrk-op { font-style: normal; }
+.mph { display: inline-block; width: 0.55em; height: 0.8em; vertical-align: -0.1em; border: 1px dashed #8a8a8a; box-sizing: border-box; }
+/* kursor stojący na pustym miejscu: ten sam rozmiar, miga czarny–niebieski */
+.mph.mph-caret { border-style: solid; animation: mphblink 1.05s steps(1) infinite; }
+@keyframes mphblink { 0%, 100% { border-color: #000; background: rgba(0, 0, 0, 0.14); } 50% { border-color: #1e5ac8; background: rgba(30, 90, 200, 0.22); } }
+
+/* znaki */
+.mc { display: inline-block; white-space: pre; }
+/* litery nazw zmiennych (także w indeksie dolnym) są kursywą, cyfry prostym tekstem */
+.mc.ml { font-style: italic; }
+.mc.k-fn, .mc.k-im { font-style: normal; }
+.mc.k-unit { color: #14237a; font-style: normal; }
+.mc.k-undef { color: #b3261e; }
+.mc.mop { padding: 0 0.22em; }
+.mc.massign { padding: 0 0.3em; }
+.mc.mmul { padding: 0 0.12em; }
+
+/* ułamek: kreska ma leżeć na osi tekstu; pionowe położenie ustawia alignFractions() (MathView), bo wiersze liczą się od zawartości */
+.mfrac { display: inline-block; vertical-align: baseline; text-align: center; margin: 0 0.12em; line-height: 1.25; }
+.mfrac > .mseq { display: block; padding: 0 0.15em; min-height: 1.1em; min-width: 0.4em; }
+.mfbar { display: block; height: 0; border-top: 1.2px solid currentColor; margin: 0.06em 0; }
+
+/* wykładnik */
+.msup { display: inline-block; font-size: 0.72em; position: relative; top: calc(-0.55em - var(--lift, 0px)); margin-left: 0.04em; line-height: 1.2; }
+
+/* pierwiastek i nawias: linia bazowa to linia bazowa zawartości, a znak rozciąga się na całą wysokość */
+.msqrt { display: inline-flex; align-items: stretch; vertical-align: baseline; margin: 0 0.08em; }
+.msq-r { width: 0.85em; flex: none; display: block; overflow: visible; }
+.msq-b { display: inline-block; align-self: baseline; border-top: 1.2px solid currentColor; padding: 0.1em 0.12em 0 0.08em; margin-top: 0.06em; min-height: 1.2em; }
+
+.mparen { display: inline-flex; align-items: stretch; vertical-align: baseline; }
+.mpl, .mpr { width: 0.34em; flex: none; border: 1.3px solid currentColor; box-sizing: border-box; margin: 0.1em 0; }
+.mpl { border-right: none; border-radius: 0.5em 0 0 0.5em / 50% 0 0 50%; margin-right: 0.06em; }
+.mpr { border-left: none; border-radius: 0 0.5em 0.5em 0 / 0 50% 50% 0; margin-left: 0.06em; }
+.mpb { display: inline-block; align-self: baseline; }
+
+/* kursor i zaznaczenie */
+.mcaret { display: inline-block; width: 0; height: 0; margin: 0; vertical-align: baseline; position: relative; z-index: 2; pointer-events: none; }
+/* kreska kursora jest rysowana poza układem, żeby jego położenie nie zmieniało wysokości wiersza ani pozycji wykładników */
+.mcaret::before { content: ''; position: absolute; left: 0; bottom: -0.2em; height: 1.15em; border-left: 1.5px solid #1e5ac8; animation: mblink 1.05s steps(1) infinite; }
+@keyframes mblink { 50% { border-left-color: transparent; } }
+.msel { background: rgba(30, 90, 200, 0.28); border-radius: 2px; }
+/* zaznaczona potęga: tło tylko pod (podniesionym) wykładnikiem, a nie pod całym wierszem */
+.msup-w.msel { background: none; }
+.msup-w.msel > .msup { background: rgba(30, 90, 200, 0.28); border-radius: 2px; }
+
+/* wynik za wzorem */
+.mres { display: inline-block; margin-left: 0.05em; cursor: text; }
+.mres .mq { padding-right: 0.3em; }
+.mres .mval { font-style: normal; }
+.mres .merr { color: #b3261e; font-size: 0.78em; font-family: 'Segoe UI', Arial, sans-serif; padding: 0 0.3em; border: 1px solid #e3a8a4; border-radius: 3px; background: #fdf1f0; }
+
+/* plusik i ramka zaznaczania */
+.mplus { position: absolute; width: 17px; height: 17px; margin: -8px 0 0 -8px; pointer-events: none; }
+.mplus::before, .mplus::after { content: ''; position: absolute; background: #1e5ac8; }
+.mplus::before { left: 0; right: 0; top: 8px; height: 1.5px; }
+.mplus::after { top: 0; bottom: 0; left: 8px; width: 1.5px; }
+.mmarq { position: absolute; border: 1px dashed #1e5ac8; background: rgba(30, 90, 200, 0.1); pointer-events: none; }
+
+.mtext { display: block; box-sizing: content-box; margin: 0; padding: 0; border: 0; outline: none; background: transparent; resize: none; overflow: hidden; color: inherit; font: inherit; line-height: 1.5; white-space: pre; field-sizing: content; min-width: 2ch; cursor: text; }
+.mbase { display: inline-block; width: 0; height: 0; }
+.munit { margin-left: 0.25em; cursor: text; }
+.munit .mc { font-style: normal; color: #14237a; }
+.munit .mc.k-undef { color: #b3261e; }
+.munit .mc.mop, .munit .mc.mmul { color: #14237a; }
+.mc.mgap { margin-left: 0.16em; }
+
+/* stopień pierwiastka: mały, nad „daszkiem” znaku pierwiastka */
+.msq-i { display: inline-block; align-self: flex-start; font-size: 0.6em; margin: 0 -0.55em 0 0.1em; position: relative; z-index: 1; line-height: 1.2; }
+.msq-i > .mseq { min-width: 0.3em; }
+.mreg:not(.editing) .msq-empty { display: none; }
+/* puste miejsca (□) widać tylko podczas edycji wzoru */
+.mreg:not(.editing) .mph { border-color: transparent; }
+/* edycja symbolu działania: powolne pulsowanie czarny–niebieski (zmienia się tylko kolor symbolu, nie tło) */
+.mc.mopedit, .munit .mc.mopedit, .mfbar.mopedit, .msq-r.mopedit, .mhat.mopedit, .mpl.mopedit, .mpr.mopedit { animation: mpulse 1.5s ease-in-out infinite; }
+.midx-b.mopedit-bx { animation: mpulsebx 1.5s ease-in-out infinite; }
+@keyframes mpulsebx { 0%, 100% { border-color: #fff; } 50% { border-color: #1e5ac8; } }
+.msq-b.mopedit-line { animation: mpulseb 1.5s ease-in-out infinite; }
+@keyframes mpulse { 0%, 100% { color: #fff; } 50% { color: #1e5ac8; } }
+@keyframes mpulseb { 0%, 100% { border-top-color: #fff; } 50% { border-top-color: #1e5ac8; } }
+
+/* potęga: daszek „^” pod wykładnikiem widać tylko w trakcie edycji (nie zajmuje miejsca) */
+.msup-w { display: inline-block; position: relative; }
+.mhat { position: absolute; left: 0.04em; top: 100%; margin-top: -0.12em; width: 0.6em; height: 0.36em; color: #6b7280; pointer-events: none; }
+.mhat svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.mreg:not(.editing) .mhat { visibility: hidden; }
+
+/* indeks dolny w nazwie zmiennej */
+.msub { display: inline-block; font-size: 0.7em; position: relative; top: 0.28em; margin-left: 0.04em; line-height: 1.2; }
+.mc.msep { padding-right: 0.3em; }
+
+/* przenoszenie pól: ten sam kursor i ramka, bez względu na to, co jest pod wskaźnikiem */
+.mdragging, .mdragging * { cursor: move !important; }
+.mdragging .mreg:not(.sel) { border-color: transparent !important; background: none !important; }
+.mdragging .mreg.sel { border-color: #1e5ac8 !important; border-style: solid !important; }
+
+/* ---- ciągi, indeksy i macierze ---- */
+.mc.mrng { margin: 0 0.14em; letter-spacing: 0.06em; }
+/* indeks macierzowy: mały szary lewy nawias kwadratowy z lewej strony indeksu, na dole */
+.midx { display: inline-block; font-size: 0.7em; position: relative; top: 0.28em; margin-left: 0.04em; line-height: 1.2; }
+.midx-b { position: absolute; left: -0.62em; bottom: -0.3em; width: 0.32em; height: 0.8em; border: 1.3px solid #9aa0a8; border-right: none; box-sizing: border-box; pointer-events: none; }
+/* symbol indeksu leży pod nazwą macierzy (nie zajmuje miejsca) i jest widoczny tylko w edycji */
+.mreg:not(.editing) .midx-b { display: none; }
+/* indeks bez bazy (placeholder przed nim) */
+/* macierz z indeksem dolnym: indeks macierzowy trochę niżej */
+.midx.midx-low { top: 0.5em; }
+/* macierz */
+.mmat { display: inline-grid; position: relative; vertical-align: middle; gap: 0.22em 1em; padding: 0.18em 0.62em; margin: 0 0.1em; line-height: 1.25; }
+.mmat::before, .mmat::after { content: ''; position: absolute; top: 0; bottom: 0; width: 0.3em; border: 1.3px solid currentColor; box-sizing: border-box; }
+.mmat::before { left: 0; border-right: none; }
+.mmat::after { right: 0; border-left: none; }
+.mmc { display: block; text-align: center; min-width: 0.6em; }
+.mmc > .mseq { display: inline-block; min-width: 0.55em; }
+.mmat-res { margin-right: 0.15em; }
+.munit-cell { margin-left: 0.12em; }
+
+/* transpozycja: prosta litera T w indeksie górnym */
+.mc.mtr { font-style: normal; font-size: 0.72em; position: relative; top: -0.55em; margin-left: 0.04em; padding: 0 0.05em; }
+/* wyznacznik / wartość bezwzględna: pionowe kreski zamiast nawiasów okrągłych */
+.mparen.mcall { margin-left: 0.3em; }
+.mdetn > .mpl, .mdetn > .mpr { width: 0; border: none; border-left: 1.4px solid currentColor; border-radius: 0; margin: 0.1em 0.16em; }
+
+/* błędy: obiekt z błędem zawsze na czerwono; komunikat pod polem tylko w trakcie edycji */
+.mc.merr-obj:not(.mopedit), .mc.merr-obj.k-var:not(.mopedit), .mc.merr-obj.k-unit:not(.mopedit) { color: #d32f2f; }
+.mfrac.merr-obj > .mfbar:not(.mopedit) { border-top-color: #d32f2f; }
+.msqrt.merr-obj > .msq-r:not(.mopedit) { color: #d32f2f; }
+.msqrt.merr-obj > .msq-b { border-top-color: #d32f2f; }
+.mparen.merr-obj > .mpl:not(.mopedit), .mparen.merr-obj > .mpr:not(.mopedit) { color: #d32f2f; }
+.mmat.mopedit-m::before, .mmat.mopedit-m::after { animation: mpulsebx 1.5s ease-in-out infinite; }
+.mmat.merr-obj::before, .mmat.merr-obj::after { border-color: #d32f2f; }
+.midx.merr-obj, .msup-w.merr-obj > .msup, .msub.merr-obj { color: #d32f2f; }
+.mph.merr-obj { border-color: #d32f2f; border-style: solid; }
+.mreg:not(.editing) .mph.merr-obj { border-color: #d32f2f; }
+.merr-msg { position: absolute; left: 0; top: 100%; margin-top: 2px; z-index: 30; pointer-events: none; color: #b3261e; font: 12px/1.3 'Segoe UI', Arial, sans-serif; padding: 2px 7px; border: 1px solid #e3a8a4; border-radius: 3px; background: #fdf1f0; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18); }
+
+/* wynik: pojedyncze znaki (kursor i zaznaczenie mogą stać między nimi) */
+.rg { display: inline-block; white-space: pre; }
+.rg-sup { font-size: 0.72em; position: relative; top: -0.55em; }
+[data-rcell] { display: inline-block; }
+.mmc.msel { border-radius: 3px; }
+.mnest { display: inline-flex; align-items: center; } .rg-n { display: inline-block; }
+.mnest { padding: 0.15em 0.2em; } .mmat-res .mmc > .mnest, .mmc .mnest { margin: 0 0.15em; }
