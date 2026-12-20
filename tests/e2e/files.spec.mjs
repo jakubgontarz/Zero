@@ -1,5 +1,5 @@
 /** Złamania wierszy, schowek, karty i pytanie o niezapisane zmiany. */
-import { newSheetPage, sheetBox, typeField, typeKeys, regionTexts, deselect } from './lib.mjs';
+import { newSheetPage, sheetBox, typeField, typeKeys, regionTexts, deselect, clickTool } from './lib.mjs';
 
 export default async function ({ browser, url, t }) {
   const { page, errors } = await newSheetPage(browser, url);
@@ -7,7 +7,7 @@ export default async function ({ browser, url, t }) {
 
   // Equation Break: przycisk „+↲” łamie wiersz przy dodawaniu
   await typeField(page, 130, '1+2', { commit: false });
-  await page.getByTestId('tool-\u0001b+').click();
+  await clickTool(page, '\u0001b+');
   await typeKeys(page, '3=');
   await page.keyboard.press('Escape');
   await page.waitForTimeout(150);

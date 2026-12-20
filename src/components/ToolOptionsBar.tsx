@@ -7,7 +7,7 @@ import React from 'react';
 import { ScrubField } from './ScrubField.tsx';
 import { NOTATION_LIST } from '../core/Worksheet.ts';
 import type { Notation, SheetOptions } from '../core/Worksheet.ts';
-import { KEY_BRK } from '../core/MathEdit.ts';
+import { OperatorsMenu } from './OperatorsMenu.tsx';
 
 interface Props {
   options: SheetOptions;
@@ -34,33 +34,13 @@ const BTN =
 
 const NOTATION_LABEL: Record<Notation, string> = { general: 'Ogólny', decimal: 'Dziesiętny', scientific: 'Naukowy', engineering: 'Inżynierski', percent: 'Procentowy' };
 
-const TOOLS: { key: string; label: React.ReactNode; title: string }[] = [
-  { key: '+', label: '+', title: 'Dodawanie (+)' },
-  { key: '-', label: '−', title: 'Odejmowanie (−)' },
-  { key: '*', label: '·', title: 'Mnożenie (*)' },
-  { key: '/', label: '÷', title: 'Dzielenie – ułamek (/)' },
-  { key: '^', label: <span>x<sup className="text-[9px]">n</sup></span>, title: 'Potęga (^)' },
-  { key: '\\', label: '√', title: 'Pierwiastek (\\)' },
-  { key: '(', label: '( )', title: 'Nawias (()' },
-  { key: ':', label: ':=', title: 'Definicja zmiennej (:)' },
-  { key: '=', label: '=', title: 'Pokaż wynik (=)' },
-  { key: KEY_BRK['+'], label: '+↲', title: 'Złamanie wiersza przy dodawaniu (Equation Break)' },
-  { key: KEY_BRK['-'], label: '−↲', title: 'Złamanie wiersza przy odejmowaniu (Equation Break)' },
-  { key: KEY_BRK['*'], label: '·↲', title: 'Złamanie wiersza przy mnożeniu (Equation Break)' },
-  { key: KEY_BRK['/'], label: '÷↲', title: 'Złamanie wiersza przy dzieleniu (Equation Break)' },
-];
-
 /**
- * Pasek opcji pod menu: elementy matematyczne wstawiane do wzoru oraz ustawienia arkusza (dokładność, czcionka).
+ * Pasek opcji pod menu: menu „Operatory” (elementy matematyczne wstawiane do wzoru) oraz ustawienia arkusza (dokładność, czcionka).
  * Przyciski nie zabierają fokusu z arkusza, więc można je mieszać z pisaniem z klawiatury.
  */
 export const ToolOptionsBar: React.FC<Props> = ({ options, onChange, onInsert, onText, scopeField, scopeCount, canReset, onReset, onDone }) => (
   <div data-testid="options-bar" className="h-9 bg-[color:var(--h-2b2b2b,#2b2b2b)] select-none flex items-center px-3 text-xs text-[color:var(--h-dddddd,#dddddd)] border-b border-[color:var(--h-1c1c1c,#1c1c1c)] gap-1.5 overflow-x-auto scrollbar-none flex-nowrap" onMouseDown={(e) => (e.target as HTMLElement).closest('input,textarea,select') || e.preventDefault()}>
-    {TOOLS.map((t) => (
-      <button key={t.key} type="button" data-testid={`tool-${t.key}`} title={t.title} className={BTN} onClick={() => onInsert(t.key)}>
-        {t.label}
-      </button>
-    ))}
+    <OperatorsMenu onInsert={onInsert} btnClass={BTN} />
     <button type="button" data-testid="tool-text" title='Pole tekstowe (")' className={BTN} onClick={onText}>
       Aa
     </button>

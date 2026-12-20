@@ -5,7 +5,7 @@
 
 import React from 'react';
 import type { MathNode } from '../core/Worksheet.ts';
-import { isBrk } from '../core/Worksheet.ts';
+import { isBrk, isCmp, isLogic, EQ, NOT } from '../core/Worksheet.ts';
 import type { IdKind, NumView, ResMat, ResultView } from '../core/MathEval.ts';
 import type { Caret } from '../core/MathEdit.ts';
 import { seqKey, slotsOf, cellsBetween, TR, FACT, nodesToText, isEditOp } from '../core/MathEdit.ts';
@@ -58,6 +58,14 @@ function renderChar(n: Extract<MathNode, { t: 'ch' }>, idx: number, cx: Ctx, sel
   } else if (c === ':=') {
     cls += ' massign';
     txt = ':=';
+  } else if (c === EQ) {
+    // logiczne „równe”: gruby znak =
+    cls += ' mcmp meq';
+    txt = '=';
+  } else if (isCmp(c) || isLogic(c)) {
+    cls += ' mcmp';
+  } else if (c === NOT) {
+    cls += ' mnot';
   } else if (c === ',') {
     cls += ' msep';
   } else if (c === '..') {

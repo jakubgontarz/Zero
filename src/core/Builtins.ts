@@ -780,14 +780,18 @@ function usesName(a: Ast, name: string): boolean {
     case 'num':
       return false;
     case 'neg':
+    case 'not':
     case 'det':
     case 'tr':
     case 'fact':
       return usesName(a.a, name);
+    case 'cmp':
+      return a.args.some((q) => usesName(q, name));
     case 'sqrt':
       return usesName(a.a, name) || (!!a.n && usesName(a.n, name));
     case 'pow':
     case 'bin':
+    case 'lgc':
       return usesName(a.a, name) || usesName(a.b, name);
     case 'mat':
       return a.cells.some((c) => usesName(c, name));

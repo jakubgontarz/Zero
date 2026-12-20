@@ -69,6 +69,13 @@ export async function typeKeys(page, keys) {
   }
 }
 
+/** Klika przycisk z menu „Operatory” (otwiera panel, jeśli jest zamknięty); `key` to klawisz wstawiany do wzoru (`tool-<klawisz>`). */
+export async function clickTool(page, key) {
+  if (!(await page.getByTestId('operators-panel').count())) await page.getByTestId('tool-operators').click();
+  await page.getByTestId(`tool-${key}`).click();
+  await page.waitForTimeout(80);
+}
+
 /** Klika w pustą część arkusza (odznacza pola). */
 export async function deselect(page) {
   const bb = await sheetBox(page);

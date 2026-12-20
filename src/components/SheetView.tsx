@@ -1109,6 +1109,16 @@ export const SheetView = forwardRef<SheetHandle, Props>(function SheetView(
     },
   }));
 
+  /**
+   * Skróty znaków porównania i działań logicznych (jak w Mathcadzie Prime), po kodach klawiszy: Ctrl+= logiczne „równe”,
+   * Ctrl+3 ≠, Ctrl+Shift+7 ∧ (Ctrl+&), Ctrl+Shift+2 ∨ (Ctrl+@), Ctrl+Shift+1 ¬ (Ctrl+!). Tylko w edytowanym wzorze (poza nim Ctrl+= nadal powiększa); Ctrl+9 i Ctrl+0 zostają przy powiększaniu.
+   */
+  const relKey = (e: React.KeyboardEvent): string | null => {
+    if (e.altKey) return null;
+    if (!e.shiftKey) return e.code === 'Equal' ? ME.KEY_EQ : e.code === 'Digit3' ? '≠' : null;
+    return e.code === 'Digit7' ? '∧' : e.code === 'Digit2' ? '∨' : e.code === 'Digit1' ? '¬' : null;
+  };
+
   const onKeyDown = (e: React.KeyboardEvent) => {
     // schowek wprost z klawiatury (we wzorze, w polu tekstowym i na zaznaczonych polach), bez zależności od zdarzeń copy/paste okna
     if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey) {
@@ -1222,6 +1232,9 @@ export const SheetView = forwardRef<SheetHandle, Props>(function SheetView(
         } else if ((k === 't' || k === 'T') && e.shiftKey && !unit) {
           stop();
           run((ed) => ME.typeKey(ed, ME.KEY_TR));
+        } else if (!unit && relKey(e)) {
+          stop();
+          run((ed) => ME.typeKey(ed, relKey(e)!));
         }
         return;
       }

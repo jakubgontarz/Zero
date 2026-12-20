@@ -42,6 +42,10 @@
 .mc.mop { padding: 0 0.22em; }
 .mc.massign { padding: 0 0.3em; }
 .mc.mmul { padding: 0 0.12em; }
+/* porównania i działania logiczne (< > ≤ ≥ = ≠ ∧ ∨ ¬); gruby znak = to logiczne „równe” */
+.mc.mcmp { padding: 0 0.3em; font-style: normal; }
+.mc.meq { font-weight: 800; }
+.mc.mnot { padding: 0 0.12em 0 0; font-style: normal; }
 
 /* ułamek: kreska ma leżeć na osi tekstu; pionowe położenie ustawia alignFractions() (MathView), bo wiersze liczą się od zawartości */
 .mfrac { display: inline-block; vertical-align: baseline; text-align: center; margin: 0 0.12em; line-height: 1.25; }

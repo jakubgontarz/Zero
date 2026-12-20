@@ -64,7 +64,8 @@ Testy w przeglądarce (Playwright) nie są w repozytorium – patrz [Testy](#12-
 | `src/core/MathEdit.ts` | edytor WYSIWYG: kursor (`Caret`), zaznaczenie, wstawianie struktur, kasowanie, tryb edycji symbolu (`op`), macierze |
 | `src/components/MathView.tsx`, `src/math.css` | rysowanie wzorów i wyników; atrybuty `data-*` używane przez mysz |
 | `src/components/SheetView.tsx` | strona, plusik, pola, mysz (`hitTest`, `findOp`), klawiatura, schowek, przenoszenie, ramka zaznaczenia, wiele stron |
-| `src/components/ToolOptionsBar.tsx` | pasek: przyciski działań, zapis liczb, końcowe zera, dokładność, czcionka |
+| `src/components/ToolOptionsBar.tsx` | pasek: przycisk „Operatory”, zapis liczb, końcowe zera, dokładność, czcionka |
+| `src/components/OperatorsMenu.tsx` | menu „Operatory”: panel z kategoriami (tablica `OPERATOR_GROUPS`) |
 | `src/components/StatusBar.tsx` | pozycja kursora (mm), widok strony/szkicu, zoom |
 | `src/components/menus.ts`, `MenuBar.tsx` | budowa menu (Plik, Edycja, Dokument, Widok, Pomoc) |
 | `src/components/FunctionsDialog.tsx`, `MarginsDialog.tsx`, `SheetPropsDialog.tsx`, `SettingsDialog.tsx`, `AboutDialog.tsx` | okna dialogowe (powłoka: `DialogWindow.tsx`, stos okien: `core/dialogStack.ts`) |
@@ -85,7 +86,7 @@ Region    { id, kind:'math'|'text', x, y (px, wielokrotność siatki), body: Mat
 MathNode  = ch{c} | struct{t: frac|sqrt|paren|sup|sub|idx|det, s: MathNode[][]} | mat{r,c,s: MathNode[][]}
 ```
 
-- Wzór to **ciąg węzłów** (`body`). `ch` to pojedynczy znak (cyfra, litera, `+ - * :=`, `ᵀ`, `!`, `,`, `..`, złamania `↲+ ↲- ↲* ↲/`);
+- Wzór to **ciąg węzłów** (`body`). `ch` to pojedynczy znak (cyfra, litera, `+ - * :=`, `ᵀ`, `!`, `,`, `..`, złamania `↲+ ↲- ↲* ↲/`, porównania `< > ≤ ≥ == ≠`, logiczne `∧ ∨ ¬`; `==` to gruby znak „równe”, stałe `EQ`, `NOT`, `isCmp`, `isLogic` w `Worksheet.ts`);
   struktury mają własne ciągi potomne `s` (frac: licznik, mianownik; sqrt: stopień, podpierwiastkowa; macierz: komórki wierszami).
   `sup` dotyczy węzła stojącego przed nim; `sub` to indeks dolny nazwy (`a_1`); `idx` to indeks macierzowy `[ ]`.
 - Format pliku to JSON (rozszerzenie `.zws`). **Każde nowe pole modelu** wymaga: wartości domyślnej w `defaultData`/`Region`, normalizacji
@@ -209,9 +210,10 @@ kind `'fn'` (prosty krój). Rejestr zasila okno **Pomoc › Funkcje wbudowane…
 
 ## 9. Pasek narzędzi, ustawienia, formatowanie
 
-- `ToolOptionsBar`: przyciski wstawiające działania (`onInsert(klawisz)` → `SheetView.typeKey`) – obecnie `+ − · ÷ ^ √ ( ) := =` i cztery
-  złamania wiersza; lista zapisu liczb, przełącznik końcowych zer, miejsca dziesiętne, czcionka, ↺. Brak przycisków dla macierzy, `| |`, `[ ]`, `ᵀ`, `!`
-  (są tylko skróty klawiszowe) – dopisz przyciski w tablicy `TOOLS`, jeśli mają być na pasku.
+- `ToolOptionsBar`: jeden przycisk **Operatory** (`OperatorsMenu`) wysuwa panel z kategoriami jak w Mathcad Prime: Algebra, Złamanie wiersza, Rachunek
+  różniczkowy, Porównania, Definicje i obliczenia, Inżynieria, Wektory i macierze. Pozycja z `keys` wstawia klawisze (`onInsert(klawisz)` → `SheetView.typeKey`);
+  pozycja bez `keys` to działanie jeszcze nieobsługiwane (wyszarzona, bez akcji: `÷` w linii, `%`, `∫`, `d/dx`, `Σ`, `Π`, `∈`, `⊕`, `×`, `‖x‖` itd.).
+  Nowy przycisk dopisz w `OPERATOR_GROUPS` (`data-testid` = `tool-<pierwszy klawisz>` albo `id`). Poza menu: lista zapisu liczb, przełącznik końcowych zer, miejsca dziesiętne, czcionka, ↺.
 - **Zakres** ustawień formatu (`App.changeOptions`): edytowane pole, a gdy go nie ma – **zaznaczone pola** (ramka, Ctrl+A, Shift+klik), a gdy
   nie ma żadnych – ustawienia dokumentu (`SheetData.options`). Pole przechowuje własne wartości (`fontSize/precision/notation/zeros`, `null` = jak w
   dokumencie); ↺ zeruje je do `null`. Nowa opcja formatu = pole w `SheetOptions` **i** w `Region` + `sanitize` + `changeOptions` + `ToolOptionsBar`.
@@ -239,6 +241,11 @@ kind `'fn'` (prosty krój). Rejestr zasila okno **Pomoc › Funkcje wbudowane…
 - Ciągi i indeksy: `a, b .. c` wektor; `a .. c` liczby całkowite; `A[i,j]`, `v[0..2]` (numeracja od `ORIGIN`); macierz zagnieżdżona jako element.
   Działania na macierzach: `+ −` (te same wymiary), `·`, `/` przez liczbę, `^-1`, `^n`, `ᵀ`, `|A|`. Zagnieżdżone macierze: `+ − · /` element po elemencie.
 - **Funkcje użytkownika** `f(x, y) := …`; nazwa przed nawiasem to wywołanie, jeśli funkcja istnieje, inaczej mnożenie (`a(2+1)`; `2(3)` to zawsze mnożenie).
+- **Porównania i logika** (menu Operatory › Porównania): `<` `>`; `≤` `≥` powstają przez `=` zaraz po `<` / `>` (także na zaznaczonym znaku); gruby `=` (logiczne „równe”) to `Ctrl+=`
+  (tylko w edytowanym wzorze; poza nim `Ctrl+=` nadal powiększa), `≠` `Ctrl+3` (w przeglądarce Chrome zajmuje je przełączanie kart, w Tauri działa), `∧` `Ctrl+Shift+7`, `∨` `Ctrl+Shift+2`,
+  `¬` `Ctrl+Shift+1`. Prawda to 1, fałsz 0: `1<2=` daje 1. Niezerowa wartość jest prawdą. Priorytet od najsłabszego: `∨`, `∧`, `¬`, porównania, `+ −`, reszta;
+  łańcuch `a<b<c` to `(a<b)∧(b<c)`. Macierze element po elemencie, jednostki muszą być zgodne, równość z tolerancją 1e-12, zespolone tylko `=`/`≠`.
+  Szczegóły w `docs/FUNKCJE.md`. Znaki te mają najniższy priorytet, więc wpisane po zaznaczeniu same nie dają nawiasu (`prec`/`needsParen` w `MathEdit.ts`).
 - **Złamanie wiersza** (Equation Break): przyciski `+↲ −↲ ·↲ ÷↲`; na końcu wiersza ↲, następny wiersz zaczyna się znakiem działania (przy `:=` – pod
   treścią za nim); wynik stoi przy pierwszym wierszu. Węzeł złamania to `ch` z `c ∈ {'↲+','↲-','↲*','↲/'}` (`isBrk`, `brkOp`).
 - **Wyniki**: wynik macierzowy ze wspólną jednostką ma ją raz za macierzą (edytowalną); przy różnych jednostkach każdy element ma własną. Kursor
@@ -281,20 +288,21 @@ historia zostają w `Worksheet.ts`, interfejs nie powinien znać logiki oblicze�
 - `npm test` (Node ≥ 22.7, bez przeglądarki) uruchamia `tests/all.ts`: `logic.ts` (zespolone, `!`, gcd/lcm, eigen, przypisanie do macierzy, formaty liczb),
   `core.ts` (jednostki, zmienne, macierze, indeksy, zakresy, funkcje użytkownika, `Worksheet`: zapis/odczyt/cofanie/`sanitize`, geometria, klawisze `MathEdit`),
   `builtins.ts` (przypadek dla **każdej** funkcji z `BUILTINS` i stałej oraz kontrola pokrycia – test pada, gdy zarejestrowana funkcja nie ma przypadku)
+  `operators.ts` (porównania, logika, priorytety, jednostki, macierze, edytor, zapis pliku)
   i `fixtures.ts` (prawdziwy plik `tests/fixtures/mes.zws`: kratownica MES, wyznacznik 9.079, przemieszczenia, siły, naprężenia, reakcje).
   Pomocnicy w `tests/helpers.ts`: wzory buduje się **tak jak z klawiatury** – `typed('(1+2i)(1-2i)=')` wywołuje `ME.typeKey` na każdym znaku
-  (pamiętaj: `x^2-2` wstawia `-2` do wykładnika; wyjście ze struktury to strzałka →, oznaczana `>`; dedykowane budowanie węzłami: `call`, `mat`, `paren`).
+  (pamiętaj: `x^2-2` wstawia `-2` do wykładnika; wyjście ze struktury to strzałka →, oznaczana `>` – gdy potrzebny jest znak „większe”, użyj `typedKeys([...])`; dedykowane budowanie węzłami: `call`, `mat`, `paren`).
   `run([ciała pól], {notation, zeros, precision})` zwraca tekst wyniku ostatniego pola (`ERR: …` dla błędu). Każda nowa funkcja/operator/format dostaje tu test.
 - `npm run test:e2e` → `tests/e2e/run.mjs`: testy interfejsu w prawdziwej przeglądarce (Playwright + Chromium). Sam uruchamia serwer Vite na porcie 3111,
   jeśli nie działa; argumenty to prefiksy nazw specyfikacji (`npm run test:e2e -- matrices`). Playwright: lokalnie (`npm i -D playwright && npx playwright install chromium`)
   albo globalnie – `lib.mjs::loadPlaywright()` szuka obu. Specyfikacje `*.spec.mjs`: `editing` (pisanie, undo, zaznaczanie), `symbols` (klik w operatory,
   nawiasy, kreski ułamka, pierwiastki, `:=`, `!`, konwersje klawiszami), `matrices`, `numbers` (notacje, zera, zakres: dokument/zaznaczone/edytowane, reset),
   `units`, `document` (widoki, siatka, marginesy, zoom, dokładanie stron), `dialogs` (funkcje, o programie, ustawienia, wyszukiwarka poleceń, właściwości,
-  paski), `files` (Equation Break, schowek, cofanie, karty, pytanie o niezapisane zmiany), `fixes` (regresje: stopień pierwiastka, kursor po cofnięciu, podgląd przeciągania między stronami). Pomocnicy `lib.mjs`: `newSheetPage`, `sheetBox`, `typeField`
+  paski), `files` (Equation Break, schowek, cofanie, karty, pytanie o niezapisane zmiany), `operators` (menu Operatory, porównania i logika, skróty), `fixes` (regresje: stopień pierwiastka, kursor po cofnięciu, podgląd przeciągania między stronami). Pomocnicy `lib.mjs`: `newSheetPage`, `sheetBox`, `clickTool` (klika przycisk w menu Operatory), `typeField`
   (`>` = →, `\t` Tab, `\n` Enter), `typeKeys`, `deselect`, `regionTexts`, `clickCenter`.
   Wzorzec do nowych: Ctrl+N, `[data-testid=sheet-page]` → `boundingBox`, klik w arkusz = plusik, Escape zatwierdza i zostawia pole zaznaczone (stąd zakres paska
   opcji), klik w pustym miejscu odznacza. Pozycje menu Widok (`keepOpen`) nie zamykają menu. Wysokość arkusza rośnie, gdy plusik zejdzie na nową stronę
-  (jedna kotwica `sheet-page`, nie jedna na stronę). Przyciski z klawiszami sterującymi: `page.getByTestId('tool-\u0001b+')`.
+  (jedna kotwica `sheet-page`, nie jedna na stronę). Przyciski menu Operatory: najpierw `tool-operators`, potem np. `tool-\u0001b+` (użyj `clickTool`).
 - Nie ma testów druku, okien natywnych Tauri ani pobierania/zapisu plików na dysk.
 
 ## 13. Pułapki i wskazówki
@@ -313,7 +321,7 @@ historia zostają w `Worksheet.ts`, interfejs nie powinien znać logiki oblicze�
 - Funkcje tylko rzeczywiste: `max, min, median, stdev, var, prod, sort, csort, rsort, rank, rref, mod, floor, ceil, round, trunc, sign, root, linterp…`.
 - `eigenvals/eigenvecs`: przy powtarzających się wartościach własnych macierzy niesymetrycznej wektory mogą różnić się od Mathcada (dowolność bazy).
 - Macierze zagnieżdżone: bez odwracania i wyznacznika. Zakres macierzy ≤ 40×40 w edytorze (`MAT_MAX`).
-- Na pasku narzędzi brak przycisków dla macierzy, wartości bezwzględnej/wyznacznika, indeksu, transpozycji i silni.
+- Menu Operatory ma wyszarzone pozycje bez działania (rachunek różniczkowy, `∈`, `⊕`, `÷` w linii, `%`, iloczyn wektorowy, norma itd.). Ctrl+9/Ctrl+0 (`≤`/`≥` w Mathcadzie) zostają przy powiększaniu.
 
 
 ## 15. Tauri

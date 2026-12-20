@@ -21,6 +21,13 @@ export function typed(text: string): MathNode[] {
   return ed.body;
 }
 
+/** Jak `typed`, ale klawisze podane tablicą – bez znaku specjalnego `>` (w `typed` to strzałka, a tu bywa „większe”). */
+export function typedKeys(keys: string[]): MathNode[] {
+  const ed: ME.Ed = { body: [], result: false, caret: { path: [], i: 0, anchor: null, res: false } };
+  for (const k of keys) ME.typeKey(ed, k);
+  return ed.body;
+}
+
 export interface Opts {
   notation?: 'general' | 'decimal' | 'scientific' | 'engineering' | 'percent';
   zeros?: boolean;

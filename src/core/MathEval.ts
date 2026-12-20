@@ -12,8 +12,8 @@
  * przedefiniowywać.
  */
 
-import { newId, isBrk, brkOp } from './Worksheet.ts';
-import type { MathNode, Notation, Region, SheetData } from './Worksheet.ts';
+import { newId, isBrk, brkOp, isCmp, isLogic, NOT } from './Worksheet.ts';
+import type { MathNode, Notation, Region, SheetData, CmpOp, LogicOp } from './Worksheet.ts';
 import { BUILTINS, CONSTANTS } from './Builtins.ts';
 import { cadd, cdiv, cmul, cpow, csub, cabs, clog, cexp, csqrt, type C } from './Complex.ts';
 
@@ -166,6 +166,11 @@ type AstK =
   | { k: 'id'; name: string; ids: string[] }
   | { k: 'bin'; op: '+' | '-' | '*' | '/'; a: Ast; b: Ast }
   | { k: 'neg'; a: Ast }
+  /** negacja logiczna ¬a: 1 dla zera, inaczej 0 */
+  | { k: 'not'; a: Ast }
+  /** porównanie (także łańcuch a<b≤c = (a<b)∧(b≤c)); `ops[i]` łączy `args[i]` i `args[i+1]` */
+  | { k: 'cmp'; ops: { op: CmpOp; nid?: string }[]; args: Ast[] }
+  | { k: 'lgc'; op: LogicOp; a: Ast; b: Ast }
   | { k: 'pow'; a: Ast; b: Ast }
   | { k: 'sqrt'; a: Ast; n?: Ast }
   | { k: 'idx'; a: Ast; idx: Ast[] }
@@ -180,6 +185,8 @@ type TokK =
   | { k: 'num'; v: number; im?: number }
   | { k: 'id'; name: string; ids: string[] }
   | { k: 'op'; c: '+' | '-' | '*' | '/' }
+  | { k: 'cmp'; c: CmpOp }
+  | { k: 'lgc'; c: LogicOp | typeof NOT }
   | { k: 'assign' }
   | { k: 'grp'; ast: Ast; args?: Ast[] }
   | { k: 'sup'; ast: Ast }
@@ -201,7 +208,7 @@ interface IdRef {
 }
 
 const isDigit = (c: string): boolean => c.length === 1 && c >= '0' && c <= '9';
-const isOpChar = (c: string): boolean => isBrk(c) || c === '+' || c === '-' || c === '*' || c === ':=' || c === ',' || c === '..' || c === 'ᵀ' || c === '!';
+const isOpChar = (c: string): boolean => isBrk(c) || c === '+' || c === '-' || c === '*' || c === ':=' || c === ',' || c === '..' || c === 'ᵀ' || c === '!' || isCmp(c) || isLogic(c) || c === NOT;
 
 /** Zamienia ciąg węzłów na żetony; zagnieżdżone struktury analizuje od razu. `seen` zbiera wszystkie nazwy (także przy błędzie). */
 function lex(nodes: MathNode[], seen: IdRef[]): Tok[] {
@@ -232,6 +239,12 @@ function lex(nodes: MathNode[], seen: IdRef[]): Tok[] {
         } else toks.push({ k: 'num', v: parseFloat(txt) });
       } else if (c === '+' || c === '-' || c === '*' || c === '/') {
         toks.push({ k: 'op', c, nid: n.id });
+        i++;
+      } else if (isCmp(c)) {
+        toks.push({ k: 'cmp', c, nid: n.id });
+        i++;
+      } else if (isLogic(c) || c === NOT) {
+        toks.push({ k: 'lgc', c: c as LogicOp | typeof NOT, nid: n.id });
         i++;
       } else if (c === ':=') {
         toks.push({ k: 'assign', nid: n.id });
@@ -375,9 +388,52 @@ class Parser {
     }
     return this.power();
   }
+  /** Alternatywa  a ∨ b  (najniższy priorytet; ∧ wiąże mocniej). */
+  private disj(): Ast {
+    return this.logic('∨', () => this.conj());
+  }
+  private conj(): Ast {
+    return this.logic('∧', () => this.neg());
+  }
+  private logic(op: LogicOp, operand: () => Ast): Ast {
+    let a = operand();
+    for (;;) {
+      const t = this.peek();
+      if (t && t.k === 'lgc' && t.c === op) {
+        this.p++;
+        this.ctx = t.nid;
+        a = { k: 'lgc', op, nid: t.nid, a, b: operand() };
+      } else return a;
+    }
+  }
+  /** Negacja ¬a obejmuje porównanie (¬a<b to ¬(a<b)), tak jak „not” w językach programowania. */
+  private neg(): Ast {
+    const t = this.peek();
+    if (t && t.k === 'lgc' && t.c === NOT) {
+      this.p++;
+      this.ctx = t.nid;
+      return { k: 'not', nid: t.nid, a: this.neg() };
+    }
+    return this.cmpChain();
+  }
+  /** Porównania; łańcuch a < b ≤ c oznacza (a<b) ∧ (b≤c). */
+  private cmpChain(): Ast {
+    const first = this.expr();
+    const ops: { op: CmpOp; nid?: string }[] = [];
+    const args: Ast[] = [first];
+    for (;;) {
+      const t = this.peek();
+      if (!t || t.k !== 'cmp') break;
+      this.p++;
+      this.ctx = t.nid;
+      ops.push({ op: t.c, nid: t.nid });
+      args.push(this.expr());
+    }
+    return ops.length ? { k: 'cmp', nid: ops[0].nid, ops, args } : first;
+  }
   /** Wyrażenie najwyższego poziomu: zwykłe albo ciąg  a,b..c  /  a..c. */
   top(): Ast {
-    const a = this.expr();
+    const a = this.disj();
     const t = this.peek();
     if (t && t.k === 'comma') {
       this.p++;
@@ -580,6 +636,44 @@ export function binOp(op: '+' | '-' | '*' | '/', x: Value, y: Value): Value {
   }
 }
 
+// ---- porównania i działania logiczne (wynik: 1 = prawda, 0 = fałsz) ----
+
+const NESTCMP = 'Porównania i działania logiczne nie obsługują macierzy zagnieżdżonych';
+
+/** Wartość logiczna: każda liczba różna od zera (także zespolona) to prawda. */
+function truth(v: Val): boolean {
+  if (v.nest) throw new MathError(NESTCMP);
+  return v.v !== 0 || !!v.im;
+}
+
+/** Działanie na dwóch wartościach: dwie liczby, liczba i macierz albo dwie macierze (te same wymiary) – element po elemencie. */
+function zip2(x: Value, y: Value, f: (a: Val, b: Val) => boolean): Value {
+  const one = (a: Val, b: Val): Val => scalar(f(a, b) ? 1 : 0);
+  if (!isMat(x) && !isMat(y)) return one(x, y);
+  if (isMat(x) && isMat(y)) {
+    if (x.r !== y.r || x.c !== y.c) throw new MathError('Macierze mają różne wymiary');
+    return mkMat(x.r, x.c, x.v.map((e, i) => one(e, y.v[i])));
+  }
+  if (isMat(x)) return mkMat(x.r, x.c, x.v.map((e) => one(e, y as Val)));
+  return mkMat((y as Mat).r, (y as Mat).c, (y as Mat).v.map((e) => one(x as Val, e)));
+}
+
+/** Porównanie dwóch liczb z jednostkami; „równe” z tolerancją względną 1e-12 (jak zerowanie szumu przy wyświetlaniu). */
+function cmpVal(op: CmpOp, x: Val, y: Val): boolean {
+  if (x.nest || y.nest) throw new MathError(NESTCMP);
+  const d = scalarBin('-', x, y); // zgłasza „Niezgodne jednostki”; zero bez jednostki pasuje do dowolnej
+  const scale = Math.max(Math.hypot(x.v, x.im ?? 0), Math.hypot(y.v, y.im ?? 0));
+  const near = Math.hypot(d.v, d.im ?? 0) <= 1e-12 * scale;
+  if (op === '==') return near;
+  if (op === '≠') return !near;
+  if (x.im || y.im) throw new MathError('Znaki < > ≤ ≥ wymagają liczb rzeczywistych');
+  return op === '<' ? d.v < 0 && !near : op === '>' ? d.v > 0 && !near : op === '≤' ? d.v < 0 || near : d.v > 0 || near;
+}
+
+export const compareV = (op: CmpOp, x: Value, y: Value): Value => zip2(x, y, (a, b) => cmpVal(op, a, b));
+export const logicV = (op: LogicOp, x: Value, y: Value): Value => zip2(x, y, (a, b) => (op === '∧' ? truth(a) && truth(b) : truth(a) || truth(b)));
+export const notV = (x: Value): Value => (isMat(x) ? mkMat(x.r, x.c, x.v.map((e) => scalar(truth(e) ? 0 : 1))) : scalar(truth(x) ? 0 : 1));
+
 /**
  * Eliminacja Gaussa–Jordana na liczbach zespolonych z wyborem elementu głównego (po module).
  * Zwraca wyznacznik i (gdy `wantInv`) macierz odwrotną; osobliwość oceniana po elemencie głównym względem największego elementu.
@@ -735,10 +829,14 @@ function freeNames(a: Ast, out: Set<string>): void {
     case 'num':
       return;
     case 'neg':
+    case 'not':
     case 'det':
     case 'tr':
     case 'fact':
       freeNames(a.a, out);
+      return;
+    case 'cmp':
+      a.args.forEach((q) => freeNames(q, out));
       return;
     case 'sqrt':
       if (a.n) freeNames(a.n, out);
@@ -746,6 +844,7 @@ function freeNames(a: Ast, out: Set<string>): void {
       return;
     case 'pow':
     case 'bin':
+    case 'lgc':
       freeNames(a.a, out);
       freeNames(a.b, out);
       return;
@@ -841,10 +940,14 @@ function collectRootVars(a: Ast, out: Set<string>): void {
       a.args.forEach((q) => collectRootVars(q, out));
       return;
     case 'neg':
+    case 'not':
     case 'det':
     case 'tr':
     case 'fact':
       collectRootVars(a.a, out);
+      return;
+    case 'cmp':
+      a.args.forEach((q) => collectRootVars(q, out));
       return;
     case 'sqrt':
       if (a.n) collectRootVars(a.n, out);
@@ -852,6 +955,7 @@ function collectRootVars(a: Ast, out: Set<string>): void {
       return;
     case 'pow':
     case 'bin':
+    case 'lgc':
       collectRootVars(a.a, out);
       collectRootVars(a.b, out);
       return;
@@ -941,6 +1045,25 @@ function evalAst0(a: Ast, env: Env): Value {
     case 'neg': {
       const x = evalAst(a.a, env);
       return isMat(x) ? mkMat(x.r, x.c, x.v.map(negV)) : negV(x);
+    }
+    case 'not':
+      return notV(evalAst(a.a, env));
+    case 'lgc':
+      return logicV(a.op, evalAst(a.a, env), evalAst(a.b, env));
+    case 'cmp': {
+      const vals = a.args.map((q) => evalAst(q, env));
+      let acc: Value | null = null;
+      a.ops.forEach((o, i) => {
+        let r: Value;
+        try {
+          r = compareV(o.op, vals[i], vals[i + 1]);
+        } catch (e) {
+          if (e instanceof MathError && !e.ids.length && o.nid) e.ids = [o.nid];
+          throw e;
+        }
+        acc = acc ? logicV('∧', acc, r) : r;
+      });
+      return acc!;
     }
     case 'pow':
       return power(evalAst(a.a, env), evalAst(a.b, env));

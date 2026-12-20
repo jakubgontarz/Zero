@@ -4,6 +4,23 @@ for (const cat of CATEGORY_ORDER) {
   out += `\n### ${cat}\n\n| Zapis | Opis |\n|---|---|\n`;
   for (const [n, b] of Object.entries(BUILTINS)) if (b.cat === cat) out += `| \`${b.sig.replace(/\|/g,'\\|')}\` | ${b.doc.replace(/\|/g,'\\|')} |\n`;
 }
+out += `
+### Operatory porównania i logiczne
+
+Wynik to **1** (prawda) albo **0** (fałsz). Menu **Operatory › Porównania** albo klawiatura:
+
+| Znak | Znaczenie | Klawisze |
+|---|---|---|
+| \`<\` \`>\` | mniejsze, większe | \`<\` \`>\` |
+| \`≤\` \`≥\` | mniejsze lub równe, większe lub równe | \`<\` i zaraz \`=\`; \`>\` i zaraz \`=\` |
+| \`=\` (gruby) | logiczne „równe” (zwykłe \`=\` pokazuje wynik) | \`Ctrl+=\` |
+| \`≠\` | różne | \`Ctrl+3\` |
+| \`∧\` | i (oba niezerowe) | \`Ctrl+Shift+7\` |
+| \`∨\` | lub (choć jeden niezerowy) | \`Ctrl+Shift+2\` |
+| \`¬\` | negacja (1 dla zera, inaczej 0) | \`Ctrl+Shift+1\` |
+
+Przykład: \`1<2=\` → 1, \`1>2=\` → 0. Każda liczba różna od zera jest prawdą. Priorytet od najsłabszego: \`∨\`, \`∧\`, \`¬\`, porównania, \`+ −\`, reszta. Łańcuch \`a<b<c\` to \`(a<b)∧(b<c)\`; \`¬a<b\` to \`¬(a<b)\`. Na macierzach działają element po elemencie (te same wymiary albo liczba i macierz). Jednostki muszą być zgodne (\`100 cm = 1 m\` → 1), a liczby porównuje się z tolerancją względną 1e-12 (\`0.1+0.2 = 0.3\` → 1). Liczby zespolone można porównywać tylko na \`=\` i \`≠\`.
+`;
 out += '\n### Stałe\n\n| Nazwa | Znaczenie |\n|---|---|\n';
 for (const [n, c] of Object.entries(CONSTANTS)) out += `| \`${n}\` | ${c.doc} |\n`;
 out += '\nUwagi: `polyroots` zwraca wszystkie pierwiastki (także zespolone); `max`, `min`, `median`, `stdev`, `var`, `prod`, `sort`, `mod`, `floor`, `round`, `rank`, `rref`, `root` wymagają liczb rzeczywistych; `eigenvals`/`eigenvecs` działają dla macierzy symetrycznych, niesymetrycznych i zespolonych (wartości malejąco; wektory długości 1 z dodatnią pierwszą niezerową składową – jak w Mathcadzie); `root(f(x), x)` wymaga wartości początkowej zmiennej (`x := 1`), a `root(f(x), x, a, b)` szuka w przedziale; `root(z, n)` to pierwiastek n-tego stopnia. Tolerancja `TOL` nie jest używana – wyniki `root` są liczone z dużą dokładnością. Nazwa wbudowana nie może być użyta jako zmienna przed nawiasem (np. `min(…)`), ale `min` bez nawiasu nadal oznacza minuty.\n';

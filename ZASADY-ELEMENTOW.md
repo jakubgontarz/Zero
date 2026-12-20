@@ -42,6 +42,7 @@ Brak któregokolwiek = element jest niedokończony. Przy każdej prośbie o nowy
 - Przeciąganie myszą po zawartości zaznacza tekst jak dotąd; kliknięty symbol nie zaczyna zaznaczania.
 
 ### E. Dokumentacja i testy
+- Przycisk w menu „Operatory” (`OPERATOR_GROUPS` w `OperatorsMenu.tsx`).
 - Opis w `README.md` (składnia, przykład, ograniczenia).
 - Test logiki (`npx tsx`, wzorem `/tmp/t/mtNN.ts` – budowa ciała przez `ME.typeKey`, obliczenie `evalSheet`) i test w przeglądarce (Playwright): wpisanie, kliknięcie symbolu (liczba elementów `.mopedit`), zamiana klawiszem, obliczenie, zapis/odczyt pliku.
 - `npx tsc --noEmit` i `npx vite build` bez błędów.

@@ -34,6 +34,7 @@ Brak któregokolwiek = element jest niedokończony. Przy każdej prośbie o nowy
 - Jeśli element jest zawsze obecny w DOM (nawet poza edycją), użyj `visibility: hidden`, a nie `display: none` – inaczej nie da się go kliknąć.
 
 ### C. Klawiatura (`MathEdit.ts`)
+- Operatory dwuargumentowe o niskim priorytecie (porównania, `∧ ∨`, `¬`) mają wspólny predykat `isRel`; priorytet w zaznaczeniu to `prec`/`needsParen`.
 - `isOp` / `isPost` / `isEditOp` / `opFirst` – wpisz element w odpowiednie predykaty (czy kursor staje na nim najpierw jako na symbolu, czy to operator pomiędzy operandami, czy postfiks jak `ᵀ`, `!`).
 - `moveLeft` / `moveRight` – po drodze kursor ma stawać na symbolu (`caret.op = true`, `caret.side` dla nawiasów).
 - `typeKey` – klawisz wstawiający element; przy zaznaczonym symbolu klawisz ma go **zamieniać** (tablice `OP_TARGET`, `PAREN_TARGET`, funkcja zamiany symbolu).
@@ -46,7 +47,7 @@ Brak któregokolwiek = element jest niedokończony. Przy każdej prośbie o nowy
 - Przeciąganie myszą po zawartości zaznacza tekst jak dotąd; kliknięty symbol nie zaczyna zaznaczania.
 
 ### E. Dokumentacja i testy
-- Opis w `README.md` (składnia, przykład, ograniczenia).
+- Opis w `README.md` (składnia, przykład, ograniczenia), przycisk w menu „Operatory” (`OPERATOR_GROUPS` w `OperatorsMenu.tsx`) i wpis w `docs/FUNKCJE.md` (generator `tools/gen-functions-doc.ts`).
 - Test logiki (`npx tsx`, wzorem `/tmp/t/mtNN.ts` – budowa ciała przez `ME.typeKey`, obliczenie `evalSheet`) i test w przeglądarce (Playwright): wpisanie, kliknięcie symbolu (liczba elementów `.mopedit`), zamiana klawiszem, obliczenie, zapis/odczyt pliku.
 - Test kolorów: symbol czarny w stanie spoczynku (`getComputedStyle`), aktywny w polu z błędem pulsuje (nie jest czerwony).
 - `npx tsc --noEmit` i `npx vite build` bez błędów.

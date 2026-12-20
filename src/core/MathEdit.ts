@@ -11,7 +11,8 @@
  * (pokazanym po „=”).
  */
 
-import { newId, STRUCT_SEQS, MAT_MAX, isBrk, brkOp, BRK } from './Worksheet.ts';
+import { newId, STRUCT_SEQS, MAT_MAX, isBrk, brkOp, BRK, EQ, NOT, isCmp, isLogic } from './Worksheet.ts';
+import type { CmpOp, LogicOp } from './Worksheet.ts';
 import type { MathNode, StructKind } from './Worksheet.ts';
 
 export interface Caret {
@@ -73,12 +74,14 @@ export function fixCaret(body: MathNode[], c: Caret): Caret {
 }
 
 /** Węzły, które nie są operandem: działania i przecinek (separator argumentów). */
-const isOp = (n: MathNode): boolean => n.t === 'ch' && (isBrk(n.c) || n.c === '+' || n.c === '-' || n.c === '*' || n.c === ':=' || n.c === ',' || n.c === '..');
-const isStrongOp = (n: MathNode | undefined): boolean => !!n && n.t === 'ch' && (n.c === '*' || n.c === BRK + '*' || n.c === BRK + '/' || n.c === BRK + '-' || n.c === BRK + '+' || n.c === ':=' || n.c === ',' || n.c === '..');
-/** Znak − użyty jako znak liczby (plus nim nie bywa) (na początku albo po „·”, „:=”, „,”), a nie jako działanie dwuargumentowe. */
+const isOp = (n: MathNode): boolean => n.t === 'ch' && (isBrk(n.c) || n.c === '+' || n.c === '-' || n.c === '*' || n.c === ':=' || n.c === ',' || n.c === '..' || isRel(n.c));
+/** Porównanie, działanie logiczne (∧ ∨) albo negacja ¬: znaki o najniższym priorytecie, jak „:=”. */
+const isRel = (c: string): boolean => isCmp(c) || isLogic(c) || c === NOT;
+const isStrongOp = (n: MathNode | undefined): boolean => !!n && n.t === 'ch' && (n.c === '*' || n.c === BRK + '*' || n.c === BRK + '/' || n.c === BRK + '-' || n.c === BRK + '+' || n.c === ':=' || n.c === ',' || n.c === '..' || isRel(n.c));
+/** Znak − użyty jako znak liczby (plus nim nie bywa) (na początku albo po „·”, „:=”, „,”, porównaniu), a nie jako działanie dwuargumentowe; ¬ jest zawsze jednoargumentowe. */
 const isUnary = (seq: MathNode[], k: number): boolean => {
   const n = seq[k];
-  return !!n && n.t === 'ch' && n.c === '-' && (k === 0 || isStrongOp(seq[k - 1]));
+  return !!n && n.t === 'ch' && (n.c === NOT || (n.c === '-' && (k === 0 || isStrongOp(seq[k - 1]))));
 };
 
 /**
@@ -105,7 +108,7 @@ export function slotsOf(seq: MathNode[]): Set<number> {
 }
 
 /** Elementy, których symbol można zmienić w trakcie edycji: + − · := oraz kreska ułamka, potęga i pierwiastek. */
-export const isEditOp = (n: MathNode): boolean => (n.t === 'ch' && (isBrk(n.c) || n.c === '+' || n.c === '-' || n.c === '*' || n.c === ':=' || n.c === TR || n.c === FACT)) || n.t === 'frac' || n.t === 'sup' || n.t === 'idx' || n.t === 'sqrt' || n.t === 'paren' || n.t === 'det' || n.t === 'mat';
+export const isEditOp = (n: MathNode): boolean => (n.t === 'ch' && (isBrk(n.c) || n.c === '+' || n.c === '-' || n.c === '*' || n.c === ':=' || n.c === TR || n.c === FACT || isRel(n.c))) || n.t === 'frac' || n.t === 'sup' || n.t === 'idx' || n.t === 'sqrt' || n.t === 'paren' || n.t === 'det' || n.t === 'mat';
 /** Symbol transpozycji (indeks górny T, wprost w ciągu znaków). */
 export const TR = 'ᵀ';
 /** Silnia (symbol postfiksowy n!). */
@@ -744,6 +747,8 @@ export const KEY_ROW = '\u0001row';
 export const KEY_COL = '\u0001col';
 /** Transpozycja (Ctrl+Shift+T). */
 export const KEY_TR = '\u0001tr';
+/** Logiczne „równe” (gruby znak =, Ctrl+=); zwykłe „=” pokazuje wynik. */
+export const KEY_EQ = '\u0001eq';
 /** Przyciski „złamanie wiersza” (Equation Break) dla działań + − · ÷. */
 export const KEY_BRK: Record<'+' | '-' | '*' | '/', string> = { '+': '\u0001b+', '-': '\u0001b-', '*': '\u0001b*', '/': '\u0001b/' };
 
@@ -1177,7 +1182,21 @@ function setResult(ed: Ed): void {
 function plainChar(k: string): boolean {
   if ([...k].length !== 1) return false;
   if (/[\s\u0000-\u001f\u007f]/.test(k)) return false;
-  return !'/^()=:\\"_,[]|ᵀ'.includes(k);
+  return !'/^()=:\\"_,[]|ᵀ<>≤≥≠∧∨¬'.includes(k);
+}
+
+/** Priorytet działania w zaznaczeniu: ∨ < ∧ < porównania < + − < reszta; „:=”, przecinek i „..” są najsłabsze. */
+const prec = (c: string): number => (c === '∨' ? 1 : c === '∧' ? 2 : isCmp(c) ? 3 : c === '+' || c === '-' || c === BRK + '+' || c === BRK + '-' ? 4 : c === ':=' || c === ',' || c === '..' ? 0 : 5);
+/**
+ * Czy zaznaczenie trzeba ująć w nawias, gdy za nim wpisujemy działanie `c`: tak, gdy w środku jest działanie o niższym
+ * priorytecie (a+b)·, (a<b)∧; plus i minus nie wymagają nawiasu wokół iloczynów, a porównania i ∧ ∨ – wokół sum.
+ */
+function needsParen(c: string, sel: MathNode[]): boolean {
+  const ops = sel.filter((n): n is Extract<MathNode, { t: 'ch' }> => n.t === 'ch' && isOp(n));
+  if (!ops.length) return false;
+  if (isRel(c)) return ops.some((n) => prec(n.c) < prec(c));
+  if (c === '+' || c === '-' || c === BRK + '+' || c === BRK + '-') return ops.some((n) => isRel(n.c));
+  return true;
 }
 
 /**
@@ -1189,7 +1208,7 @@ function insertChar(ed: Ed, c: string): void {
   const seq = seqOf(ed);
   const r = selRange(ed.caret);
   if (r) {
-    if (c !== '+' && c !== '-' && c !== BRK + '+' && c !== BRK + '-' && seq.slice(r[0], r[1]).some(isOp)) {
+    if (needsParen(c, seq.slice(r[0], r[1]))) {
       const inner = seq.splice(r[0], r[1] - r[0], mkStruct('paren', [seq.slice(r[0], r[1])]));
       void inner;
       ed.caret.i = r[0] + 1;
@@ -1221,9 +1240,17 @@ const OP_TARGET: Record<string, OpKind> = {
   [KEY_BRK['-']]: '↲-' as OpKind,
   [KEY_BRK['*']]: '↲*' as OpKind,
   [KEY_BRK['/']]: '↲/' as OpKind,
+  '<': '<',
+  '>': '>',
+  '≤': '≤',
+  '≥': '≥',
+  '≠': '≠',
+  '∧': '∧',
+  '∨': '∨',
+  [KEY_EQ]: EQ,
 };
 
-type OpKind = '+' | '-' | '*' | ':=' | 'frac' | 'sup' | 'sqrt' | 'tr' | '↲+' | '↲-' | '↲*' | '↲/';
+type OpKind = '+' | '-' | '*' | ':=' | 'frac' | 'sup' | 'sqrt' | 'tr' | '↲+' | '↲-' | '↲*' | '↲/' | CmpOp | LogicOp;
 /** Klawisze zamieniające nawias na wyznacznik i odwrotnie. */
 const PAREN_TARGET: Record<string, 'paren' | 'det'> = { '(': 'paren', ')': 'paren', '|': 'det' };
 
@@ -1250,7 +1277,7 @@ function convertOp(ed: Ed, to: OpKind | 'paren' | 'det'): boolean {
   let L: MathNode[];
   let R: MathNode[];
   if (n.t === 'ch') {
-    if (to === '+' || to === '-' || to === '*' || to === ':=' || to === 'tr' || isBrk(to)) {
+    if (to === '+' || to === '-' || to === '*' || to === ':=' || to === 'tr' || isBrk(to) || isRel(to)) {
       // zwykła zamiana znaku: operandy zostają na miejscu
       if (to === ':=' && (c.path.length || ed.body.some((x) => x !== n && x.t === 'ch' && x.c === ':='))) return true;
       n.c = sym;
@@ -1311,6 +1338,11 @@ export function typeKey(ed: Ed, key: string): boolean {
   if (ed.caret.op) {
     const cur = seqOf(ed)[ed.caret.i];
     const paren = !!cur && (cur.t === 'paren' || cur.t === 'det');
+    // zaznaczone < albo > i klawisz = → ≤ albo ≥ (jak w Mathcadzie)
+    if (key === '=' && cur?.t === 'ch' && (cur.c === '<' || cur.c === '>')) {
+      cur.c = cur.c === '<' ? '≤' : '≥';
+      return true;
+    }
     const to = cur?.t === 'mat' ? undefined : paren ? PAREN_TARGET[key] : key === KEY_TR ? 'tr' : OP_TARGET[key];
     if (to && convertOp(ed, to)) return true;
     clearOp(ed);
@@ -1344,8 +1376,33 @@ export function typeKey(ed: Ed, key: string): boolean {
     case ':':
       insertAssign(ed);
       return true;
-    case '=':
+    case '..':
+      // przycisk „1..n”: to samo co dwie kropki z klawiatury
+      insertDot(ed);
+      insertDot(ed);
+      return true;
+    case '=': {
+      // < albo > tuż przed kursorem + = → ≤ albo ≥ (a nie wynik)
+      const prev = seqOf(ed)[ed.caret.i - 1];
+      if (!ed.caret.res && !selRange(ed.caret) && prev?.t === 'ch' && (prev.c === '<' || prev.c === '>')) {
+        prev.c = prev.c === '<' ? '≤' : '≥';
+        return true;
+      }
       setResult(ed);
+      return true;
+    }
+    case '<':
+    case '>':
+    case '≤':
+    case '≥':
+    case '≠':
+    case '∧':
+    case '∨':
+    case NOT:
+      insertChar(ed, key);
+      return true;
+    case KEY_EQ:
+      insertChar(ed, EQ);
       return true;
     case ' ':
       return false;

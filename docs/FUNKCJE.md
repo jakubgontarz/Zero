@@ -116,6 +116,22 @@ Nazwa przed nawiasem to wywołanie funkcji: `sin(x)`, `max(a, b, c)`. Funkcje u�
 | `polyroots(v)` | wszystkie pierwiastki wielomianu v₀ + v₁x + v₂x² + … (także zespolone; współczynniki od wyrazu wolnego, bez jednostek); wynik: wektor |
 | `root(f(x), x) · root(f(x), x, a, b) · root(z, n)` | pierwiastek równania f(x) = 0: z wartości początkowej zmiennej x (root(f(x), x)) albo w przedziale [a, b] (root(f(x), x, a, b)); root(z, n) to pierwiastek n-tego stopnia z z |
 
+### Operatory porównania i logiczne
+
+Wynik to **1** (prawda) albo **0** (fałsz). Menu **Operatory › Porównania** albo klawiatura:
+
+| Znak | Znaczenie | Klawisze |
+|---|---|---|
+| `<` `>` | mniejsze, większe | `<` `>` |
+| `≤` `≥` | mniejsze lub równe, większe lub równe | `<` i zaraz `=`; `>` i zaraz `=` |
+| `=` (gruby) | logiczne „równe” (zwykłe `=` pokazuje wynik) | `Ctrl+=` |
+| `≠` | różne | `Ctrl+3` |
+| `∧` | i (oba niezerowe) | `Ctrl+Shift+7` |
+| `∨` | lub (choć jeden niezerowy) | `Ctrl+Shift+2` |
+| `¬` | negacja (1 dla zera, inaczej 0) | `Ctrl+Shift+1` |
+
+Przykład: `1<2=` → 1, `1>2=` → 0. Każda liczba różna od zera jest prawdą. Priorytet od najsłabszego: `∨`, `∧`, `¬`, porównania, `+ −`, reszta. Łańcuch `a<b<c` to `(a<b)∧(b<c)`; `¬a<b` to `¬(a<b)`. Na macierzach działają element po elemencie (te same wymiary albo liczba i macierz). Jednostki muszą być zgodne (`100 cm = 1 m` → 1), a liczby porównuje się z tolerancją względną 1e-12 (`0.1+0.2 = 0.3` → 1). Liczby zespolone można porównywać tylko na `=` i `≠`.
+
 ### Stałe
 
 | Nazwa | Znaczenie |

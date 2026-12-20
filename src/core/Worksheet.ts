@@ -51,6 +51,19 @@ export const isBrk = (c: string): boolean => c.length === 2 && c[0] === BRK && '
 /** Działanie ukryte w złamaniu wiersza (albo sam znak, gdy to zwykły znak). */
 export const brkOp = (c: string): string => (isBrk(c) ? c[1] : c);
 
+/**
+ * Operatory porównania i logiczne (Mathcad: Operators › Comparison). Wynik to 1 (prawda) albo 0 (fałsz).
+ * `==` to logiczne „równe” (gruby znak =, Ctrl+=); zwykłe `=` pokazuje wynik.
+ */
+export const EQ = '==';
+export const NOT = '¬';
+export const CMP_OPS = ['<', '>', '≤', '≥', EQ, '≠'] as const;
+export type CmpOp = (typeof CMP_OPS)[number];
+export const LOGIC_OPS = ['∧', '∨'] as const;
+export type LogicOp = (typeof LOGIC_OPS)[number];
+export const isCmp = (c: string): c is CmpOp => (CMP_OPS as readonly string[]).includes(c);
+export const isLogic = (c: string): c is LogicOp => (LOGIC_OPS as readonly string[]).includes(c);
+
 let idCounter = 0;
 /** Nowy identyfikator węzła lub regionu (unikalny w sesji). */
 export const newId = (prefix = 'n'): string => `${prefix}${(++idCounter).toString(36)}${Math.random().toString(36).slice(2, 5)}`;
