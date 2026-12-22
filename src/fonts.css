@@ -1,0 +1,3 @@
+/* Latin Modern Math (GUST Font License) – czcionka wzorów; „Italic” to kursywa matematyczna przypisana zwykłym literom (tools/gen-math-italic-font.py) */
+@font-face { font-family: 'LM Math'; src: url('./fonts/LatinModernMath.otf') format('opentype'); font-display: swap; }
+@font-face { font-family: 'LM Math Italic'; src: url('./fonts/LatinModernMath-Italic.otf') format('opentype'); font-display: swap; }

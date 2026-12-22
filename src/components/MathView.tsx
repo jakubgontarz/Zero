@@ -229,6 +229,12 @@ function renderSeq(nodes: MathNode[], path: number[], cx: Ctx, owner = false): R
         // kursor tuż przed lewą kreską bloku (na całej jego wysokości)
         const pre = direct && cc.blk === 1 ? { a: cur, b: blockB(cur), j: n.lv[cur] } : null;
         const lsel = direct && cc.lines ? progLineSpan(n, cc.lines.a, cur) : null;
+        // prawa krawędź zaznaczenia: tuż za szarą kreską najbardziej zewnętrznej zaznaczonej instrukcji (kreska programu zostaje poza)
+        let selSr = 0.75 * dmax + 0.4;
+        if (lsel) {
+          const dep = bars.map((b, k) => ({ b, k })).filter(({ b, k }) => k >= 1 && b.a >= lsel.lo && b.b <= lsel.hi).map(({ b, k }) => bars.slice(0, k).filter((x) => x.a <= b.a && x.b >= b.b).length);
+          if (dep.length) selSr = Math.max(0, Math.min(...dep) * 0.75 - 0.15);
+        }
         // wysoki kursor przed instrukcją wielolinijkową (na całej jej wysokości)
         let tall: { a: number; b: number } | null = null;
         if (direct && cc.i === 0 && !cc.op && cc.anchor === null && cc.lvl === undefined && !cc.blk && !cc.lines) {
@@ -257,7 +263,7 @@ function renderSeq(nodes: MathNode[], path: number[], cx: Ctx, owner = false): R
                 }
                 const inTall = !!tall && si >= tall.a && si <= tall.b;
                 return (
-                  <span key={si} className={`mprl${lsel && si >= lsel.lo && si <= lsel.hi ? ' mprl-sel' : ''}`} style={lsel && si >= lsel.lo && si <= lsel.hi ? ({ '--sl': `${Math.min(...n.lv.slice(lsel.lo, lsel.hi + 1)) * 1.1}em`, '--sr': `${0.75 * dmax + 0.4}em` } as React.CSSProperties) : undefined}>
+                  <span key={si} className={`mprl${lsel && si >= lsel.lo && si <= lsel.hi ? ' mprl-sel' : ''}`} style={lsel && si >= lsel.lo && si <= lsel.hi ? ({ '--sl': `${Math.min(...n.lv.slice(lsel.lo, lsel.hi + 1)) * 1.1}em`, '--sr': `${selSr}em` } as React.CSSProperties) : undefined}>
                     {Array.from({ length: d }, (_, jj) => {
                       const j = jj + 1;
                       const a = blockA(si, j);

@@ -161,7 +161,7 @@ export const PROGRAMMING_GROUPS: Group[] = [
 ];
 
 const ITEM =
-  'h-7 min-w-[44px] px-1.5 rounded flex items-center justify-center text-[14px] leading-none border border-transparent text-[color:var(--h-eeeeee,#eeeeee)] font-[Cambria_Math,STIX_Two_Math,Cambria,serif]';
+  'h-7 min-w-[44px] px-1.5 rounded flex items-center justify-center text-[14px] leading-none border border-transparent text-[color:var(--h-eeeeee,#eeeeee)] font-[LM_Math,Latin_Modern_Math,Cambria_Math,serif]';
 
 interface Props {
   /** wstawia klawisz do edytowanego wzoru (albo zakłada pole w miejscu plusika) */

@@ -276,3 +276,19 @@ ok('Delete usuwa zaznaczone linie (zostaje jedna pusta linia)', P(e).s.length >=
   const sp2 = ME.progLineSpan(pn, 2, 3);
   ok('zaznaczenie wewnątrz jednego bloku zostaje wewnątrz', sp2.lo === 2);
 }
+
+// wklejanie linii do programu: bez dodatkowego poziomu, pusta linia jest zastępowana
+{
+  const e2 = ed();
+  keys(e2, ['a', ME.KEY_LINE]);
+  keys(e2, [ME.KEY_KW.if, 'x']);
+  const src = { id: 'p', t: 'prog', s: [[kw('if'), ch('x')], [ch('s')]], lv: [0, 1] } as never;
+  e2.caret.path = [...e2.caret.path.slice(0, -1), 0];
+  e2.caret.i = 0;
+  keys(e2, [ME.KEY_LINE]); // pusta linia przed pierwszą
+  e2.caret.path = [...e2.caret.path.slice(0, -1), 0];
+  ME.insertNodes(e2, [src]);
+  const pr = P(e2);
+  ok('wklejone linie zastąpiły pustą linię na tym samym poziomie', pr.lv[0] === 0 && pr.lv[1] === 1 && lines(e2)[0].startsWith('if'));
+  ok('wklejenie nie tworzy zagnieżdżonego programu', !pr.s.flat().some((n) => n.t === 'prog'));
+}

@@ -261,6 +261,23 @@ export function insertNodes(ed: Ed, nodes: MathNode[]): void {
   clearOp(ed);
   leaveResult(ed);
   deleteSel(ed);
+  const pa = progAround(ed);
+  const pp = nodes[0];
+  if (pa && nodes.length === 1 && pp.t === 'prog' && ed.caret.path.length === pa.k + 2 && pa.node.s.length + pp.s.length <= PROG_MAX_LINES) {
+    // wklejone linie programu wchodzą do programu, w którym stoi kursor: pusta linia jest zastępowana, inaczej linie dochodzą pod bieżącą
+    const { node, si } = pa;
+    const empty = !node.s[si].length;
+    const base = empty ? node.lv[si] : node.lv[si] + (isOpener(node.s[si]) ? 1 : 0);
+    const at = empty ? si : si + 1;
+    node.s.splice(at, empty ? 1 : 0, ...pp.s);
+    node.lv.splice(at, empty ? 1 : 0, ...pp.lv.map((v) => Math.min(PROG_MAX_LEVEL, v + base)));
+    node.lv[0] = 0;
+    const last = at + pp.s.length - 1;
+    ed.caret.path = [...ed.caret.path.slice(0, -1), last];
+    ed.caret.i = node.s[last].length;
+    ed.caret.anchor = null;
+    return;
+  }
   seqOf(ed).splice(ed.caret.i, 0, ...nodes);
   ed.caret.i += nodes.length;
 }

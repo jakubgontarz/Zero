@@ -7,7 +7,7 @@
   line-height: 1.6;
   white-space: nowrap;
   color: #000;
-  font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', 'Cambria', 'Times New Roman', serif;
+  font-family: 'LM Math', 'Latin Modern Math', 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
   border: 1px solid transparent;
   border-radius: 3px;
   cursor: move;
@@ -35,8 +35,8 @@
 /* znaki */
 .mc { display: inline-block; white-space: pre; }
 /* litery nazw zmiennych (także w indeksie dolnym) są kursywą, cyfry prostym tekstem */
-.mc.ml { font-style: italic; }
-.mc.k-fn, .mc.k-im { font-style: normal; }
+.mc.ml { font-family: 'LM Math Italic', 'LM Math', 'Cambria Math', serif; font-style: normal; }
+.mc.k-fn, .mc.k-im, .mc.k-unit { font-family: 'LM Math', 'Cambria Math', serif; font-style: normal; }
 .mc.k-unit { color: #14237a; font-style: normal; }
 .mc.k-undef { color: #b3261e; }
 .mc.mop { padding: 0 0.22em; }
@@ -61,9 +61,10 @@
 .msq-b { display: inline-block; align-self: baseline; border-top: 1.2px solid currentColor; padding: 0.1em 0.12em 0 0.08em; margin-top: 0.06em; min-height: 1.2em; }
 
 .mparen { display: inline-flex; align-items: stretch; vertical-align: baseline; }
-.mpl, .mpr { width: 0.34em; flex: none; border: 1.3px solid currentColor; box-sizing: border-box; margin: 0.1em 0; }
-.mpl { border-right: none; border-radius: 0.5em 0 0 0.5em / 50% 0 0 50%; margin-right: 0.06em; }
-.mpr { border-left: none; border-radius: 0 0.5em 0.5em 0 / 0 50% 50% 0; margin-left: 0.06em; }
+/* nawiasy okrągłe: zaokrąglona ramka (border + border-radius) rozciągająca się na wysokość zawartości */
+.mpl, .mpr { width: 0.24em; flex: none; border: 1.3px solid currentColor; box-sizing: border-box; margin: 0.1em 0; }
+.mpl { border-right: none; border-radius: 0.24em 0 0 0.24em / 50% 0 0 50%; margin-left: 0.12em; margin-right: 0; }
+.mpr { border-left: none; border-radius: 0 0.24em 0.24em 0 / 0 50% 50% 0; margin-left: 0; margin-right: 0.12em; }
 .mpb { display: inline-block; align-self: baseline; }
 
 /* kursor i zaznaczenie */
@@ -149,7 +150,9 @@
 /* transpozycja: prosta litera T w indeksie górnym */
 .mc.mtr { font-style: normal; font-size: 0.72em; position: relative; top: -0.55em; margin-left: 0.04em; padding: 0 0.05em; }
 /* wyznacznik / wartość bezwzględna: pionowe kreski zamiast nawiasów okrągłych */
-.mparen.mcall { margin-left: 0.3em; }
+/* po nazwie funkcji prawie bez odstępu */
+.mparen.mcall { margin-left: 0; }
+.mparen.mcall > .mpl { margin-left: 0.03em; }
 .mdetn > .mpl, .mdetn > .mpr { width: 0; border: none; border-left: 1.4px solid currentColor; border-radius: 0; margin: 0.1em 0.16em; }
 
 /* błędy: obiekt z błędem zawsze na czerwono; komunikat pod polem tylko w trakcie edycji */

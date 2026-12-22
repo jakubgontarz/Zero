@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
+import './fonts.css';
 import './math.css';
 import { installOverlayScrollbars } from './core/OverlayScrollbars.ts';
 import { applyTheme } from './core/Theme.ts';

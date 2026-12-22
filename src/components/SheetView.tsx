@@ -920,7 +920,7 @@ export const SheetView = forwardRef<SheetHandle, Props>(function SheetView(
           if (r0 && r0.kind === 'math') setEdit({ id: rid, target: 'body', caret: ME.caretAtEnd(r0.body), rc: { ...cur.rc, anchor: same ? null : start.rc } });
           return;
         }
-        if (start.gut) return;
+        if (start.gut && start.lvl === undefined) return; // lewa kreska bloku: bez przeciągania; szczelina między szarymi kreskami zaczyna zaznaczanie linii
         if (!cur || cur.res || (cur.root ?? 'r') !== (start.root ?? 'r')) return;
         let from: HitPos = start;
         if (start.op) {
@@ -935,6 +935,7 @@ export const SheetView = forwardRef<SheetHandle, Props>(function SheetView(
           setEdit({ id: rid, target, caret: ls });
           return;
         }
+        if (start.gut) return;
         let cs = rr && rr.kind === 'math' && target === 'body' ? ME.cellSelectionBetween(rr.body, from, cur) : null;
         if (!cs && rr && rr.kind === 'math' && target === 'body') {
           // wskaźnik między komórkami (ale wewnątrz macierzy): zaznacz najbliższą komórkę, a nie całą macierz
