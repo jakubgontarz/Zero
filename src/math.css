@@ -172,3 +172,23 @@
 .mmc.msel { border-radius: 3px; }
 .mnest { display: inline-flex; align-items: center; } .rg-n { display: inline-block; }
 .mnest { padding: 0.15em 0.2em; } .mmat-res .mmc > .mnest, .mmc .mnest { margin: 0 0.15em; }
+
+/* programowanie: linie, kreski poziomów (z lewej), szare kreski wyboru poziomu (z prawej, tylko w edycji) */
+.mc.mkw { font-weight: 400; font-style: normal; padding: 0 0.3em 0 0; }
+.mprog { display: inline-flex; vertical-align: baseline; align-items: stretch; margin: 0 0.1em; }
+.mprog-bar { flex: none; width: 0.8em; margin-left: 0.3em; border-left: 4px double currentColor; box-sizing: border-box; }
+.mprog-bar.mopedit, .mprb-sel { animation: mpulsebx 1.5s ease-in-out infinite; }
+.mprog-lines { display: inline-flex; flex-direction: column; align-items: stretch; align-self: baseline; }
+.mprl { display: flex; align-items: center; min-height: 1.7em; padding: 0.05em 0; position: relative; }
+.mprl > .mseq { flex: 1 1 auto; align-self: baseline; }
+.mprb { flex: none; align-self: stretch; width: 0.8em; border-left: 4px double currentColor; box-sizing: border-box; margin: -0.05em 0 -0.05em 0.3em; cursor: pointer; }
+/* zaznaczone linie: jasnoniebieski tylko tekst linii (nie nachodzi na kreski) */
+.mprl { isolation: isolate; }
+.mprl-sel::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: var(--sl); right: var(--sr); background: rgba(30, 90, 200, 0.28); pointer-events: none; }
+/* wysoki kursor przed instrukcją wielolinijkową */
+.mprcx { position: absolute; top: -0.05em; bottom: -0.05em; border-left: 1.5px solid #1e5ac8; animation: mblink 1.05s steps(1) infinite; pointer-events: none; }
+/* szare kreski programu i instrukcji po prawej (zawsze widoczne) i szczeliny za nimi (pozycje kursora na całej wysokości instrukcji) */
+.mprg { flex: none; display: inline-flex; justify-content: flex-end; align-self: stretch; margin: -0.05em 0 -0.05em 0.4em; }
+.mprs { flex: none; width: 0.55em; position: relative; cursor: text; }
+.mprs-on::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; border-left: 1.5px solid #1e5ac8; animation: mblink 1.05s steps(1) infinite; }
+.mprgb { flex: none; width: 0.2em; border-left: 2px solid #bdbdbd; box-sizing: border-box; }

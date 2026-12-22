@@ -7,7 +7,7 @@ import React from 'react';
 import { ScrubField } from './ScrubField.tsx';
 import { NOTATION_LIST } from '../core/Worksheet.ts';
 import type { Notation, SheetOptions } from '../core/Worksheet.ts';
-import { OperatorsMenu } from './OperatorsMenu.tsx';
+import { OperatorsMenu, PROGRAMMING_GROUPS } from './OperatorsMenu.tsx';
 
 interface Props {
   options: SheetOptions;
@@ -24,6 +24,7 @@ interface Props {
   onInsert: (key: string) => void;
   /** Zakłada pole tekstowe w miejscu plusika */
   onText: () => void;
+  onMath: () => void;
   /** Wartość w pasku zatwierdzona klawiszem Enter: fokus wraca do arkusza */
   onDone?: () => void;
 }
@@ -38,9 +39,13 @@ const NOTATION_LABEL: Record<Notation, string> = { general: 'Ogólny', decimal: 
  * Pasek opcji pod menu: menu „Operatory” (elementy matematyczne wstawiane do wzoru) oraz ustawienia arkusza (dokładność, czcionka).
  * Przyciski nie zabierają fokusu z arkusza, więc można je mieszać z pisaniem z klawiatury.
  */
-export const ToolOptionsBar: React.FC<Props> = ({ options, onChange, onInsert, onText, scopeField, scopeCount, canReset, onReset, onDone }) => (
+export const ToolOptionsBar: React.FC<Props> = ({ options, onChange, onInsert, onText, onMath, scopeField, scopeCount, canReset, onReset, onDone }) => (
   <div data-testid="options-bar" className="h-9 bg-[color:var(--h-2b2b2b,#2b2b2b)] select-none flex items-center px-3 text-xs text-[color:var(--h-dddddd,#dddddd)] border-b border-[color:var(--h-1c1c1c,#1c1c1c)] gap-1.5 overflow-x-auto scrollbar-none flex-nowrap" onMouseDown={(e) => (e.target as HTMLElement).closest('input,textarea,select') || e.preventDefault()}>
     <OperatorsMenu onInsert={onInsert} btnClass={BTN} />
+    <OperatorsMenu onInsert={onInsert} btnClass={BTN} groups={PROGRAMMING_GROUPS} id="programming" label="Programming" hint="Programming – operatory programowania: ←, if, else, while, for, return, try…" cols={4} />
+    <button type="button" data-testid="tool-math" title="Pole matematyczne (puste, z jednym miejscem na wpisanie)" className={BTN} onClick={onMath}>
+      ƒx
+    </button>
     <button type="button" data-testid="tool-text" title='Pole tekstowe (")' className={BTN} onClick={onText}>
       Aa
     </button>

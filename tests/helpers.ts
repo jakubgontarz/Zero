@@ -21,6 +21,11 @@ export function typed(text: string): MathNode[] {
   return ed.body;
 }
 
+/** Linia programu: słowo kluczowe (jeśli jest) i reszta znaków; `programLine(1, 'if', 'x>0')`. */
+export const kw = (c: string): MathNode => ch(c);
+/** Program z linii `[poziom, węzły]`. */
+export const prog = (...lines: [number, MathNode[]][]): MathNode => ({ id: newId(), t: 'prog', s: lines.map((l) => l[1]), lv: lines.map((l) => l[0]) }) as MathNode;
+
 /** Jak `typed`, ale klawisze podane tablicą – bez znaku specjalnego `>` (w `typed` to strzałka, a tu bywa „większe”). */
 export function typedKeys(keys: string[]): MathNode[] {
   const ed: ME.Ed = { body: [], result: false, caret: { path: [], i: 0, anchor: null, res: false } };

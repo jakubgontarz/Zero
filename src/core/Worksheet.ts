@@ -38,12 +38,35 @@ export type MathNode =
   | { id: string; t: 'ch'; c: string }
   | { id: string; t: 'frac' | 'sqrt' | 'paren' | 'sup' | 'sub' | 'idx' | 'det'; s: MathNode[][] }
   /** macierz r×c; komórki (`s`) leżą wierszami */
-  | { id: string; t: 'mat'; r: number; c: number; s: MathNode[][] };
+  | { id: string; t: 'mat'; r: number; c: number; s: MathNode[][] }
+  /** program (Mathcad: Programming): linie `s`, poziom wcięcia każdej linii w `lv` (ta sama długość co `s`) */
+  | { id: string; t: 'prog'; s: MathNode[][]; lv: number[] };
 export type StructKind = 'frac' | 'sqrt' | 'paren' | 'sup' | 'sub' | 'idx' | 'det';
 /** Największy rozmiar macierzy (wiersze lub kolumny). */
 export const MAT_MAX = 40;
 /** Liczba ciągów potomnych każdej struktury. */
 export const STRUCT_SEQS: Record<StructKind, number> = { frac: 2, sqrt: 2, paren: 1, sup: 1, sub: 1, idx: 1, det: 1 };
+
+/**
+ * Program (blok linii, Mathcad: Programming). Linia to ciąg węzłów; słowo kluczowe (`if`, `while`…) stoi na jej początku
+ * jako znak `ch` (jest działaniem: da się je zaznaczyć, zamienić i skasować), a poziom wcięcia leży w `lv` programu.
+ * Linia z otwierającym słowem (`if`, `else`, `while`, `for`, `try`…) ma blok: kolejne linie o większym poziomie.
+ */
+export const PROG_KW = ['if', 'elseif', 'alsoif', 'else', 'while', 'for', 'break', 'continue', 'return', 'try', 'onerror'] as const;
+export type ProgKw = (typeof PROG_KW)[number];
+export const isKw = (c: string): c is ProgKw => (PROG_KW as readonly string[]).includes(c);
+/** słowa z blokiem linii pod sobą */
+export const KW_OPEN: readonly string[] = ['if', 'elseif', 'alsoif', 'else', 'while', 'for', 'try', 'onerror'];
+/** słowa, po których stoi wyrażenie (warunek, zakres, wartość) */
+export const KW_EXPR: readonly string[] = ['if', 'elseif', 'alsoif', 'while', 'for', 'return'];
+/** lokalne przypisanie a ← b oraz „należy do” w pętli for x ∈ zakres */
+export const LARROW = '←';
+export const IN_OP = '∈';
+export const isProgCh = (c: string): boolean => isKw(c) || c === LARROW || c === IN_OP;
+export const PROG_MAX_LINES = 300;
+export const PROG_MAX_LEVEL = 12;
+/** Napis słowa kluczowego na ekranie. */
+export const KW_TEXT: Record<ProgKw, string> = { if: 'if', elseif: 'else if', alsoif: 'also if', else: 'else', while: 'while', for: 'for', break: 'break', continue: 'continue', return: 'return', try: 'try', onerror: 'on error' };
 
 /** Złamanie wiersza (Equation Break): znak działania, po którym wzór przechodzi do nowego wiersza: „↲+”, „↲-”, „↲*”, „↲/”. */
 export const BRK = '\u21b2';
@@ -273,7 +296,18 @@ function sanitizeNodes(raw: unknown, depth = 0): MathNode[] {
   const out: MathNode[] = [];
   for (const n of raw) {
     if (!n || typeof n !== 'object') continue;
-    if (n.t === 'ch' && typeof n.c === 'string' && n.c.length > 0 && n.c.length <= 2 && n.c !== PH) out.push({ id: newId(), t: 'ch', c: n.c });
+    if (n.t === 'ch' && typeof n.c === 'string' && n.c.length > 0 && (n.c.length <= 2 || isKw(n.c)) && n.c !== PH) out.push({ id: newId(), t: 'ch', c: n.c });
+    else if (n.t === 'prog' && Array.isArray(n.s)) {
+      const cnt = Math.min(PROG_MAX_LINES, Math.max(1, n.s.length));
+      const s: MathNode[][] = [];
+      const lv: number[] = [];
+      for (let i = 0; i < cnt; i++) {
+        s.push(sanitizeNodes(n.s[i], depth + 1));
+        lv.push(Math.min(PROG_MAX_LEVEL, Math.max(0, Math.round(Number(n.lv?.[i])) || 0)));
+      }
+      lv[0] = 0;
+      out.push({ id: newId(), t: 'prog', s, lv });
+    }
     else if (n.t === 'mat' && Array.isArray(n.s)) {
       const r = Math.min(MAT_MAX, Math.max(1, Math.round(Number(n.r)) || 1));
       const c = Math.min(MAT_MAX, Math.max(1, Math.round(Number(n.c)) || 1));

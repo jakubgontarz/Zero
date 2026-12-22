@@ -5,10 +5,10 @@
 
 import React from 'react';
 import type { MathNode } from '../core/Worksheet.ts';
-import { isBrk, isCmp, isLogic, EQ, NOT } from '../core/Worksheet.ts';
+import { isBrk, isCmp, isLogic, isKw, EQ, NOT, LARROW, IN_OP, KW_TEXT, KW_OPEN } from '../core/Worksheet.ts';
 import type { IdKind, NumView, ResMat, ResultView } from '../core/MathEval.ts';
 import type { Caret } from '../core/MathEdit.ts';
-import { seqKey, slotsOf, cellsBetween, TR, FACT, nodesToText, isEditOp } from '../core/MathEdit.ts';
+import { progBars, progBarsAt, progLineSpan, seqKey, slotsOf, cellsBetween, TR, FACT, nodesToText, isEditOp } from '../core/MathEdit.ts';
 
 interface Ctx {
   kinds: Map<string, IdKind> | undefined;
@@ -66,6 +66,12 @@ function renderChar(n: Extract<MathNode, { t: 'ch' }>, idx: number, cx: Ctx, sel
     cls += ' mcmp';
   } else if (c === NOT) {
     cls += ' mnot';
+  } else if (isKw(c)) {
+    // słowo kluczowe programu: pogrubione, proste (if, else if, on error…)
+    cls += ' mkw';
+    txt = KW_TEXT[c];
+  } else if (c === LARROW || c === IN_OP) {
+    cls += ' mcmp';
   } else if (c === ',') {
     cls += ' msep';
   } else if (c === '..') {
@@ -103,7 +109,7 @@ function renderSeq(nodes: MathNode[], path: number[], cx: Ctx, owner = false): R
   const errAt = (k: number): boolean => !!cx.errIds && k >= 0 && k < nodes.length && cx.errIds.has(nodes[k].id);
   /** Przerwa przed węzłem `idx`: placeholder (gdy brakuje operandu) zamieniany na kursor tej samej szerokości, albo zwykły kursor. */
   const gap = (idx: number): void => {
-    const here = !!c && !c.op && c.i === idx;
+    const here = !!c && !c.op && c.i === idx && c.lvl === undefined && !c.blk;
     if (slots.has(idx)) {
       const block = here && c.anchor === null;
       const bad = !!cx.errIds && (owner || errAt(idx - 1) || errAt(idx));
@@ -191,6 +197,83 @@ function renderSeq(nodes: MathNode[], path: number[], cx: Ctx, owner = false): R
                 </span>
               );
             })}
+          </span>,
+        );
+        break;
+      }
+      case 'prog': {
+        // linie programu jedna pod drugą; z lewej podwójne kreski bloków (każdy poziom ma wcięcie), z prawej szare kreski
+        // programu i instrukcji (od 2 linii) oraz szczeliny za nimi, w których też stoi kursor (na całej wysokości instrukcji)
+        const cc = cx.caret;
+        const here = !!cc && !cc.res && cc.path.length >= path.length + 2 && pathEq(cc.path.slice(0, path.length), path) && cc.path[path.length] === idx;
+        const cur = here ? cc.path[path.length + 1] : -1;
+        const direct = here && cc.path.length === path.length + 2;
+        const nl = n.s.length;
+        const bars = progBars(n);
+        const per = n.s.map((_, si) => progBarsAt(n, si, bars));
+        const dmax = Math.max(0, ...per.map((b) => b.length));
+        const curB = cur >= 0 ? per[cur] : [];
+        const lineKey = (si: number) => seqKey([...path, idx, si], cx.root);
+        // początek i koniec bloku (linie o poziomie ≥ j) zawierającego wiersz r
+        const blockA = (r: number, j: number) => {
+          let a = r;
+          while (a > 0 && n.lv[a - 1] >= j) a--;
+          return a;
+        };
+        const blockB = (a: number) => {
+          let b = a;
+          while (b + 1 < nl && n.lv[b + 1] >= n.lv[a]) b++;
+          return b;
+        };
+        const sel = direct && cc.blk === 2 ? { a: cur, b: blockB(cur), j: n.lv[cur] } : null;
+        // kursor tuż przed lewą kreską bloku (na całej jego wysokości)
+        const pre = direct && cc.blk === 1 ? { a: cur, b: blockB(cur), j: n.lv[cur] } : null;
+        const lsel = direct && cc.lines ? progLineSpan(n, cc.lines.a, cur) : null;
+        // wysoki kursor przed instrukcją wielolinijkową (na całej jej wysokości)
+        let tall: { a: number; b: number } | null = null;
+        if (direct && cc.i === 0 && !cc.op && cc.anchor === null && cc.lvl === undefined && !cc.blk && !cc.lines) {
+          const st = bars.find((b, k) => k >= 1 && b.a === cur);
+          let e = cur + 1;
+          while (e < nl && n.lv[e] > n.lv[cur]) e++;
+          const sp = st ?? { a: cur, b: e - 1 };
+          if (sp.b > sp.a && n.s[cur][0]?.t === 'ch' && KW_OPEN.includes(n.s[cur][0].c)) tall = sp;
+        }
+        const slotBar = here && cc.lvl !== undefined ? curB[cc.lvl] : undefined;
+        out.push(
+          <span key={n.id} data-ni={idx} className={`mprog${cls}${here ? ' mprog-ed' : ''}`}>
+            <span data-opidx={idx} data-opside={0} className={`mprog-bar${ped}`} />
+            <span className="mprog-lines">
+              {n.s.map((line, si) => {
+                const d = n.lv[si];
+                const mine = per[si];
+                const nb = mine.length;
+                const cells: React.ReactNode[] = [];
+                for (let k = nb - 1; k >= 0; k--) {
+                  cells.push(<span key={`b${k}`} className="mprgb" />);
+                  if (k >= 1) {
+                    const S = mine[k];
+                    cells.push(<span key={`s${k}`} data-gut={k} data-gutseq={lineKey(S.b)} className={`mprs${slotBar === S ? ' mprs-on' : ''}`} />);
+                  }
+                }
+                const inTall = !!tall && si >= tall.a && si <= tall.b;
+                return (
+                  <span key={si} className={`mprl${lsel && si >= lsel.lo && si <= lsel.hi ? ' mprl-sel' : ''}`} style={lsel && si >= lsel.lo && si <= lsel.hi ? ({ '--sl': `${Math.min(...n.lv.slice(lsel.lo, lsel.hi + 1)) * 1.1}em`, '--sr': `${0.75 * dmax + 0.4}em` } as React.CSSProperties) : undefined}>
+                    {Array.from({ length: d }, (_, jj) => {
+                      const j = jj + 1;
+                      const a = blockA(si, j);
+                      const on = !!sel && si >= sel.a && si <= sel.b && j === sel.j;
+                      return <span key={j} data-blk={a} data-gutseq={lineKey(a)} className={`mprb${on ? ' mprb-sel' : ''}`} />;
+                    })}
+                    {inTall && <span className="mprcx" style={{ left: `${n.lv[tall!.a] * 1.1}em` }} />}
+                    {pre && si >= pre.a && si <= pre.b && <span className="mprcx" style={{ left: `${(pre.j - 1) * 1.1}em` }} />}
+                    {renderSeq(line, [...path, idx, si], tall && si === cur ? { ...cx, caret: null } : cx)}
+                    <span className="mprg" contentEditable={false} style={{ width: `${0.75 * dmax}em` }}>
+                      {cells}
+                    </span>
+                  </span>
+                );
+              })}
+            </span>
           </span>,
         );
         break;

@@ -805,7 +805,7 @@ export default function App() {
 
       <MenuBar menus={menus} />
 
-      {activeTab && sheet && cfg.optionsBar && <ToolOptionsBar options={{ fontSize: targetRegion?.fontSize ?? sheet.data.options.fontSize, precision: targetRegion?.precision ?? sheet.data.options.precision, notation: targetRegion?.notation ?? sheet.data.options.notation, zeros: targetRegion?.zeros ?? sheet.data.options.zeros }} scopeField={targets.length > 0} scopeCount={targets.length} canReset={targets.some((r) => r.fontSize !== null || r.precision !== null || r.notation !== null || r.zeros !== null)} onReset={resetFieldFormat} onChange={changeOptions} onInsert={(k) => sheetViewRef.current?.typeKey(k)} onText={() => sheetViewRef.current?.newText()} onDone={() => sheetViewRef.current?.focus()} />}
+      {activeTab && sheet && cfg.optionsBar && <ToolOptionsBar options={{ fontSize: targetRegion?.fontSize ?? sheet.data.options.fontSize, precision: targetRegion?.precision ?? sheet.data.options.precision, notation: targetRegion?.notation ?? sheet.data.options.notation, zeros: targetRegion?.zeros ?? sheet.data.options.zeros }} scopeField={targets.length > 0} scopeCount={targets.length} canReset={targets.some((r) => r.fontSize !== null || r.precision !== null || r.notation !== null || r.zeros !== null)} onReset={resetFieldFormat} onChange={changeOptions} onInsert={(k) => sheetViewRef.current?.typeKey(k)} onText={() => sheetViewRef.current?.newText()} onMath={() => sheetViewRef.current?.newMath()} onDone={() => sheetViewRef.current?.focus()} />}
 
       {activeTab && sheet ? (
         <div className="flex flex-1 min-h-0 overflow-hidden relative">

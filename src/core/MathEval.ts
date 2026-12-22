@@ -12,8 +12,8 @@
  * przedefiniowywać.
  */
 
-import { newId, isBrk, brkOp, isCmp, isLogic, NOT } from './Worksheet.ts';
-import type { MathNode, Notation, Region, SheetData, CmpOp, LogicOp } from './Worksheet.ts';
+import { newId, isBrk, brkOp, isCmp, isLogic, NOT, isKw, isProgCh, KW_EXPR, LARROW, IN_OP } from './Worksheet.ts';
+import type { MathNode, Notation, Region, SheetData, CmpOp, LogicOp, ProgKw } from './Worksheet.ts';
 import { BUILTINS, CONSTANTS } from './Builtins.ts';
 import { cadd, cdiv, cmul, cpow, csub, cabs, clog, cexp, csqrt, type C } from './Complex.ts';
 
@@ -179,7 +179,30 @@ type AstK =
   | { k: 'det'; a: Ast }
   | { k: 'tr'; a: Ast }
   | { k: 'fact'; a: Ast }
-  | { k: 'call'; name: string; ids: string[]; args: Ast[] };
+  | { k: 'call'; name: string; ids: string[]; args: Ast[] }
+  /** program: instrukcje drzewa zbudowanego z linii i ich poziomów */
+  | { k: 'prog'; stmts: Stmt[] };
+
+/** Cel przypisania lokalnego (a ← …, v[i] ← …) albo zmienna pętli for. */
+interface Target {
+  name: string;
+  ids: string[];
+  idx?: Ast[];
+}
+/** Instrukcja programu. */
+export type Stmt = { nid?: string } & (
+  | { s: 'expr'; e: Ast }
+  | { s: 'set'; to: Target; e: Ast }
+  | { s: 'if'; br: { kw: 'if' | 'elseif' | 'alsoif' | 'else'; cond?: Ast; body: Stmt[]; nid?: string }[] }
+  | { s: 'while'; cond: Ast; body: Stmt[] }
+  | { s: 'for'; v: Target; dom: Ast; body: Stmt[] }
+  | { s: 'break' }
+  | { s: 'continue' }
+  | { s: 'return'; e?: Ast }
+  | { s: 'try'; body: Stmt[]; onerr: Stmt[] }
+  /** linie głębiej wcięte bez słowa otwierającego: wykonują się po kolei */
+  | { s: 'block'; body: Stmt[] }
+);
 
 type TokK =
   | { k: 'num'; v: number; im?: number }
@@ -188,6 +211,9 @@ type TokK =
   | { k: 'cmp'; c: CmpOp }
   | { k: 'lgc'; c: LogicOp | typeof NOT }
   | { k: 'assign' }
+  | { k: 'kw'; c: ProgKw }
+  | { k: 'larrow' }
+  | { k: 'in' }
   | { k: 'grp'; ast: Ast; args?: Ast[] }
   | { k: 'sup'; ast: Ast }
   | { k: 'idx'; idx: Ast[] }
@@ -205,10 +231,12 @@ interface IdRef {
   call?: boolean;
   /** to „i” albo „j” stojące tuż za liczbą: jednostka urojona */
   imag?: boolean;
+  /** nazwa lokalna programu (cel ← albo zmienna pętli for): zawsze zmienna */
+  local?: boolean;
 }
 
 const isDigit = (c: string): boolean => c.length === 1 && c >= '0' && c <= '9';
-const isOpChar = (c: string): boolean => isBrk(c) || c === '+' || c === '-' || c === '*' || c === ':=' || c === ',' || c === '..' || c === 'ᵀ' || c === '!' || isCmp(c) || isLogic(c) || c === NOT;
+const isOpChar = (c: string): boolean => isBrk(c) || c === '+' || c === '-' || c === '*' || c === ':=' || c === ',' || c === '..' || c === 'ᵀ' || c === '!' || isCmp(c) || isLogic(c) || c === NOT || isProgCh(c);
 
 /** Zamienia ciąg węzłów na żetony; zagnieżdżone struktury analizuje od razu. `seen` zbiera wszystkie nazwy (także przy błędzie). */
 function lex(nodes: MathNode[], seen: IdRef[]): Tok[] {
@@ -245,6 +273,15 @@ function lex(nodes: MathNode[], seen: IdRef[]): Tok[] {
         i++;
       } else if (isLogic(c) || c === NOT) {
         toks.push({ k: 'lgc', c: c as LogicOp | typeof NOT, nid: n.id });
+        i++;
+      } else if (isKw(c)) {
+        toks.push({ k: 'kw', c, nid: n.id });
+        i++;
+      } else if (c === LARROW) {
+        toks.push({ k: 'larrow', nid: n.id });
+        i++;
+      } else if (c === IN_OP) {
+        toks.push({ k: 'in', nid: n.id });
         i++;
       } else if (c === ':=') {
         toks.push({ k: 'assign', nid: n.id });
@@ -317,6 +354,7 @@ function lex(nodes: MathNode[], seen: IdRef[]): Tok[] {
           toks.push({ k: 'grp', nid: n.id, ast: args[0], args });
         } else toks.push({ k: 'grp', nid: n.id, ast: parseSeq(n.s[0], seen, n.id) });
       }
+      else if (n.t === 'prog') toks.push({ k: 'grp', nid: n.id, ast: parseProg(n, seen) });
       else if (n.t === 'det') toks.push({ k: 'grp', nid: n.id, ast: { k: 'det', nid: n.id, a: parseSeq(n.s[0], seen, n.id) } });
       else if (n.t === 'sqrt') toks.push({ k: 'grp', nid: n.id, ast: { k: 'sqrt', nid: n.id, n: n.s[0].length ? parseSeq(n.s[0], seen, n.id) : undefined, a: parseSeq(n.s[1], seen, n.id) } });
       else toks.push({ k: 'grp', nid: n.id, ast: { k: 'bin', op: '/', nid: n.id, a: parseSeq(n.s[0], seen, n.id), b: parseSeq(n.s[1], seen, n.id) } });
@@ -512,6 +550,183 @@ function parseSeq(nodes: MathNode[], seen: IdRef[], owner?: string): Ast {
   if (as) throw new MathError('Przypisanie „:=” może stać tylko na najwyższym poziomie wzoru', as.nid ? [as.nid] : []);
   if (!toks.length) throw new MathError('Uzupełnij puste pole', owner ? [owner] : []);
   return parseTokens(toks);
+}
+
+// ---- programy ----
+
+/** Przeanalizowana linia programu (przed złożeniem w drzewo instrukcji). */
+interface Line {
+  level: number;
+  kw?: ProgKw;
+  /** warunek / wartość po słowie kluczowym */
+  e?: Ast;
+  to?: Target;
+  v?: Target;
+  dom?: Ast;
+  /** węzeł do wskazania błędu: słowo kluczowe albo znak ← */
+  nid: string;
+}
+
+function parseTarget(toks: Tok[], err: string, nid: string): Target {
+  const t0 = toks[0];
+  const t1 = toks[1];
+  if (toks.length === 1 && t0.k === 'id') return { name: t0.name, ids: t0.ids };
+  if (toks.length === 2 && t0.k === 'id' && t1.k === 'idx') return { name: t0.name, ids: t0.ids, idx: t1.idx };
+  throw new MathError(err, [nid]);
+}
+
+function parseLine(seq: MathNode[], level: number, owner: string, seen: IdRef[]): Line {
+  const toks = lex(seq, seen);
+  if (!toks.length) throw new MathError('Uzupełnij puste pole', [owner]);
+  const as = toks.find((t) => t.k === 'assign');
+  if (as) throw new MathError('Przypisanie „:=” nie może stać w programie – użyj „←”', as.nid ? [as.nid] : []);
+  const t0 = toks[0];
+  const rest = (from: number): Tok[] => toks.slice(from);
+  const expr = (ts: Tok[], nid: string): Ast => {
+    if (!ts.length) throw new MathError('Uzupełnij puste pole', [nid]);
+    return parseTokens(ts);
+  };
+  if (t0.k === 'kw') {
+    const nid = t0.nid!;
+    const kw = t0.c;
+    if (!KW_EXPR.includes(kw)) {
+      if (toks.length > 1) throw new MathError(`Po „${kw}” nie może nic stać`, toks[1].nid ? [toks[1].nid!] : [nid]);
+      return { level, kw, nid };
+    }
+    if (kw === 'for') {
+      const ii = toks.findIndex((t) => t.k === 'in');
+      if (ii < 0) throw new MathError('Pętla for ma zapis: for zmienna ∈ zakres', [nid]);
+      const v = parseTarget(toks.slice(1, ii), 'Po „for” musi stać nazwa zmiennej pętli', nid);
+      return { level, kw, nid, v, dom: expr(toks.slice(ii + 1), toks[ii].nid ?? nid) };
+    }
+    return { level, kw, nid, e: expr(rest(1), nid) };
+  }
+  const ai = toks.findIndex((t) => t.k === 'larrow');
+  if (ai >= 0) {
+    if (toks.filter((t) => t.k === 'larrow').length > 1) throw new MathError('Tylko jedno „←” w linii', [toks[ai].nid!]);
+    const nid = toks[ai].nid!;
+    const to = parseTarget(toks.slice(0, ai), 'Po lewej stronie „←” musi stać nazwa zmiennej albo element macierzy v[i]', nid);
+    return { level, nid, to, e: expr(rest(ai + 1), nid) };
+  }
+  return { level, nid: owner, e: parseTokens(toks) };
+}
+
+/** Składa linie i ich poziomy w drzewo instrukcji. Blok słowa otwierającego to kolejne linie o większym poziomie. */
+function buildStmts(lines: Line[]): Stmt[] {
+  let i = 0;
+  const bodyOf = (L: Line): Stmt[] => (i < lines.length && lines[i].level > L.level ? block(lines[i].level) : []);
+  const block = (level: number): Stmt[] => {
+    const out: Stmt[] = [];
+    while (i < lines.length && lines[i].level >= level) {
+      if (lines[i].level > level) {
+        out.push({ s: 'block', body: block(lines[i].level) });
+        continue;
+      }
+      const L = lines[i++];
+      const nid = L.nid;
+      switch (L.kw) {
+        case undefined:
+          out.push(L.to ? { s: 'set', nid, to: L.to, e: L.e! } : { s: 'expr', nid, e: L.e! });
+          break;
+        case 'if': {
+          const br: Extract<Stmt, { s: 'if' }>['br'] = [{ kw: 'if', cond: L.e, body: bodyOf(L), nid }];
+          let mode: 'elseif' | 'alsoif' | null = null;
+          while (i < lines.length && lines[i].level === L.level) {
+            const M = lines[i];
+            if (M.kw !== 'elseif' && M.kw !== 'alsoif' && M.kw !== 'else') break;
+            if (br[br.length - 1].kw === 'else') throw new MathError('Po „else” nie może być kolejnych gałęzi', [M.nid]);
+            if (M.kw !== 'else') {
+              if (mode && mode !== M.kw) throw new MathError('W jednym „if” nie wolno mieszać „else if” z „also if”', [M.nid]);
+              mode = M.kw;
+            }
+            i++;
+            br.push({ kw: M.kw, cond: M.e, body: bodyOf(M), nid: M.nid });
+          }
+          out.push({ s: 'if', nid, br });
+          break;
+        }
+        case 'while':
+          out.push({ s: 'while', nid, cond: L.e!, body: bodyOf(L) });
+          break;
+        case 'for':
+          out.push({ s: 'for', nid, v: L.v!, dom: L.dom!, body: bodyOf(L) });
+          break;
+        case 'break':
+        case 'continue':
+          out.push({ s: L.kw, nid });
+          break;
+        case 'return':
+          out.push({ s: 'return', nid, e: L.e });
+          break;
+        case 'try': {
+          const body = bodyOf(L);
+          const M = lines[i];
+          if (!M || M.level !== L.level || M.kw !== 'onerror') throw new MathError('Po „try” musi następować „on error”', [nid]);
+          i++;
+          out.push({ s: 'try', nid, body, onerr: bodyOf(M) });
+          break;
+        }
+        default:
+          throw new MathError(L.kw === 'onerror' ? '„on error” musi stać po „try”' : `„${L.kw === 'elseif' ? 'else if' : L.kw === 'alsoif' ? 'also if' : 'else'}” musi następować po „if”`, [nid]);
+      }
+    }
+    return out;
+  };
+  return block(0);
+}
+
+/** Nazwy lokalne programu: cele przypisań ← i zmienne pętli for. */
+function collectLocals(stmts: Stmt[], out: Set<string>): void {
+  for (const t of stmts) {
+    if (t.s === 'set') out.add(t.to.name);
+    else if (t.s === 'for') {
+      out.add(t.v.name);
+      collectLocals(t.body, out);
+    } else if (t.s === 'if') t.br.forEach((b) => collectLocals(b.body, out));
+    else if (t.s === 'while' || t.s === 'block') collectLocals(t.body, out);
+    else if (t.s === 'try') {
+      collectLocals(t.body, out);
+      collectLocals(t.onerr, out);
+    }
+  }
+}
+
+/** Wyrażenia instrukcji (do przeglądania drzewa). */
+function stmtExprs(t: Stmt, f: (a: Ast) => void, g: (b: Stmt[]) => void): void {
+  if (t.s === 'expr') f(t.e);
+  else if (t.s === 'set') {
+    t.to.idx?.forEach(f);
+    f(t.e);
+  } else if (t.s === 'if')
+    t.br.forEach((b) => {
+      if (b.cond) f(b.cond);
+      g(b.body);
+    });
+  else if (t.s === 'while') {
+    f(t.cond);
+    g(t.body);
+  } else if (t.s === 'for') {
+    f(t.dom);
+    g(t.body);
+  } else if (t.s === 'return') {
+    if (t.e) f(t.e);
+  } else if (t.s === 'try') {
+    g(t.body);
+    g(t.onerr);
+  } else if (t.s === 'block') g(t.body);
+}
+export function walkStmts(stmts: Stmt[], f: (a: Ast) => void): void {
+  for (const t of stmts) stmtExprs(t, f, (b) => walkStmts(b, f));
+}
+
+function parseProg(n: Extract<MathNode, { t: 'prog' }>, seen: IdRef[]): Ast {
+  const start = seen.length;
+  const lines = n.s.map((q, i) => parseLine(q, n.lv[i] ?? 0, n.id, seen));
+  const stmts = buildStmts(lines);
+  const locals = new Set<string>();
+  collectLocals(stmts, locals);
+  for (let k = start; k < seen.length; k++) if (locals.has(seen[k].name) && !seen[k].call) seen[k].local = true;
+  return { k: 'prog', nid: n.id, stmts };
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -763,6 +978,117 @@ export function toIndex(x: Value, env: Env): number {
   return k;
 }
 
+// ---- wykonanie programu ----
+
+/** Sygnał przerwania przepływu: break, continue albo return (z wartością). */
+interface Flow {
+  kind: 'break' | 'continue' | 'return';
+  val?: Value;
+  nid?: string;
+}
+interface PState {
+  last?: Value;
+  steps: number;
+}
+/** Najwięcej instrukcji jednego programu (ochrona przed nieskończoną pętlą). */
+const PROG_STEPS = 1_000_000;
+
+function condTruth(e: Ast, env: Env): boolean {
+  const v = evalAst(e, env);
+  if (isMat(v)) throw new MathError('Warunek musi być liczbą, nie macierzą', e.nid ? [e.nid] : []);
+  return truth(v);
+}
+
+function assignLocal(to: Target, val: Value, env: Env): void {
+  env.set(to.name, to.idx ? setElement(env.get(to.name), to.idx, val, env) : val);
+}
+
+function execBlock(stmts: Stmt[], env: Env, st: PState): Flow | undefined {
+  for (const t of stmts) {
+    if (++st.steps > PROG_STEPS) throw new MathError('Przekroczono limit kroków programu (czy pętla nie jest nieskończona?)', t.nid ? [t.nid] : []);
+    let f: Flow | undefined;
+    try {
+      f = execStmt(t, env, st);
+    } catch (e) {
+      if (e instanceof MathError && !e.ids.length && t.nid) e.ids = [t.nid];
+      throw e;
+    }
+    if (f) return f;
+  }
+  return undefined;
+}
+
+function execStmt(t: Stmt, env: Env, st: PState): Flow | undefined {
+  switch (t.s) {
+    case 'expr':
+      st.last = evalAst(t.e, env);
+      return;
+    case 'set': {
+      const v = evalAst(t.e, env);
+      assignLocal(t.to, v, env);
+      st.last = v;
+      return;
+    }
+    case 'if': {
+      let done = false;
+      for (const b of t.br) {
+        const run = b.kw === 'else' ? !done : b.kw === 'elseif' ? !done && condTruth(b.cond!, env) : condTruth(b.cond!, env);
+        if (!run) continue;
+        done = true;
+        const f = execBlock(b.body, env, st);
+        if (f) return f;
+      }
+      return;
+    }
+    case 'while':
+      while (condTruth(t.cond, env)) {
+        const f = execBlock(t.body, env, st);
+        if (f?.kind === 'break') break;
+        if (f && f.kind !== 'continue') return f;
+        if (++st.steps > PROG_STEPS) throw new MathError('Przekroczono limit kroków programu (czy pętla nie jest nieskończona?)', t.nid ? [t.nid] : []);
+      }
+      return;
+    case 'for': {
+      const d = evalAst(t.dom, env);
+      // macierz: kolejne elementy kolumnami; liczba: jeden przebieg
+      const items: Value[] = [];
+      if (isMat(d)) for (let j = 0; j < d.c; j++) for (let i = 0; i < d.r; i++) items.push(unwrap(d.v[i * d.c + j]));
+      else items.push(d);
+      for (const it of items) {
+        env.set(t.v.name, it);
+        const f = execBlock(t.body, env, st);
+        if (f?.kind === 'break') break;
+        if (f && f.kind !== 'continue') return f;
+      }
+      return;
+    }
+    case 'break':
+    case 'continue':
+      return { kind: t.s, nid: t.nid };
+    case 'return':
+      return { kind: 'return', val: t.e ? evalAst(t.e, env) : st.last, nid: t.nid };
+    case 'try':
+      try {
+        return execBlock(t.body, env, st);
+      } catch (e) {
+        if (!(e instanceof MathError)) throw e;
+        return execBlock(t.onerr, env, st);
+      }
+    case 'block':
+      return execBlock(t.body, env, st);
+  }
+}
+
+/** Wykonuje program w lokalnej kopii środowiska; wartością jest `return` albo ostatnio obliczone wyrażenie. */
+function runProg(a: Extract<Ast, { k: 'prog' }>, env: Env): Value {
+  const st: PState = { steps: 0 };
+  const f = execBlock(a.stmts, new Map(env), st);
+  if (f && f.kind !== 'return') throw new MathError(`„${f.kind}” może stać tylko w pętli`, f.nid ? [f.nid] : []);
+  const v = f ? f.val : st.last;
+  if (!v) throw new MathError('Program nie zwraca wartości', a.nid ? [a.nid] : []);
+  return v;
+}
+
 export function evalAst(a: Ast, env: Env): Value {
   try {
     return evalAst0(a, env);
@@ -837,6 +1163,9 @@ function freeNames(a: Ast, out: Set<string>): void {
       return;
     case 'cmp':
       a.args.forEach((q) => freeNames(q, out));
+      return;
+    case 'prog':
+      walkStmts(a.stmts, (q) => freeNames(q, out));
       return;
     case 'sqrt':
       if (a.n) freeNames(a.n, out);
@@ -949,6 +1278,9 @@ function collectRootVars(a: Ast, out: Set<string>): void {
     case 'cmp':
       a.args.forEach((q) => collectRootVars(q, out));
       return;
+    case 'prog':
+      walkStmts(a.stmts, (q) => collectRootVars(q, out));
+      return;
     case 'sqrt':
       if (a.n) collectRootVars(a.n, out);
       collectRootVars(a.a, out);
@@ -1048,6 +1380,8 @@ function evalAst0(a: Ast, env: Env): Value {
     }
     case 'not':
       return notV(evalAst(a.a, env));
+    case 'prog':
+      return runProg(a, env);
     case 'lgc':
       return logicV(a.op, evalAst(a.a, env), evalAst(a.b, env));
     case 'cmp': {
@@ -1481,6 +1815,7 @@ function evalRegion(r: Region, env: Env, prec: number): RegionEval {
   const rootVars = new Set<string>();
   const kindOf = (ref: IdRef): IdKind => {
     if (ref.imag) return 'im';
+    if (ref.local) return 'var';
     if (ref.call && !(fdef && fdef.params.some((q) => q.name === ref.name)) && !funcsOf(env).has(ref.name) && isBuiltinCall(ref.name, env)) return 'fn';
     if (rootVars.has(ref.name) && !(ref.call) && resolve(ref.name, env).kind === 'undef') return 'var';
     if (fdef) {

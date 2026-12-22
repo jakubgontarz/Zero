@@ -31,6 +31,7 @@ import {
   scalePref,
   scaleDim,
   toIndex,
+  walkStmts,
 } from './MathEval.ts';
 import type { Ast, Env, Mat, Val, Value } from './MathEval.ts';
 import { cabs, cacos, cacosh, casin, casinh, catan, catanh, cconj, ccos, ccosh, cdiv, cexp, clog, csin, csinh, csqrt, ctan, ctanh, carg, type C } from './Complex.ts';
@@ -787,6 +788,13 @@ function usesName(a: Ast, name: string): boolean {
       return usesName(a.a, name);
     case 'cmp':
       return a.args.some((q) => usesName(q, name));
+    case 'prog': {
+      let found = false;
+      walkStmts(a.stmts, (q) => {
+        found = found || usesName(q, name);
+      });
+      return found;
+    }
     case 'sqrt':
       return usesName(a.a, name) || (!!a.n && usesName(a.n, name));
     case 'pow':

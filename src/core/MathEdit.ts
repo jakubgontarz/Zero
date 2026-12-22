@@ -11,8 +11,8 @@
  * (pokazanym po „=”).
  */
 
-import { newId, STRUCT_SEQS, MAT_MAX, isBrk, brkOp, BRK, EQ, NOT, isCmp, isLogic } from './Worksheet.ts';
-import type { CmpOp, LogicOp } from './Worksheet.ts';
+import { newId, STRUCT_SEQS, MAT_MAX, isBrk, brkOp, BRK, EQ, NOT, isCmp, isLogic, isKw, isProgCh, KW_OPEN, KW_EXPR, LARROW, IN_OP, PROG_MAX_LINES, PROG_MAX_LEVEL } from './Worksheet.ts';
+import type { CmpOp, LogicOp, ProgKw } from './Worksheet.ts';
 import type { MathNode, StructKind } from './Worksheet.ts';
 
 export interface Caret {
@@ -26,6 +26,15 @@ export interface Caret {
   side?: 0 | 1;
   /** zaznaczenie komórek macierzy: od komórki `a` do komórki, w której stoi kursor (ta sama macierz) */
   cells?: { a: number };
+  /** w programie: kursor stoi w szczelinie między szarymi kreskami po prawej linii (na końcu linii); wartość to poziom, na którym powstanie następna linia */
+  lvl?: number;
+  /**
+   * w programie: lewa podwójna kreska bloku zaczynającego się w linii `path`.
+   * 1 = kursor stoi tuż przed kreską (bez zaznaczenia), 2 = kreska zaznaczona (mruga, kursora nie widać); dalej jest wnętrze bloku.
+   */
+  blk?: 1 | 2;
+  /** w programie: zaznaczone linie od `a` do linii z kursorem (przeciągnięcie myszą), rozszerzone o bloki instrukcji */
+  lines?: { a: number };
 }
 
 /** Edytowany wzór: ciało, flaga wyniku i kursor. */
@@ -70,18 +79,47 @@ export function fixCaret(body: MathNode[], c: Caret): Caret {
   const i = Math.min(Math.max(c.i, 0), seq.length);
   const a = c.anchor === null ? null : Math.min(Math.max(c.anchor, 0), seq.length);
   const n = seq[i];
-  return { path: c.path, i, anchor: a === i ? null : a, res: c.res && c.path.length === 0, op: !!c.op && !!n && isEditOp(n), side: c.side, cells: validCells(body, c) ? c.cells : undefined };
+  let lvl = c.lvl;
+  if (lvl !== undefined) {
+    const par = c.path.length >= 2 ? getSeq(body, c.path.slice(0, -2))?.[c.path[c.path.length - 2]] : undefined;
+    const si = c.path[c.path.length - 1];
+    if (!par || par.t !== 'prog' || i !== seq.length || a !== null || c.op || lvl < 1 || lvl >= progBarsAt(par, si).length || progBarsAt(par, si)[lvl].b !== si) lvl = undefined;
+  }
+  let blk = c.blk;
+  let lines = c.lines;
+  if (lines) {
+    const par = c.path.length >= 2 ? getSeq(body, c.path.slice(0, -2))?.[c.path[c.path.length - 2]] : undefined;
+    if (!par || par.t !== 'prog' || lines.a < 0 || lines.a >= par.s.length || c.res) lines = undefined;
+  }
+  if (blk) {
+    const par = c.path.length >= 2 ? getSeq(body, c.path.slice(0, -2))?.[c.path[c.path.length - 2]] : undefined;
+    const si = c.path[c.path.length - 1];
+    if (!par || par.t !== 'prog' || i !== 0 || a !== null || !(par.lv[si] > 0) || (si > 0 && par.lv[si - 1] >= par.lv[si])) blk = undefined;
+  }
+  // else, break, continue, try i on error nie mają miejsca z prawej strony: kursor za nimi zamienia się w zaznaczenie słowa
+  let ii = i;
+  let wantOp = !!c.op;
+  if (lvl === undefined && !blk && a === null && ii === 1 && seq.length === 1 && c.path.length >= 2) {
+    const f = seq[0];
+    const par = getSeq(body, c.path.slice(0, -2))?.[c.path[c.path.length - 2]];
+    if (f.t === 'ch' && NO_OPERAND.includes(f.c) && par && par.t === 'prog') {
+      ii = 0;
+      wantOp = true;
+    }
+  }
+  const nn = seq[ii];
+  return { path: c.path, i: ii, anchor: a === ii ? null : a, res: c.res && c.path.length === 0, op: wantOp && !!nn && isEditOp(nn) && !blk, side: c.side, cells: validCells(body, c) ? c.cells : undefined, lvl, blk, lines };
 }
 
 /** Węzły, które nie są operandem: działania i przecinek (separator argumentów). */
-const isOp = (n: MathNode): boolean => n.t === 'ch' && (isBrk(n.c) || n.c === '+' || n.c === '-' || n.c === '*' || n.c === ':=' || n.c === ',' || n.c === '..' || isRel(n.c));
+const isOp = (n: MathNode): boolean => n.t === 'ch' && (isBrk(n.c) || n.c === '+' || n.c === '-' || n.c === '*' || n.c === ':=' || n.c === ',' || n.c === '..' || isRel(n.c) || isProgCh(n.c));
 /** Porównanie, działanie logiczne (∧ ∨) albo negacja ¬: znaki o najniższym priorytecie, jak „:=”. */
 const isRel = (c: string): boolean => isCmp(c) || isLogic(c) || c === NOT;
-const isStrongOp = (n: MathNode | undefined): boolean => !!n && n.t === 'ch' && (n.c === '*' || n.c === BRK + '*' || n.c === BRK + '/' || n.c === BRK + '-' || n.c === BRK + '+' || n.c === ':=' || n.c === ',' || n.c === '..' || isRel(n.c));
+const isStrongOp = (n: MathNode | undefined): boolean => !!n && n.t === 'ch' && (n.c === '*' || n.c === BRK + '*' || n.c === BRK + '/' || n.c === BRK + '-' || n.c === BRK + '+' || n.c === ':=' || n.c === ',' || n.c === '..' || isRel(n.c) || isProgCh(n.c));
 /** Znak − użyty jako znak liczby (plus nim nie bywa) (na początku albo po „·”, „:=”, „,”, porównaniu), a nie jako działanie dwuargumentowe; ¬ jest zawsze jednoargumentowe. */
 const isUnary = (seq: MathNode[], k: number): boolean => {
   const n = seq[k];
-  return !!n && n.t === 'ch' && (n.c === NOT || (n.c === '-' && (k === 0 || isStrongOp(seq[k - 1]))));
+  return !!n && n.t === 'ch' && (n.c === NOT || isKw(n.c) || (n.c === '-' && (k === 0 || isStrongOp(seq[k - 1]))));
 };
 
 /**
@@ -101,6 +139,11 @@ export function slotsOf(seq: MathNode[]): Set<number> {
       return;
     }
     if (!isOp(n)) return;
+    if (n.t === 'ch' && isKw(n.c)) {
+      // słowo kluczowe programu to operator przedrostkowy: miejsce na wyrażenie ma tylko if, while, for, return…
+      if (KW_EXPR.includes(n.c) && (k + 1 === seq.length || (isOp(seq[k + 1]) && !isUnary(seq, k + 1)))) out.add(k + 1);
+      return;
+    }
     if (!isUnary(seq, k) && (k === 0 || isOp(seq[k - 1]))) out.add(k);
     if (k + 1 === seq.length || (isOp(seq[k + 1]) && !isUnary(seq, k + 1))) out.add(k + 1);
   });
@@ -108,14 +151,14 @@ export function slotsOf(seq: MathNode[]): Set<number> {
 }
 
 /** Elementy, których symbol można zmienić w trakcie edycji: + − · := oraz kreska ułamka, potęga i pierwiastek. */
-export const isEditOp = (n: MathNode): boolean => (n.t === 'ch' && (isBrk(n.c) || n.c === '+' || n.c === '-' || n.c === '*' || n.c === ':=' || n.c === TR || n.c === FACT || isRel(n.c))) || n.t === 'frac' || n.t === 'sup' || n.t === 'idx' || n.t === 'sqrt' || n.t === 'paren' || n.t === 'det' || n.t === 'mat';
+export const isEditOp = (n: MathNode): boolean => (n.t === 'ch' && (isBrk(n.c) || n.c === '+' || n.c === '-' || n.c === '*' || n.c === ':=' || n.c === TR || n.c === FACT || isRel(n.c) || isKw(n.c) || n.c === LARROW)) || n.t === 'prog' || n.t === 'frac' || n.t === 'sup' || n.t === 'idx' || n.t === 'sqrt' || n.t === 'paren' || n.t === 'det' || n.t === 'mat';
 /** Symbol transpozycji (indeks górny T, wprost w ciągu znaków). */
 export const TR = 'ᵀ';
 /** Silnia (symbol postfiksowy n!). */
 export const FACT = '!';
 const isPostOp = (n: MathNode | undefined): boolean => !!n && n.t === 'ch' && (n.c === TR || n.c === FACT);
 /** Element, na którym kursor najpierw staje (jako na symbolu), zanim wejdzie do środka: potęga, nawias, wyznacznik. */
-const opFirst = (n: MathNode): boolean => n.t === 'sup' || n.t === 'idx' || n.t === 'paren' || n.t === 'det' || n.t === 'mat' || (n.t === 'ch' && isEditOp(n));
+const opFirst = (n: MathNode): boolean => n.t === 'prog' || n.t === 'sup' || n.t === 'idx' || n.t === 'paren' || n.t === 'det' || n.t === 'mat' || (n.t === 'ch' && isEditOp(n));
 const isPost = (n: MathNode | undefined): boolean => !!n && (n.t === 'sup' || n.t === 'sub' || n.t === 'idx' || (n.t === 'ch' && (n.c === TR || n.c === FACT)));
 /**
  * Wyjście z edycji symbolu działania. Zwykły znak: kursor za nim. Struktura: kursor wchodzi do jej prawej części
@@ -128,7 +171,7 @@ function clearOp(ed: Ed, enter = true): void {
   const n = seqOf(ed)[c.i];
   if (!n) return;
   if (n.t === 'ch') c.i++;
-  else if (n.t === 'paren' || n.t === 'det' || n.t === 'mat') {
+  else if (n.t === 'paren' || n.t === 'det' || n.t === 'mat' || n.t === 'prog') {
     if (c.side === 1) c.i++;
     else if (enter) {
       c.path = [...c.path, c.i, 0];
@@ -144,7 +187,7 @@ const isStruct = (n: MathNode): n is Extract<MathNode, { s: MathNode[][] }> => n
 const allEmpty = (n: Extract<MathNode, { s: MathNode[][] }>): boolean => n.s.every((s) => s.length === 0);
 
 export function cloneNodes(nodes: MathNode[]): MathNode[] {
-  return nodes.map((n): MathNode => (n.t === 'ch' ? { id: newId(), t: 'ch', c: n.c } : n.t === 'mat' ? { id: newId(), t: 'mat', r: n.r, c: n.c, s: n.s.map(cloneNodes) } : { id: newId(), t: n.t, s: n.s.map(cloneNodes) }));
+  return nodes.map((n): MathNode => (n.t === 'ch' ? { id: newId(), t: 'ch', c: n.c } : n.t === 'mat' ? { id: newId(), t: 'mat', r: n.r, c: n.c, s: n.s.map(cloneNodes) } : n.t === 'prog' ? { id: newId(), t: 'prog', s: n.s.map(cloneNodes), lv: [...n.lv] } : { id: newId(), t: n.t, s: n.s.map(cloneNodes) }));
 }
 
 function mkStruct(t: StructKind, seqs?: MathNode[][]): MathNode {
@@ -172,6 +215,12 @@ function deleteSel(ed: Ed): boolean {
 
 /** Zaznaczone węzły (kopie). */
 export function selectionNodes(ed: Ed): MathNode[] {
+  const ls = lineSpan(ed);
+  if (ls) {
+    // zaznaczone linie kopiują się jako mniejszy program
+    const base = ls.node.lv[ls.lo];
+    return [{ id: newId(), t: 'prog', s: ls.node.s.slice(ls.lo, ls.hi + 1).map(cloneNodes), lv: ls.node.lv.slice(ls.lo, ls.hi + 1).map((v) => Math.max(0, v - base)) }];
+  }
   const cr = cellRect(ed);
   if (cr) {
     // zaznaczone komórki kopiują się jako mniejsza macierz
@@ -184,7 +233,7 @@ export function selectionNodes(ed: Ed): MathNode[] {
 }
 
 export function hasSelection(ed: Ed): boolean {
-  return !!selRange(ed.caret) || !!cellRect(ed);
+  return !!selRange(ed.caret) || !!cellRect(ed) || !!lineSpan(ed);
 }
 
 /** Zapis tekstowy fragmentu (do schowka systemowego). */
@@ -199,6 +248,7 @@ export function nodesToText(nodes: MathNode[]): string {
       if (n.t === 'sub') return `_${a}`;
       if (n.t === 'idx') return `[${n.s[0].map((x) => nodesToText([x])).join('')}]`;
       if (n.t === 'mat') return `[${n.s.map(nodesToText).join(' ')}]`;
+      if (n.t === 'prog') return n.s.map((l, k) => '  '.repeat(n.lv[k]) + nodesToText(l)).join('\n');
       if (n.t === 'sqrt') return a ? `root(${a},${nodesToText(n.s[1])})` : `sqrt(${nodesToText(n.s[1])})`;
       return `(${a})`;
     })
@@ -226,6 +276,7 @@ export function selectAll(ed: Ed): void {
 /** Usuwa zaznaczenie (np. klawisz Delete albo wycięcie). */
 export function deleteSelection(ed: Ed): boolean {
   if (ed.caret.cells) return deleteCells(ed);
+  if (ed.caret.lines) return deleteLines(ed);
   return deleteSel(ed);
 }
 
@@ -248,7 +299,35 @@ export function moveRight(ed: Ed): 'edge' | undefined {
   }
   c.anchor = null;
   if (c.res) return 'edge';
+  if (c.lines) {
+    const r = lineSpan(ed);
+    dropLines(ed);
+    if (r) {
+      c.path = [...c.path.slice(0, -1), r.hi];
+      c.i = r.node.s[r.hi].length;
+    }
+    return;
+  }
+  if (c.blk) {
+    // przed kreską → kreska zaznaczona → wnętrze bloku (początek jego pierwszej linii)
+    c.blk = c.blk === 1 ? 2 : undefined;
+    return;
+  }
   if (c.op) {
+    const a = progAround(ed);
+    const k = seqOf(ed)[c.i];
+    if (a && c.path.length === a.k + 2 && c.i === 0 && k.t === 'ch' && NO_OPERAND.includes(k.c)) {
+      // else, break, continue, try, on error nie mają miejsca z prawej strony: kursor skacze do wnętrza instrukcji (albo dalej)
+      c.op = false;
+      if (isOpener(a.node.s[a.si]) && a.si + 1 < a.node.s.length && a.node.lv[a.si + 1] > a.node.lv[a.si]) {
+        c.path = [...c.path.slice(0, -1), a.si + 1];
+        c.i = 0;
+        c.blk = 1;
+        return;
+      }
+      c.i = seqOf(ed).length;
+      return moveRight(ed);
+    }
     clearOp(ed);
     return;
   }
@@ -267,10 +346,22 @@ export function moveRight(ed: Ed): 'edge' | undefined {
     const ni = c.path[c.path.length - 2];
     const si = c.path[c.path.length - 1];
     const parent = getSeq(ed.body, c.path.slice(0, -2))![ni];
-    if (parent.t === 'mat' && si < parent.s.length - 1) {
+    if (parent.t === 'prog') {
+      // za końcem linii: szczeliny między szarymi kreskami (od najbliższej tekstu do skrajnej), potem następna linia
+      // (kursor zajmuje wtedy całą wysokość instrukcji; dojście tu jest możliwe tylko z jej ostatniej linii)
+      const bars = progBarsAt(parent, si);
+      const cur = c.lvl ?? bars.length;
+      if (cur - 1 >= 1 && bars[cur - 1].b === si) {
+        c.lvl = cur - 1;
+        return;
+      }
+      c.lvl = undefined;
+    }
+    if ((parent.t === 'mat' || parent.t === 'prog') && si < parent.s.length - 1) {
       // koniec komórki: początek następnej (po ostatniej w wierszu – początek następnego wiersza)
       c.path = [...c.path.slice(0, -1), si + 1];
       c.i = 0;
+      if (parent.t === 'prog' && parent.lv[si + 1] > parent.lv[si]) c.blk = 1; // dalej zaczyna się blok: najpierw kursor przed jego kreską
       return;
     }
     c.path = c.path.slice(0, -2);
@@ -307,10 +398,33 @@ export function moveLeft(ed: Ed): 'edge' | undefined {
     c.res = false;
     return;
   }
+  if (c.lines) {
+    const r = lineSpan(ed);
+    dropLines(ed);
+    if (r) {
+      c.path = [...c.path.slice(0, -1), r.lo];
+      c.i = 0;
+    }
+    return;
+  }
+  let fromPre = false;
+  if (c.blk) {
+    if (c.blk === 2) {
+      c.blk = 1; // kreska zaznaczona → kursor przed nią
+      return;
+    }
+    c.blk = undefined; // przed kreską → koniec linii nad blokiem
+    fromPre = true;
+  }
+  if (c.lvl !== undefined) {
+    const par = getSeq(ed.body, c.path.slice(0, -2))![c.path[c.path.length - 2]] as Extract<MathNode, { t: 'prog' }>;
+    c.lvl = c.lvl + 1 >= progBarsAt(par, c.path[c.path.length - 1]).length ? undefined : c.lvl + 1;
+    return;
+  }
   if (c.op) {
     const n = seqOf(ed)[c.i];
     c.op = false;
-    if (n && (n.t === 'paren' || n.t === 'det' || n.t === 'mat')) {
+    if (n && (n.t === 'paren' || n.t === 'det' || n.t === 'mat' || n.t === 'prog')) {
       if (c.side === 1) {
         // z prawego nawiasu w lewo: koniec zawartości (dla macierzy – ostatnia komórka)
         const last = n.s.length - 1;
@@ -345,8 +459,18 @@ export function moveLeft(ed: Ed): 'edge' | undefined {
     const ni = c.path[c.path.length - 2];
     const si = c.path[c.path.length - 1];
     const parent = getSeq(ed.body, c.path.slice(0, -2))![ni];
-    if (parent.t === 'mat' && si > 0) {
+    if (parent.t === 'prog' && si > 0 && !fromPre && parent.lv[si] > parent.lv[si - 1]) {
+      c.blk = 2; // z początku bloku: najpierw jego kreska (zaznaczona)
+      return;
+    }
+    if ((parent.t === 'mat' || parent.t === 'prog') && si > 0) {
       c.path = [...c.path.slice(0, -1), si - 1];
+      if (parent.t === 'prog') {
+        // wchodzimy od prawej: najpierw szczelina za kreską najbardziej zewnętrznej instrukcji kończącej się w tej linii
+        const bars = progBarsAt(parent, si - 1);
+        const k = bars.findIndex((b, j) => j >= 1 && b.b === si - 1);
+        if (k >= 1) c.lvl = k;
+      }
       c.i = parent.s[si - 1].length;
       return;
     }
@@ -355,7 +479,7 @@ export function moveLeft(ed: Ed): 'edge' | undefined {
     // początek mianownika / liczby podpierwiastkowej / wykładnika: z lewej jest symbol
     if ((parent.t === 'frac' || parent.t === 'sqrt') && si === 1) c.op = true;
     else if (parent.t === 'sup' || parent.t === 'idx') c.op = true;
-    else if (parent.t === 'paren' || parent.t === 'det' || parent.t === 'mat') {
+    else if (parent.t === 'paren' || parent.t === 'det' || parent.t === 'mat' || parent.t === 'prog') {
       c.op = true;
       c.side = 0;
     }
@@ -363,25 +487,40 @@ export function moveLeft(ed: Ed): 'edge' | undefined {
 }
 
 /** Góra/dół: przejście między licznikiem a mianownikiem najbliższego ułamka. */
-export function moveVertical(ed: Ed, down: boolean): void {
+export function moveVertical(ed: Ed, down: boolean): boolean {
+  ed.caret.lvl = undefined;
+  ed.caret.blk = undefined;
+  ed.caret.lines = undefined;
   const c = ed.caret;
   c.anchor = null;
   for (let k = c.path.length - 2; k >= 0; k -= 2) {
     const n = getSeq(ed.body, c.path.slice(0, k))![c.path[k]];
     const si = c.path[k + 1];
+    if (n.t === 'prog' && si + (down ? 1 : -1) >= 0 && si + (down ? 1 : -1) < n.s.length) {
+      // między liniami programu: ta sama pozycja w linii (albo koniec linii, gdy kursor jest głębiej)
+      const ns = si + (down ? 1 : -1);
+      const keep = k === c.path.length - 2 ? c.i : n.s[ns].length;
+      c.path = [...c.path.slice(0, k + 1), ns];
+      c.i = Math.min(keep, n.s[ns].length);
+      return true;
+    }
     if (n.t === 'frac' && ((down && si === 0) || (!down && si === 1))) {
       const ns = down ? 1 : 0;
       c.path = [...c.path.slice(0, k + 1), ns];
       c.i = down ? 0 : n.s[ns].length;
-      return;
+      return true;
     }
   }
+  return false;
 }
 
 export function moveHome(ed: Ed, extend: boolean): void {
   dropCells(ed);
   clearOp(ed, false);
   const c = ed.caret;
+  c.lvl = undefined;
+  c.blk = undefined;
+  c.lines = undefined;
   if (c.res) c.res = false;
   if (extend) c.anchor ??= c.i;
   else c.anchor = null;
@@ -393,6 +532,9 @@ export function moveEnd(ed: Ed, extend: boolean): void {
   dropCells(ed, true);
   clearOp(ed, false);
   const c = ed.caret;
+  c.lvl = undefined;
+  c.blk = undefined;
+  c.lines = undefined;
   if (c.res) c.res = false;
   if (extend) c.anchor ??= c.i;
   else c.anchor = null;
@@ -448,7 +590,8 @@ function deleteOp(ed: Ed): void {
     }
     return;
   }
-  if (n.t === 'ch') seq.splice(c.i, 1);
+  if (n.t === 'ch') removeAt(ed, c.i);
+  else if (n.t === 'prog') seq.splice(c.i, 1);
   else if (n.t !== 'sub') seq.splice(c.i, 1, ...n.s.flat());
 }
 
@@ -461,11 +604,8 @@ function deleteAtSlot(ed: Ed, forward: boolean): boolean {
   const R = seq[c.i];
   const right = !!R && isOp(R);
   const sup = !!R && (R.t === 'sup' || R.t === 'idx');
-  const killLeft = () => {
-    seq.splice(c.i - 1, 1);
-    c.i--;
-  };
-  const killRight = () => seq.splice(c.i, 1);
+  const killLeft = () => void removeAt(ed, c.i - 1);
+  const killRight = () => void removeAt(ed, c.i);
   const unwrapSup = () => seq.splice(c.i, 1, ...(R as Extract<MathNode, { s: MathNode[][] }>).s[0]);
   if (forward) {
     if (right) killRight();
@@ -504,6 +644,18 @@ function deleteEmptyVecCell(ed: Ed, forward: boolean): boolean {
 
 export function backspace(ed: Ed): void {
   const c = ed.caret;
+  if (c.lines) {
+    deleteLines(ed);
+    return;
+  }
+  if (c.lvl !== undefined) {
+    c.lvl = undefined; // w szczelinie między kreskami nic nie ma do skasowania
+    return;
+  }
+  if (c.blk) {
+    if (c.blk === 2) clearBlock(ed);
+    return;
+  }
   if (c.cells && deleteCells(ed)) return;
   if (c.res) {
     ed.result = false;
@@ -527,15 +679,18 @@ export function backspace(ed: Ed): void {
       return;
     }
     if (!isStruct(n) || allEmpty(n)) {
-      seq.splice(c.i - 1, 1);
-      c.i--;
+      if (!removeAt(ed, c.i - 1)) moveLeft(ed);
     } else moveLeft(ed);
   } else if (c.path.length) {
     const ni = c.path[c.path.length - 2];
     const si = c.path[c.path.length - 1];
     const parent = getSeq(ed.body, c.path.slice(0, -2))![ni];
     // w pierwiastku z zawartym stopniem najpierw przechodzimy do stopnia
-    if (parent.t === 'sqrt' && si === 1 && parent.s[0].length) moveLeft(ed);
+    if (parent.t === 'prog') {
+      if (allEmpty(parent)) unwrap(ed, si);
+      else if (!parent.s[si].length) removeProgLine(ed, parent, si, false);
+      else moveLeft(ed);
+    } else if (parent.t === 'sqrt' && si === 1 && parent.s[0].length) moveLeft(ed);
     else if (parent.t === 'mat' && !allEmpty(parent)) moveLeft(ed);
     else unwrap(ed, si);
   }
@@ -543,6 +698,18 @@ export function backspace(ed: Ed): void {
 
 export function del(ed: Ed): void {
   const c = ed.caret;
+  if (c.lines) {
+    deleteLines(ed);
+    return;
+  }
+  if (c.lvl !== undefined) {
+    c.lvl = undefined;
+    return;
+  }
+  if (c.blk) {
+    if (c.blk === 2) clearBlock(ed);
+    return;
+  }
   if (c.res) return;
   if (c.cells && deleteCells(ed)) return;
   if (c.op) {
@@ -563,6 +730,12 @@ export function del(ed: Ed): void {
     const ni = c.path[c.path.length - 2];
     const up = getSeq(ed.body, c.path.slice(0, -2))!;
     const parent = up[ni];
+    if (parent.t === 'prog') {
+      const si = c.path[c.path.length - 1];
+      if (allEmpty(parent)) unwrap(ed, si);
+      else if (!seq.length) removeProgLine(ed, parent, si, true);
+      return;
+    }
     if (parent.t === 'paren' || parent.t === 'det') {
       up.splice(ni, 1, ...parent.s[0]);
       c.path = c.path.slice(0, -2);
@@ -577,8 +750,9 @@ export function del(ed: Ed): void {
       seq.splice(c.i, 1, ...n.s[0]);
       return;
     }
-    if (!isStruct(n) || allEmpty(n)) seq.splice(c.i, 1);
-    else moveRight(ed);
+    if (!isStruct(n) || allEmpty(n)) {
+      if (!removeAt(ed, c.i)) moveRight(ed);
+    } else moveRight(ed);
   }
 }
 
@@ -749,6 +923,382 @@ export const KEY_COL = '\u0001col';
 export const KEY_TR = '\u0001tr';
 /** Logiczne „równe” (gruby znak =, Ctrl+=); zwykłe „=” pokazuje wynik. */
 export const KEY_EQ = '\u0001eq';
+/** Enter w programie: nowa linia. ‖ (Program): nowy program albo nowa linia, gdy kursor jest już w programie. */
+export const KEY_LINE = '\u0001line';
+export const KEY_PROG = '\u0001prog';
+/** Słowa kluczowe programowania (klawisze wirtualne przycisków i skrótów). */
+export const KEY_KW: Record<ProgKw, string> = { if: '\u0001kw:if', elseif: '\u0001kw:elseif', alsoif: '\u0001kw:alsoif', else: '\u0001kw:else', while: '\u0001kw:while', for: '\u0001kw:for', break: '\u0001kw:break', continue: '\u0001kw:continue', return: '\u0001kw:return', try: '\u0001kw:try', onerror: '\u0001kw:onerror' };
+
+type ProgNode = Extract<MathNode, { t: 'prog' }>;
+/** Najbliższy program nad kursorem i numer jego linii, w której (być może głębiej) stoi kursor. */
+function progAround(ed: Ed): { k: number; node: ProgNode; si: number } | null {
+  const p = ed.caret.path;
+  for (let k = p.length - 2; k >= 0; k -= 2) {
+    const n = getSeq(ed.body, p.slice(0, k))?.[p[k]];
+    if (n && n.t === 'prog') return { k, node: n, si: p[k + 1] };
+  }
+  return null;
+}
+export const inProg = (body: MathNode[], caret: Caret): boolean => progAround({ body, result: false, caret }) !== null;
+const opClass = (c: string): string => (isKw(c) ? 'k' : c === LARROW ? 'l' : 'o');
+const isOpener = (line: MathNode[]): boolean => line[0]?.t === 'ch' && KW_OPEN.includes(line[0].c);
+
+function toLineEnd(ed: Ed, a: { k: number; node: ProgNode; si: number }): void {
+  const c = ed.caret;
+  c.path = [...c.path.slice(0, a.k + 1), a.si];
+  c.i = a.node.s[a.si].length;
+  c.anchor = null;
+  c.op = false;
+  c.cells = undefined;
+}
+
+/** Linia otwierająca blok (if, while, for…) ma pod sobą pustą linię o poziom głębiej, a try – także on error. */
+function kwSettle(node: ProgNode, si: number): void {
+  const line = node.s[si];
+  const kw = line[0]?.t === 'ch' ? line[0].c : '';
+  const hasIn = line.some((n) => n.t === 'ch' && n.c === IN_OP);
+  if (kw === 'for' && !hasIn) line.push({ id: newId(), t: 'ch', c: IN_OP });
+  else if (kw !== 'for' && hasIn) node.s[si] = line.filter((n) => !(n.t === 'ch' && n.c === IN_OP));
+  if (!KW_OPEN.includes(kw) || node.lv[si] >= PROG_MAX_LEVEL || node.s.length + 3 > PROG_MAX_LINES) return;
+  const lv = node.lv[si];
+  if (si + 1 >= node.s.length || node.lv[si + 1] <= lv) {
+    if (si + 1 < node.s.length && node.lv[si + 1] === lv && !node.s[si + 1].length && !isOpener(node.s[si + 1])) node.lv[si + 1] = lv + 1; // pusta linia pod instrukcją staje się jej blokiem
+    else {
+      node.s.splice(si + 1, 0, []);
+      node.lv.splice(si + 1, 0, lv + 1);
+    }
+  }
+  if (kw !== 'try') return;
+  let j = si + 1;
+  while (j < node.s.length && node.lv[j] > lv) j++;
+  const l = node.s[j];
+  if (j < node.s.length && node.lv[j] === lv && l[0]?.t === 'ch' && l[0].c === 'onerror') return;
+  node.s.splice(j, 0, [{ id: newId(), t: 'ch', c: 'onerror' }], []);
+  node.lv.splice(j, 0, lv, lv + 1);
+}
+
+function insertProg(ed: Ed): void {
+  leaveResult(ed);
+  const seq = seqOf(ed);
+  const r = selRange(ed.caret);
+  const inner = r ? seq.splice(r[0], r[1] - r[0]) : [];
+  const at = r ? r[0] : ed.caret.i;
+  seq.splice(at, 0, { id: newId(), t: 'prog', s: [inner], lv: [0] });
+  enter(ed, at, 0);
+  ed.caret.i = inner.length;
+}
+
+/** Największy dozwolony poziom linii `si`: o jeden głębiej niż linia nad nią, jeśli ta otwiera blok; pierwsza linia zawsze ma poziom 0. */
+export const progMaxLevel = (node: { s: MathNode[][]; lv: number[] }, si: number): number => (si === 0 ? 0 : Math.min(PROG_MAX_LEVEL, node.lv[si - 1] + (isOpener(node.s[si - 1]) ? 1 : 0)));
+
+type ProgLike = { s: MathNode[][]; lv: number[] };
+const kwAt = (node: ProgLike, i: number): string => {
+  const f = node.s[i][0];
+  return f && f.t === 'ch' && isKw(f.c) ? f.c : '';
+};
+/** Koniec (wyłącznie) bloku linii `i`: kolejne linie o większym poziomie. */
+const bodyEnd = (node: ProgLike, i: number): number => {
+  let j = i + 1;
+  while (j < node.s.length && node.lv[j] > node.lv[i]) j++;
+  return j;
+};
+
+/** Szara kreska po prawej: linie `a..b` jednej instrukcji (if z else if/also if/else, while, for, try z on error). */
+export interface ProgBar {
+  a: number;
+  b: number;
+}
+/** Kreski programu: najpierw cały program (od dwóch linii), potem instrukcje zajmujące co najmniej dwie linie (jednolinijkowe nie mają kreski). */
+export function progBars(node: ProgLike): ProgBar[] {
+  const n = node.s.length;
+  const cont = new Set<number>();
+  const out: ProgBar[] = [];
+  for (let i = 0; i < n; i++) {
+    const k = kwAt(node, i);
+    if (!KW_OPEN.includes(k) || cont.has(i)) continue;
+    let j = bodyEnd(node, i);
+    if (k === 'if' || k === 'elseif' || k === 'alsoif') {
+      while (j < n && node.lv[j] === node.lv[i] && ['elseif', 'alsoif', 'else'].includes(kwAt(node, j))) {
+        const last = kwAt(node, j) === 'else';
+        cont.add(j);
+        j = bodyEnd(node, j);
+        if (last) break;
+      }
+    } else if (k === 'try' && j < n && node.lv[j] === node.lv[i] && kwAt(node, j) === 'onerror') {
+      cont.add(j);
+      j = bodyEnd(node, j);
+    }
+    if (j - 1 > i) out.push({ a: i, b: j - 1 });
+  }
+  if (n >= 2) out.unshift({ a: 0, b: n - 1 }); // cały program (nie ma go przy jednej linii)
+  return out;
+}
+/** Kreski obejmujące linię `si`, od zewnętrznej (poziom 0) do wewnętrznej. */
+export function progBarsAt(node: ProgLike, si: number, bars: ProgBar[] = progBars(node)): ProgBar[] {
+  return bars.filter((b) => b.a <= si && si <= b.b).sort((x, y) => x.a - y.a || y.b - x.b);
+}
+
+/** Linia jest jedyną linią bloku swojej instrukcji (dolna linia związana z if/else/for…): nie wolno jej usunąć ani wyprowadzić z bloku. */
+function soleBody(node: ProgLike, si: number): boolean {
+  return si > 0 && isOpener(node.s[si - 1]) && node.lv[si] > node.lv[si - 1] && (si + 1 >= node.s.length || node.lv[si + 1] <= node.lv[si - 1]);
+}
+
+/** Ustawia poziom linii razem z jej blokiem (linie niżej o większym poziomie). Zwraca, czy coś zmieniono. */
+function setLevel(node: ProgLike, si: number, d: number): boolean {
+  const v = Math.min(progMaxLevel(node, si), Math.max(0, d));
+  const old = node.lv[si];
+  if (v === old || (v <= node.lv[si > 0 ? si - 1 : 0] && si > 0 && soleBody(node, si))) return false;
+  const end = bodyEnd(node, si);
+  for (let k = si; k < end; k++) node.lv[k] = Math.min(PROG_MAX_LEVEL, Math.max(0, node.lv[k] + v - old));
+  return true;
+}
+
+/** Ustawia poziom linii `si` programu `id` (w dozwolonych granicach). */
+export function progSetLevel(body: MathNode[], id: string, si: number, d: number): boolean {
+  const walk = (seq: MathNode[]): boolean => {
+    for (const n of seq) {
+      if (n.t === 'ch') continue;
+      if (n.t === 'prog' && n.id === id) return si >= 0 && si < n.s.length && setLevel(n, si, d);
+      if (n.s.some(walk)) return true;
+    }
+    return false;
+  };
+  return walk(body);
+}
+
+/** Usuwa instrukcję otwierającą blok razem z jej blokiem (dolna linia nie istnieje bez instrukcji); try zabiera też on error. */
+function removeOpener(ed: Ed, node: ProgNode, si: number): void {
+  const c = ed.caret;
+  let end = bodyEnd(node, si);
+  if (kwAt(node, si) === 'try' && end < node.s.length && node.lv[end] === node.lv[si] && kwAt(node, end) === 'onerror') end = bodyEnd(node, end);
+  node.s.splice(si, end - si);
+  node.lv.splice(si, end - si);
+  if (!node.s.length) {
+    node.s.push([]);
+    node.lv.push(0);
+  }
+  node.lv[0] = 0;
+  const base = c.path.slice(0, c.path.length - 1);
+  const to = Math.min(Math.max(si - 1, 0), node.s.length - 1);
+  c.path = [...base, to];
+  c.i = si > 0 ? node.s[to].length : 0;
+  c.anchor = null;
+  c.op = false;
+  c.lvl = undefined;
+}
+
+/**
+ * Usuwa węzeł `idx` bieżącej sekwencji. W linii programu słowo kluczowe otwierające blok znika razem z blokiem,
+ * a „∈” należące do for nie da się usunąć osobno (zwraca false).
+ */
+function removeAt(ed: Ed, idx: number): boolean {
+  const c = ed.caret;
+  const seq = seqOf(ed);
+  const n = seq[idx];
+  if (n.t === 'ch') {
+    const a = progAround(ed);
+    const direct = !!a && c.path.length === a.k + 2;
+    if (direct && n.c === IN_OP) return false;
+    if (direct && idx === 0 && KW_OPEN.includes(n.c)) {
+      removeOpener(ed, a!.node, a!.si);
+      return true;
+    }
+  }
+  seq.splice(idx, 1);
+  if (idx < c.i) c.i--;
+  return true;
+}
+
+/**
+ * Enter w programie: nowa linia. Domyślnie tuż pod bieżącą, na tym samym poziomie (o jeden głębiej po instrukcji otwierającej).
+ * Gdy kursor stoi w szczelinie między szarymi kreskami (`lvl`), linia powstaje na tym poziomie za instrukcją, którą ta kreska obejmuje.
+ */
+export function progAddLine(ed: Ed): boolean {
+  const a = progAround(ed);
+  if (!a) return false;
+  const { node, si } = a;
+  const c = ed.caret;
+  const lvl = c.lvl;
+  c.lvl = undefined;
+  if (node.s.length >= PROG_MAX_LINES) return true;
+  const bars = progBarsAt(node, si);
+  const direct = c.path.length === a.k + 2;
+  let at = si + 1;
+  let d = Math.min(PROG_MAX_LEVEL, node.lv[si] + (isOpener(node.s[si]) ? 1 : 0));
+  if (lvl !== undefined && lvl >= 1 && lvl < bars.length) {
+    at = bars[lvl].b + 1;
+    d = node.lv[bars[lvl].a];
+  } else if (direct && c.i === 0 && c.anchor === null && node.s[si].length) {
+    // na początku linii Enter dodaje linię przed nią
+    at = si;
+    d = node.lv[si];
+  }
+  node.s.splice(at, 0, []);
+  node.lv.splice(at, 0, d);
+  c.path = [...c.path.slice(0, a.k + 1), at];
+  c.i = 0;
+  c.anchor = null;
+  c.op = false;
+  c.cells = undefined;
+  return true;
+}
+
+/** Pisanie w szczelinie między kreskami: pusta linia dostaje ten poziom, w innym razie powstaje nowa linia na tym poziomie. */
+function resolveLvl(ed: Ed): void {
+  const a = progAround(ed);
+  const c = ed.caret;
+  const d = c.lvl;
+  if (!a || d === undefined) {
+    c.lvl = undefined;
+    return;
+  }
+  if (!a.node.s[a.si].length && c.path.length === a.k + 2) {
+    c.lvl = undefined;
+    const S = progBarsAt(a.node, a.si)[d];
+    if (S) setLevel(a.node, a.si, a.node.lv[S.a]);
+  } else progAddLine(ed);
+}
+
+/** Koniec (włącznie) bloku zaczynającego się w linii `a`: linie o poziomie nie mniejszym niż poziom `a`. */
+const blockEnd = (node: ProgLike, a: number): number => {
+  let b = a;
+  while (b + 1 < node.s.length && node.lv[b + 1] >= node.lv[a]) b++;
+  return b;
+};
+
+/** Backspace / Delete na zaznaczonej kresce bloku: czyści blok do jednej pustej linii (instrukcja zostaje z dolną linią). */
+/** Zaznaczone linie programu: od `lines.a` do linii z kursorem, rozszerzone o blok ostatniej linii (instrukcja z dolną linią zaznacza się w całości). */
+function lineSpan(ed: Ed): { node: ProgNode; lo: number; hi: number } | null {
+  const c = ed.caret;
+  const a = progAround(ed);
+  if (!c.lines || !a || c.path.length !== a.k + 2) return null;
+  return { node: a.node, ...progLineSpan(a.node, c.lines.a, a.si) };
+}
+/** Zaznaczone linie dla widoku (zakres włącznie). */
+export function progLineSpan(node: ProgLike, a: number, si: number): { lo: number; hi: number } {
+  let lo = Math.min(a, si);
+  let hi = Math.max(a, si);
+  const bars = progBars(node).slice(1);
+  const n = node.s.length;
+  for (let guard = 0; guard < 200; guard++) {
+    const l0 = lo;
+    const h0 = hi;
+    // instrukcja jest zaznaczana w całości: z blokiem (też else if / else) i od jej początku
+    for (const b of bars) {
+      if (node.lv[b.a] !== node.lv[lo] && node.lv[b.a] !== node.lv[hi]) continue;
+      if (node.lv[b.a] === node.lv[lo] && lo > b.a && lo <= b.b) lo = b.a;
+      if (node.lv[b.a] === node.lv[hi] && hi >= b.a && hi < b.b) hi = b.b;
+    }
+    hi = Math.max(hi, bodyEnd(node, hi) - 1);
+    // zaznaczenie sięgające poza blok instrukcji obejmuje tę instrukcję (poziomami od środka na zewnątrz)
+    let p = lo - 1;
+    while (p >= 0 && node.lv[p] >= node.lv[lo]) p--;
+    if (p >= 0) {
+      const bar = bars.find((x) => x.a === p);
+      const end = bar ? bar.b : bodyEnd(node, p) - 1;
+      if (hi > end) lo = p;
+    }
+    if (lo === l0 && hi === h0) break;
+  }
+  return { lo, hi: Math.min(hi, n - 1) };
+}
+function dropLines(ed: Ed): void {
+  ed.caret.lines = undefined;
+  ed.caret.anchor = null;
+  ed.caret.i = 0;
+}
+/** Usuwa zaznaczone linie; dolna linia instrukcji nie znika (zostaje pusta), program ma zawsze co najmniej jedną linię. */
+function deleteLines(ed: Ed): boolean {
+  const r = lineSpan(ed);
+  const c = ed.caret;
+  c.lines = undefined;
+  if (!r) return false;
+  const { node, lo, hi } = r;
+  node.s.splice(lo, hi - lo + 1);
+  node.lv.splice(lo, hi - lo + 1);
+  if (!node.s.length) {
+    node.s.push([]);
+    node.lv.push(0);
+  } else if (lo > 0 && isOpener(node.s[lo - 1]) && (lo >= node.s.length || node.lv[lo] <= node.lv[lo - 1])) {
+    node.s.splice(lo, 0, []);
+    node.lv.splice(lo, 0, node.lv[lo - 1] + 1);
+  }
+  node.lv[0] = 0;
+  c.path = [...c.path.slice(0, -1), Math.min(lo, node.s.length - 1)];
+  c.i = 0;
+  c.anchor = null;
+  return true;
+}
+
+/** Zaznaczenie linii programu między dwoma punktami (mysz): gdy leżą w różnych liniach tego samego programu. */
+export function lineSelectionBetween(body: MathNode[], a: Pos, b: Pos): Caret | null {
+  let n = 0;
+  while (n + 1 < a.path.length && n + 1 < b.path.length && a.path[n] === b.path[n] && a.path[n + 1] === b.path[n + 1]) n += 2;
+  if (n + 1 >= a.path.length || n + 1 >= b.path.length || a.path[n] !== b.path[n]) return null;
+  const node = getSeq(body, a.path.slice(0, n))?.[a.path[n]];
+  if (!node || node.t !== 'prog') return null;
+  return { path: b.path.slice(0, n + 2), i: 0, anchor: null, res: false, lines: { a: a.path[n + 1] } };
+}
+
+function clearBlock(ed: Ed): void {
+  const c = ed.caret;
+  const a = progAround(ed);
+  c.blk = undefined;
+  if (!a) return;
+  const si = a.si;
+  const b = blockEnd(a.node, si);
+  const lv = a.node.lv[si];
+  a.node.s.splice(si, b - si + 1, []);
+  a.node.lv.splice(si, b - si + 1, lv);
+  c.path = [...c.path.slice(0, -1), si];
+  c.i = 0;
+}
+
+function removeProgLine(ed: Ed, node: ProgNode, si: number, forward: boolean): void {
+  const c = ed.caret;
+  if (soleBody(node, si)) {
+    // dolna linia instrukcji zostaje; kursor wraca do instrukcji
+    c.path = [...c.path.slice(0, -1), si - 1];
+    c.i = node.s[si - 1].length;
+    return;
+  }
+  node.s.splice(si, 1);
+  node.lv.splice(si, 1);
+  node.lv[0] = 0;
+  const base = c.path.slice(0, -1);
+  if (forward && si < node.s.length) {
+    c.path = [...base, si];
+    c.i = 0;
+  } else if (si > 0) {
+    c.path = [...base, si - 1];
+    c.i = node.s[si - 1].length;
+  } else {
+    c.path = [...base, 0];
+    c.i = 0;
+  }
+  c.anchor = null;
+}
+
+function typeProg(ed: Ed): void {
+  if (!progAddLine(ed)) insertProg(ed);
+}
+
+function insertKw(ed: Ed, kw: ProgKw): void {
+  leaveResult(ed);
+  let a = progAround(ed);
+  if (!a) {
+    insertProg(ed);
+    a = progAround(ed)!;
+  }
+  const line = a.node.s[a.si];
+  const first = line[0];
+  if (first?.t === 'ch' && isKw(first.c)) first.c = kw;
+  else line.unshift({ id: newId(), t: 'ch', c: kw });
+  kwSettle(a.node, a.si);
+  toLineEnd(ed, a);
+  if (kw === 'for' && a.node.s[a.si].length === 2) ed.caret.i = 1; // for ▯ ∈ ▯: kursor w pierwszym polu
+}
+
 /** Przyciski „złamanie wiersza” (Equation Break) dla działań + − · ÷. */
 export const KEY_BRK: Record<'+' | '-' | '*' | '/', string> = { '+': '\u0001b+', '-': '\u0001b-', '*': '\u0001b*', '/': '\u0001b/' };
 
@@ -1001,7 +1551,7 @@ function insertIdx(ed: Ed): void {
 }
 
 /** „]” wychodzi z najbliższego indeksu. */
-function closeIdx(ed: Ed): void {
+function closeIdx(ed: Ed): boolean {
   const c = ed.caret;
   c.anchor = null;
   for (let k = c.path.length - 2; k >= 0; k -= 2) {
@@ -1010,9 +1560,10 @@ function closeIdx(ed: Ed): void {
       const ni = c.path[k];
       c.path = c.path.slice(0, k);
       c.i = ni + 1;
-      return;
+      return true;
     }
   }
+  return false;
 }
 
 /** Przecinek: w indeksie zwykły separator, poza nim zaczyna ciąg  a, □ .. □  (drugi wyraz i granica zostają jako puste miejsca). */
@@ -1182,18 +1733,18 @@ function setResult(ed: Ed): void {
 function plainChar(k: string): boolean {
   if ([...k].length !== 1) return false;
   if (/[\s\u0000-\u001f\u007f]/.test(k)) return false;
-  return !'/^()=:\\"_,[]|ᵀ<>≤≥≠∧∨¬'.includes(k);
+  return !'/^()=:\\"_,[]{}|ᵀ<>≤≥≠∧∨¬←∈'.includes(k);
 }
 
 /** Priorytet działania w zaznaczeniu: ∨ < ∧ < porównania < + − < reszta; „:=”, przecinek i „..” są najsłabsze. */
-const prec = (c: string): number => (c === '∨' ? 1 : c === '∧' ? 2 : isCmp(c) ? 3 : c === '+' || c === '-' || c === BRK + '+' || c === BRK + '-' ? 4 : c === ':=' || c === ',' || c === '..' ? 0 : 5);
+const prec = (c: string): number => (c === '∨' ? 1 : c === '∧' ? 2 : isCmp(c) ? 3 : c === '+' || c === '-' || c === BRK + '+' || c === BRK + '-' ? 4 : c === ':=' || c === ',' || c === '..' || isProgCh(c) ? 0 : 5);
 /**
  * Czy zaznaczenie trzeba ująć w nawias, gdy za nim wpisujemy działanie `c`: tak, gdy w środku jest działanie o niższym
  * priorytecie (a+b)·, (a<b)∧; plus i minus nie wymagają nawiasu wokół iloczynów, a porównania i ∧ ∨ – wokół sum.
  */
 function needsParen(c: string, sel: MathNode[]): boolean {
   const ops = sel.filter((n): n is Extract<MathNode, { t: 'ch' }> => n.t === 'ch' && isOp(n));
-  if (!ops.length) return false;
+  if (!ops.length || isProgCh(c)) return false;
   if (isRel(c)) return ops.some((n) => prec(n.c) < prec(c));
   if (c === '+' || c === '-' || c === BRK + '+' || c === BRK + '-') return ops.some((n) => isRel(n.c));
   return true;
@@ -1248,9 +1799,12 @@ const OP_TARGET: Record<string, OpKind> = {
   '∧': '∧',
   '∨': '∨',
   [KEY_EQ]: EQ,
+  '{': LARROW,
+  '}': 'if',
+  ...Object.fromEntries(Object.entries(KEY_KW).map(([k, v]) => [v, k as ProgKw])),
 };
 
-type OpKind = '+' | '-' | '*' | ':=' | 'frac' | 'sup' | 'sqrt' | 'tr' | '↲+' | '↲-' | '↲*' | '↲/' | CmpOp | LogicOp;
+type OpKind = '+' | '-' | '*' | ':=' | 'frac' | 'sup' | 'sqrt' | 'tr' | '↲+' | '↲-' | '↲*' | '↲/' | CmpOp | LogicOp | ProgKw | typeof LARROW;
 /** Klawisze zamieniające nawias na wyznacznik i odwrotnie. */
 const PAREN_TARGET: Record<string, 'paren' | 'det'> = { '(': 'paren', ')': 'paren', '|': 'det' };
 
@@ -1277,6 +1831,14 @@ function convertOp(ed: Ed, to: OpKind | 'paren' | 'det'): boolean {
   let L: MathNode[];
   let R: MathNode[];
   if (n.t === 'ch') {
+    // słowa kluczowe, ← ∈ i zwykłe działania zamieniają się tylko w obrębie swojej grupy
+    if (opClass(n.c) !== opClass(sym)) return false;
+    if (isKw(sym) || to === LARROW) {
+      n.c = sym;
+      const a = progAround(ed);
+      if (a && ed.caret.path.length === a.k + 2) kwSettle(a.node, a.si);
+      return true;
+    }
     if (to === '+' || to === '-' || to === '*' || to === ':=' || to === 'tr' || isBrk(to) || isRel(to)) {
       // zwykła zamiana znaku: operandy zostają na miejscu
       if (to === ':=' && (c.path.length || ed.body.some((x) => x !== n && x.t === 'ch' && x.c === ':='))) return true;
@@ -1326,7 +1888,17 @@ function inSub(ed: Ed): boolean {
   return !!parent && parent.t === 'sub';
 }
 
+const NO_OPERAND = ['else', 'break', 'continue', 'try', 'onerror'];
 export function typeKey(ed: Ed, key: string): boolean {
+  if (ed.caret.lines) deleteLines(ed); // pisanie zastępuje zaznaczone linie
+  if (ed.caret.blk) return true; // zaznaczona kreska bloku: tylko Backspace/Delete i strzałki
+  if (ed.caret.lvl !== undefined && key !== KEY_LINE && key !== KEY_PROG && key !== ']') resolveLvl(ed);
+  {
+    // else, break, continue, try i on error nie mają miejsca na nic z prawej strony
+    const a = progAround(ed);
+    const first = a && ed.caret.path.length === a.k + 2 ? a.node.s[a.si][0] : undefined;
+    if (first && first.t === 'ch' && NO_OPERAND.includes(first.c) && key !== KEY_LINE && key !== KEY_PROG && key !== ']' && key !== '}' && !Object.values(KEY_KW).includes(key)) return true;
+  }
   if (ed.caret.cells) dropCells(ed, true);
   // znak spoza liter/cyfr (także + − ·) kończy indeks dolny: a_1+b, a_1:3
   if (inSub(ed) && key !== ' ' && (!plainChar(key) || '+-*×·−–'.includes(key))) {
@@ -1401,9 +1973,6 @@ export function typeKey(ed: Ed, key: string): boolean {
     case NOT:
       insertChar(ed, key);
       return true;
-    case KEY_EQ:
-      insertChar(ed, EQ);
-      return true;
     case ' ':
       return false;
     case ',':
@@ -1416,7 +1985,26 @@ export function typeKey(ed: Ed, key: string): boolean {
       insertIdx(ed);
       return true;
     case ']':
-      closeIdx(ed);
+      if (!closeIdx(ed)) typeProg(ed);
+      return true;
+    case KEY_PROG:
+      typeProg(ed);
+      return true;
+    case KEY_LINE: {
+      const a = progAround(ed);
+      if (a && ed.caret.lvl !== undefined && !a.node.s[a.si].length) resolveLvl(ed);
+      else if (!progAddLine(ed)) return false;
+      return true;
+    }
+    case '{':
+    case '←':
+      insertChar(ed, LARROW);
+      return true;
+    case '}':
+      insertKw(ed, 'if');
+      return true;
+    case KEY_EQ:
+      insertChar(ed, EQ);
       return true;
     case KEY_MATRIX:
       insertMatrix(ed);
@@ -1447,7 +2035,13 @@ export function typeKey(ed: Ed, key: string): boolean {
     case KEY_BRK['/']:
       insertChar(ed, BRK + key[2]);
       return true;
-    default:
+    default: {
+      const kw = (Object.keys(KEY_KW) as ProgKw[]).find((k) => KEY_KW[k] === key);
+      if (kw) {
+        insertKw(ed, kw);
+        return true;
+      }
+    }
       if (!plainChar(key)) return false;
       insertChar(ed, key);
       return true;

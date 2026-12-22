@@ -132,6 +132,26 @@ Wynik to **1** (prawda) albo **0** (fałsz). Menu **Operatory › Porównania** 
 
 Przykład: `1<2=` → 1, `1>2=` → 0. Każda liczba różna od zera jest prawdą. Priorytet od najsłabszego: `∨`, `∧`, `¬`, porównania, `+ −`, reszta. Łańcuch `a<b<c` to `(a<b)∧(b<c)`; `¬a<b` to `¬(a<b)`. Na macierzach działają element po elemencie (te same wymiary albo liczba i macierz). Jednostki muszą być zgodne (`100 cm = 1 m` → 1), a liczby porównuje się z tolerancją względną 1e-12 (`0.1+0.2 = 0.3` → 1). Liczby zespolone można porównywać tylko na `=` i `≠`.
 
+### Programowanie (menu Programming)
+
+Przycisk **Programming** wstawia operatory jak w Mathcad Prime. Program to kolumna linii (zaczyna się od jednej); Enter dodaje linię pod bieżącą (na początku linii – przed nią), a poziom następnej linii wybiera się, klikając w szczelinę między szarymi kreskami po prawej stronie linii (albo strzałkami → ←; kreski obejmują całą instrukcję od dwóch linii, są zawsze szare). Strzałka → przed blokiem: kursor przed podwójną kreską → kreska zaznaczona (pulsuje biało-niebiesko) → wnętrze. Linie z zagnieżdżeniem zaznacza się przeciągnięciem myszą (jasnoniebieskie). Dolna linia instrukcji i znak `∈` we `for` są z nią związane i znikają razem z nią. Wartością programu jest argument `return` albo ostatnio obliczone wyrażenie; zmienne lokalne (`←`) nie wychodzą poza program.
+
+| Operator | Znaczenie | Klawisze |
+|---|---|---|
+| `‖` | nowy program / nowa linia | `]`, Enter w programie |
+| `←` | przypisanie lokalne | `{` |
+| `if` | wykonaj linie niżej, gdy warunek jest różny od zera | `}` |
+| `else if` | gdy poprzednie gałęzie nie zadziałały i warunek jest prawdziwy | `Ctrl+;` |
+| `also if` | warunek niezależny od poprzednich gałęzi (nie łączy się z `else if` w jednym `if`) | `Ctrl+Shift+?` |
+| `else` | gdy poprzednie gałęzie nie zadziałały (musi być ostatnie) | `Ctrl+Shift+}` |
+| `while` | pętla, dopóki warunek jest prawdziwy | `Ctrl+]` |
+| `for` | `for i ∈ zakres`; wektor/macierz element po elemencie (kolumnami) | `Ctrl+Shift+"` |
+| `break` / `continue` | przerwij pętlę / następny obieg | `Ctrl+Shift+{` / `Ctrl+Shift+:` |
+| `return` | zwróć wartość i zakończ program | `Ctrl+\` |
+| `try` / `on error` | wykonaj; w razie błędu wykonaj gałąź `on error` | `Ctrl+[` |
+
+Limit: 1 000 000 kroków na uruchomienie programu (zabezpieczenie przed pętlą nieskończoną), 300 linii, 12 poziomów.
+
 ### Stałe
 
 | Nazwa | Znaczenie |

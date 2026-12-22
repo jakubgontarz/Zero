@@ -55,3 +55,6 @@ Brak któregokolwiek = element jest niedokończony. Przy każdej prośbie o nowy
 ## Gotowy fragment do wklejenia w prompcie dla AI
 
 > Dodaj do programu nowy element: **<opis>**. Zastosuj się do pliku `docs/ZASADY-ELEMENTOW.md`: element ma działać matematycznie (parser, ewaluator, błędy, jednostki, macierze, liczby zespolone), mieć symbol działania pulsujący biało-niebiesko (`data-opidx`, `mopedit`), dawać się zaznaczyć strzałkami **i kliknięciem myszą**, zamieniać na inny element po naciśnięciu klawisza gdy jest zaznaczony, usuwać według zasad Backspace/Delete, kopiować i wklejać oraz zapisywać do pliku. Opisz go w README i sprawdź testem logiki oraz testem w przeglądarce. Nie używaj agentów AI.
+
+- Słowa kluczowe programowania, `←` i `∈` są operatorami (`isProgCh`): `isOp`, `isStrongOp`, `isEditOp`; słowa kluczowe są przedrostkowe (`isUnary`), a miejsce na operand mają tylko `KW_EXPR`. Blok `prog` jest elementem z symbolem (lewa kreska, `opFirst`) – poruszanie się po liniach jak po komórkach macierzy, Backspace na pustej linii usuwa linię, a w pustym programie – program.
+- Zaznaczenie w programie: jasnoniebieskie (`Caret.lines`), bez szarego obszaru; szare kreski po prawej nigdy nie zmieniają koloru; podwójna kreska bloku ma 3 stany strzałek (przed kreską → zaznaczona, pulsuje biało-niebiesko → wnętrze).

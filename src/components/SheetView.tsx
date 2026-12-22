@@ -30,6 +30,7 @@ export interface SheetHandle {
   typeKey: (key: string) => void;
   /** zakłada pole tekstowe w miejscu plusika */
   newText: () => void;
+  newMath: () => void;
   /** oddaje fokus klawiatury arkuszowi (np. po wpisaniu wartości w pasku opcji) */
   focus: () => void;
   /** zawartość strony do wydruku (HTML) */
@@ -79,6 +80,11 @@ interface HitPos extends Pos {
   /** kliknięto symbol działania / nawias / kreskę (edycja symbolu): `i` to numer węzła, `side` – strona nawiasu */
   op?: boolean;
   side?: 0 | 1;
+  /** kliknięto szarą kreskę poziomu po prawej stronie linii programu: nowy poziom tej linii */
+  lvl?: number;
+  /** kliknięto lewą kreskę bloku programu */
+  blk?: 1 | 2;
+  gut?: boolean;
   /** punkt w znakach wyniku */
   rc?: { cell: number; pos: number };
 }
@@ -368,7 +374,28 @@ export const SheetView = forwardRef<SheetHandle, Props>(function SheetView(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [editId0]);
 
-  const focusSheet = () => scrollRef.current?.focus({ preventScroll: true });
+  // ekran dotykowy: ukryte pole tekstowe otwiera klawiaturę ekranową dla wzorów (zdarzenia klawiszy przekazujemy do zwykłej obsługi klawiatury)
+  const kbdRef = useRef<HTMLInputElement>(null);
+  const touchKbd = () => typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches;
+  const focusSheet = () => {
+    const s0 = st.current;
+    const reg = s0.edit && s0.data.regions.find((r) => r.id === s0.edit!.id);
+    if (touchKbd() && kbdRef.current && ((reg && reg.kind === 'math') || (!s0.edit && s0.plus))) kbdRef.current.focus({ preventScroll: true });
+    else scrollRef.current?.focus({ preventScroll: true });
+  };
+  const kbdKey = (key: string) => kbdRef.current?.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+  /** kilka znaków naraz (np. z podpowiedzi klawiatury): po jednym, by każdy widział stan po poprzednim */
+  const kbdFeed = (keys: string[]) => {
+    if (!keys.length) return;
+    kbdKey(keys[0]);
+    if (keys.length > 1) setTimeout(() => kbdFeed(keys.slice(1)), 0);
+  };
+  useEffect(() => {
+    if (!touchKbd()) return;
+    const reg = edit && data.regions.find((r) => r.id === edit.id);
+    if ((reg && reg.kind === 'math') || (!edit && plus)) kbdRef.current?.focus({ preventScroll: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [edit, plus]);
 
   /** punkt ekranu → współrzędne na płachcie (px, bez marginesów i przerw między kartkami) */
   const toRaw = (cx: number, cy: number) => {
@@ -431,6 +458,18 @@ export const SheetView = forwardRef<SheetHandle, Props>(function SheetView(
       setEdit({ id, target: 'body', caret });
       onChange();
     }
+  };
+
+  /** Puste pole matematyczne z jednym miejscem na wpisanie (placeholder). */
+  const createMath = (pos: { x: number; y: number }) => {
+    const id = newId('r');
+    sheet.commit('Dodaj pole', (d) => {
+      d.regions.push({ id, kind: 'math', x: pos.x, y: pos.y, body: [], text: '', result: false, unit: null, fontSize: null, precision: null, notation: null, zeros: null });
+    });
+    setPlus(null);
+    setSelected([]);
+    setEdit({ id, target: 'body', caret: ME.caretAtEnd([]) });
+    onChange();
   };
 
   const createText = (pos: { x: number; y: number }) => {
@@ -745,9 +784,18 @@ export const SheetView = forwardRef<SheetHandle, Props>(function SheetView(
     const top = regionEl?.querySelector<HTMLElement>('[data-seq="r"]');
     if (!regionEl || !top) return null;
     const topLen = ownKids(top, '[data-ni]').length;
+    const el = document.elementFromPoint(cx, cy) as HTMLElement | null;
+    // szara kreska poziomu przy linii programu: kursor na końcu tej linii, a następna linia dostanie wybrany poziom
+    const gut = el && regionEl.contains(el) ? el.closest<HTMLElement>('[data-gut],[data-blk]') : null;
+    if (gut) {
+      const key = gut.dataset.gutseq!;
+      const lineEl = regionEl.querySelector<HTMLElement>(`[data-seq="${key}"]`);
+      const parts = key.split('.');
+      if (gut.dataset.blk !== undefined) return { path: parts.slice(1).map(Number), i: 0, root: parts[0], blk: 2 as const, gut: true };
+      return { path: parts.slice(1).map(Number), i: lineEl ? ownKids(lineEl, '[data-ni]').length : 0, root: parts[0], lvl: Number(gut.dataset.gut), gut: true };
+    }
     const opHit = findOp(cx, cy, regionEl);
     if (opHit) return opHit;
-    const el = document.elementFromPoint(cx, cy) as HTMLElement | null;
     const inUnit = !!el && regionEl.contains(el) && !!el.closest('[data-unit]');
     // punkt w liczbach wyniku: najbliższa komórka i pozycja między jej znakami
     const resEl = el && regionEl.contains(el) && !inUnit ? el.closest<HTMLElement>('[data-res]') : null;
@@ -840,7 +888,7 @@ export const SheetView = forwardRef<SheetHandle, Props>(function SheetView(
     if (!reg || reg.kind !== 'math') return null;
     const start = hitTest(cx, cy, rid) ?? { path: [], i: reg.body.length, root: 'r' };
     let target: 'body' | 'unit' = start.root === 'u' ? 'unit' : 'body';
-    let first: Caret = { path: start.path, i: start.i, anchor: null, res: false, ...(start.op ? { op: true, side: start.side } : {}) };
+    let first: Caret = { path: start.path, i: start.i, anchor: null, res: false, ...(start.op ? { op: true, side: start.side } : {}), ...(start.lvl !== undefined ? { lvl: start.lvl } : {}), ...(start.blk ? { blk: start.blk } : {}) };
     if (target === 'body' && start.rc && reg.result) {
       beginEdit(rid, ME.caretAtEnd(reg.body), 'body');
       setEdit({ id: rid, target: 'body', caret: ME.caretAtEnd(reg.body), rc: { cell: start.rc.cell, pos: start.rc.pos } });
@@ -872,10 +920,22 @@ export const SheetView = forwardRef<SheetHandle, Props>(function SheetView(
           if (r0 && r0.kind === 'math') setEdit({ id: rid, target: 'body', caret: ME.caretAtEnd(r0.body), rc: { ...cur.rc, anchor: same ? null : start.rc } });
           return;
         }
-        if (start.op) return; // kliknięty symbol działania: bez zaznaczania przeciąganiem
+        if (start.gut) return;
         if (!cur || cur.res || (cur.root ?? 'r') !== (start.root ?? 'r')) return;
+        let from: HitPos = start;
+        if (start.op) {
+          // przeciąganie od symbolu działania: zaznaczenie zaczyna się przed nim albo za nim (zależnie od kierunku)
+          const same = cur.path.length === start.path.length && cur.path.every((v, k) => v === start.path[k]);
+          if (same && cur.op && cur.i === start.i && cur.side === start.side) return;
+          from = { path: start.path, i: same && cur.i <= start.i ? start.i + 1 : start.i, root: start.root };
+        }
         const rr = st.current.data.regions.find((x) => x.id === rid);
-        let cs = rr && rr.kind === 'math' && target === 'body' ? ME.cellSelectionBetween(rr.body, start, cur) : null;
+        const ls = rr && rr.kind === 'math' && target === 'body' ? ME.lineSelectionBetween(rr.body, from, cur) : null;
+        if (ls) {
+          setEdit({ id: rid, target, caret: ls });
+          return;
+        }
+        let cs = rr && rr.kind === 'math' && target === 'body' ? ME.cellSelectionBetween(rr.body, from, cur) : null;
         if (!cs && rr && rr.kind === 'math' && target === 'body') {
           // wskaźnik między komórkami (ale wewnątrz macierzy): zaznacz najbliższą komórkę, a nie całą macierz
           const matEl = document.elementFromPoint(ev.clientX, ev.clientY)?.closest<HTMLElement>('.mmat');
@@ -893,21 +953,21 @@ export const SheetView = forwardRef<SheetHandle, Props>(function SheetView(
             }
             const near = best ? hitTest(best.left + best.width / 2, best.top + best.height / 2, rid) : null;
             if (near) {
-              cs = ME.cellSelectionBetween(rr.body, start, near);
+              cs = ME.cellSelectionBetween(rr.body, from, near);
               const inBest = !!best && ev.clientX >= best.left && ev.clientX <= best.right && ev.clientY >= best.top && ev.clientY <= best.bottom;
-              if (!cs && !inBest && JSON.stringify(near.path) === JSON.stringify(start.path)) {
+              if (!cs && !inBest && JSON.stringify(near.path) === JSON.stringify(from.path)) {
                 // przeciągnięcie z komórki poza jej obszar, ale nadal w tej samej komórce macierzy: zaznaczona jest ta jedna komórka
-                const me = ME.singleCellSelection(rr.body, start);
+                const me = ME.singleCellSelection(rr.body, from);
                 if (me) cs = me;
               }
               if (!cs) {
-                setEdit({ id: rid, target, caret: ME.selectionBetween(start, near) });
+                setEdit({ id: rid, target, caret: ME.selectionBetween(from, near) });
                 return;
               }
             }
           }
         }
-        setEdit({ id: rid, target, caret: cs ?? ME.selectionBetween(start, cur) });
+        setEdit({ id: rid, target, caret: cs ?? ME.selectionBetween(from, cur) });
       },
       () => undefined,
     );
@@ -1065,6 +1125,11 @@ export const SheetView = forwardRef<SheetHandle, Props>(function SheetView(
       if (s.plus) createText(s.plus);
       focusSheet();
     },
+    newMath: () => {
+      const s = st.current;
+      if (s.plus) createMath(s.plus);
+      focusSheet();
+    },
     pageCount: () => geometry(st.current.data, 'page', null, st.current.needPages).pages,
     printHtml: () => {
       const inner = pageRef.current?.querySelector<HTMLElement>('[data-inner]');
@@ -1111,12 +1176,13 @@ export const SheetView = forwardRef<SheetHandle, Props>(function SheetView(
 
   /**
    * Skróty znaków porównania i działań logicznych (jak w Mathcadzie Prime), po kodach klawiszy: Ctrl+= logiczne „równe”,
-   * Ctrl+3 ≠, Ctrl+Shift+7 ∧ (Ctrl+&), Ctrl+Shift+2 ∨ (Ctrl+@), Ctrl+Shift+1 ¬ (Ctrl+!). Tylko w edytowanym wzorze (poza nim Ctrl+= nadal powiększa); Ctrl+9 i Ctrl+0 zostają przy powiększaniu.
+   * Ctrl+3 ≠, Ctrl+Shift+7 ∧ (Ctrl+&), Ctrl+Shift+2 ∨ (Ctrl+@), Ctrl+Shift+1 ¬ (Ctrl+!); programowanie: Ctrl+Shift+} else, Ctrl+; else if, Ctrl+Shift+? also if, Ctrl+] while, Ctrl+Shift+\" for, Ctrl+Shift+{ break, Ctrl+Shift+: continue, Ctrl+\\ return, Ctrl+[ try. Tylko w edytowanym wzorze (poza nim Ctrl+= nadal powiększa); Ctrl+9 i Ctrl+0 zostają przy powiększaniu.
    */
   const relKey = (e: React.KeyboardEvent): string | null => {
     if (e.altKey) return null;
-    if (!e.shiftKey) return e.code === 'Equal' ? ME.KEY_EQ : e.code === 'Digit3' ? '≠' : null;
-    return e.code === 'Digit7' ? '∧' : e.code === 'Digit2' ? '∨' : e.code === 'Digit1' ? '¬' : null;
+    const KW = ME.KEY_KW;
+    if (!e.shiftKey) return ({ Equal: ME.KEY_EQ, Digit3: '≠', Semicolon: KW.elseif, BracketRight: KW.while, Backslash: KW.return, BracketLeft: KW.try } as Record<string, string>)[e.code] ?? null;
+    return ({ Digit7: '∧', Digit2: '∨', Digit1: '¬', BracketRight: KW.else, Slash: KW.alsoif, Quote: KW.for, BracketLeft: KW.break, Semicolon: KW.continue } as Record<string, string>)[e.code] ?? null;
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -1259,6 +1325,7 @@ export const SheetView = forwardRef<SheetHandle, Props>(function SheetView(
             return;
           }
           if (!unit && !e.shiftKey && ME.inMatrix(reg.body, s.edit.caret)) run((ed) => void (moved = ME.matVertical(ed, k === 'ArrowDown' ? 1 : -1)), 'Kursor');
+          if (!unit && !e.shiftKey && !moved && ME.inProg(reg.body, s.edit.caret)) run((ed) => void (moved = ME.moveVertical(ed, k === 'ArrowDown')), 'Kursor');
           if (!moved) leaveEdit(k === 'ArrowDown' ? 'down' : 'up');
           return;
         }
@@ -1283,6 +1350,7 @@ export const SheetView = forwardRef<SheetHandle, Props>(function SheetView(
           stop();
           // Shift+Enter w macierzy: nowy wiersz pod bieżącym
           if (e.shiftKey && !unit && ME.inMatrix(reg.body, s.edit.caret)) run((ed) => ME.typeKey(ed, ME.KEY_ROW));
+          else if (!unit && ME.inProg(reg.body, s.edit.caret)) run((ed) => ME.typeKey(ed, ME.KEY_LINE));
           else leaveEdit('down');
           return;
         case 'Tab':
@@ -1611,7 +1679,7 @@ export const SheetView = forwardRef<SheetHandle, Props>(function SheetView(
     // edytowany wzór: wklejone pola trafiają do niego jako tekst wzoru
     const text = rawText.replace(/[\r\n\t]+/g, ' ').trim();
     if (!text) return;
-    if (internalClip && internalClip.text === text) {
+    if (internalClip && internalClip.text.replace(/[\r\n\t]+/g, ' ').trim() === text) {
       const nodes = ME.cloneNodes(internalClip.nodes);
       run((ed) => ME.insertNodes(ed, nodes), 'Wklej');
     } else {
@@ -1661,6 +1729,44 @@ export const SheetView = forwardRef<SheetHandle, Props>(function SheetView(
       onPaste={onPaste}
       className={`flex-1 min-w-0 min-h-0 overflow-auto bg-[color:var(--h-2a2a2a,#2a2a2a)] outline-none${moving ? ' mdragging' : ''}`}
     >
+      <input
+        ref={kbdRef}
+        data-testid="kbd-proxy"
+        aria-hidden="true"
+        tabIndex={-1}
+        type="text"
+        inputMode="text"
+        autoCapitalize="off"
+        autoCorrect="off"
+        autoComplete="off"
+        spellCheck={false}
+        enterKeyHint="enter"
+        defaultValue="​"
+        style={{ position: 'fixed', left: 0, bottom: 0, width: 1, height: 1, opacity: 0, fontSize: 16, border: 0, padding: 0, pointerEvents: 'none' }}
+        onBeforeInput={(e) => {
+          const t = (e.nativeEvent as InputEvent).inputType;
+          if (t === 'deleteContentBackward') {
+            e.preventDefault();
+            kbdKey('Backspace');
+          } else if (t === 'deleteContentForward') {
+            e.preventDefault();
+            kbdKey('Delete');
+          }
+        }}
+        onInput={(e) => {
+          const el = e.currentTarget;
+          if ((e.nativeEvent as InputEvent).isComposing) return;
+          const v = el.value.replace(/\u200b/g, '');
+          el.value = '\u200b';
+          kbdFeed([...v].map((ch) => (ch === '\n' ? 'Enter' : ch)));
+        }}
+        onCompositionEnd={(e) => {
+          const el = e.currentTarget;
+          const v = el.value.replace(/\u200b/g, '');
+          el.value = '\u200b';
+          kbdFeed([...v]);
+        }}
+      />
       {/* rozmiar przewijanej zawartości = strona w bieżącym powiększeniu + marginesy; wyśrodkowana, gdy mieści się w oknie */}
       <div className="min-w-full w-fit flex justify-center" style={{ padding: SHEET_PAD }}>
         <div

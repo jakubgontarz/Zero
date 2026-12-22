@@ -65,7 +65,7 @@ Testy w przeglądarce (Playwright) nie są w repozytorium – patrz [Testy](#12-
 | `src/components/MathView.tsx`, `src/math.css` | rysowanie wzorów i wyników; atrybuty `data-*` używane przez mysz |
 | `src/components/SheetView.tsx` | strona, plusik, pola, mysz (`hitTest`, `findOp`), klawiatura, schowek, przenoszenie, ramka zaznaczenia, wiele stron |
 | `src/components/ToolOptionsBar.tsx` | pasek: przycisk „Operatory”, zapis liczb, końcowe zera, dokładność, czcionka |
-| `src/components/OperatorsMenu.tsx` | menu „Operatory”: panel z kategoriami (tablica `OPERATOR_GROUPS`) |
+| `src/components/OperatorsMenu.tsx` | menu „Operatory” (`OPERATOR_GROUPS`) i „Programming” (`PROGRAMMING_GROUPS`): ten sam panel z kategoriami |
 | `src/components/StatusBar.tsx` | pozycja kursora (mm), widok strony/szkicu, zoom |
 | `src/components/menus.ts`, `MenuBar.tsx` | budowa menu (Plik, Edycja, Dokument, Widok, Pomoc) |
 | `src/components/FunctionsDialog.tsx`, `MarginsDialog.tsx`, `SheetPropsDialog.tsx`, `SettingsDialog.tsx`, `AboutDialog.tsx` | okna dialogowe (powłoka: `DialogWindow.tsx`, stos okien: `core/dialogStack.ts`) |
@@ -84,6 +84,7 @@ Region    { id, kind:'math'|'text', x, y (px, wielokrotność siatki), body: Mat
             unit: MathNode[]|null,                       // jednostka wyniku wpisana przez użytkownika
             fontSize|precision|notation|zeros: … | null } // null = ustawienie dokumentu
 MathNode  = ch{c} | struct{t: frac|sqrt|paren|sup|sub|idx|det, s: MathNode[][]} | mat{r,c,s: MathNode[][]}
+          | prog{s: MathNode[][], lv: number[]}           // program: linie i ich poziomy (0..12); słowa kluczowe to ch{c:'if'…}
 ```
 
 - Wzór to **ciąg węzłów** (`body`). `ch` to pojedynczy znak (cyfra, litera, `+ - * :=`, `ᵀ`, `!`, `,`, `..`, złamania `↲+ ↲- ↲* ↲/`, porównania `< > ≤ ≥ == ≠`, logiczne `∧ ∨ ¬`; `==` to gruby znak „równe”, stałe `EQ`, `NOT`, `isCmp`, `isLogic` w `Worksheet.ts`);
@@ -221,6 +222,9 @@ kind `'fn'` (prosty krój). Rejestr zasila okno **Pomoc › Funkcje wbudowane…
 
 ## 10. Obsługa programu (opis dla użytkownika)
 
+- **Ekran dotykowy** (`pointer: coarse`): przy edycji wzoru (albo po dotknięciu pustego miejsca) fokus dostaje ukryte pole `kbd-proxy` w `SheetView`, więc otwiera się klawiatura ekranowa. Jego zdarzenia `input`/`beforeinput` są zamieniane na zwykłe zdarzenia `keydown` (Backspace, Delete, znaki), więc cała obsługa klawiatury wzorów działa bez zmian. Pola tekstowe mają własne `textarea`. Test: `tests/e2e/mobile.spec.mjs`.
+- Przycisk **ƒx** (`tool-math`) obok `Aa` zakłada puste pole matematyczne z jednym miejscem na wpisanie (`newMath` → `createMath`) w miejscu plusika.
+
 ### Pola i plusik
 - Klik na arkuszu = plusik (siatka). Pisanie zakłada pole matematyczne, `"` – tekstowe. Enter zatwierdza pole i stawia plusik pod nim, Tab – z prawej;
   strzałki przesuwają plusik; po wyjściu z pola strzałką plusik staje z odpowiedniej strony; plusik wchodzący w pole włącza jego edycję.
@@ -241,6 +245,7 @@ kind `'fn'` (prosty krój). Rejestr zasila okno **Pomoc › Funkcje wbudowane…
 - Ciągi i indeksy: `a, b .. c` wektor; `a .. c` liczby całkowite; `A[i,j]`, `v[0..2]` (numeracja od `ORIGIN`); macierz zagnieżdżona jako element.
   Działania na macierzach: `+ −` (te same wymiary), `·`, `/` przez liczbę, `^-1`, `^n`, `ᵀ`, `|A|`. Zagnieżdżone macierze: `+ − · /` element po elemencie.
 - **Funkcje użytkownika** `f(x, y) := …`; nazwa przed nawiasem to wywołanie, jeśli funkcja istnieje, inaczej mnożenie (`a(2+1)`; `2(3)` to zawsze mnożenie).
+- **Programowanie** (przycisk Programming): węzeł `prog {s, lv}` – linie (`s`) i poziomy (`lv`, pierwsza linia zawsze 0). Słowa kluczowe (`if elseif alsoif else while for break continue return try onerror`), `←` i `∈` to zwykłe węzły `ch` (słowo kluczowe stoi na początku linii) i **operatory** edytora: zaznaczane (tryb op, pulsują), zamieniane klawiszem na inne słowo kluczowe, kasowane. Lewa kreska programu to też operator (Backspace usuwa cały program). Linia otwierająca blok (`if`, `while`, `for`, `try`, `on error`…) dostaje pustą linię o poziom głębiej; `for` dostaje `∈`, `try` dodaje `on error`. Enter w programie dodaje linię (`KEY_LINE`), `]` – program / linię (`KEY_PROG`), `{` – `←`, `}` – `if`. Skróty Ctrl+… patrz `relKey` w `SheetView` i `docs/FUNKCJE.md`. Program zaczyna się od **jednej** linii (`]`); Enter dodaje linię pod bieżącą, a na początku niepustej linii – **przed** nią. Z lewej każdy blok ma podwójną kreskę z wcięciem (`.mprb`, klikalna: zaznacza blok `Caret.blk`, pulsuje biało-niebiesko; sekwencja strzałek →: kursor przed kreską → kreska zaznaczona → wnętrze bloku (też z zaznaczonego `else`); ← idzie w drugą stronę; Backspace/Delete na zaznaczonej kresce czyści blok do jednej pustej linii). Z prawej szare kreski (`.mprgb`, zawsze widoczne): pierwsza obejmuje cały program (od 2 linii), następne – instrukcje zajmujące ≥2 linie (`progBars`: if z else if/also if/else, while, for, try z on error), nigdy niebieskie. Za kreskami są **szczeliny** (`.mprs`) – pozycje kursora (`Caret.lvl` = numer kreski, kursor zajmuje całą wysokość instrukcji): klik albo → z **ostatniej** linii instrukcji (z pozostałych → następna linia), ← wraca. Enter lub wpisanie czegokolwiek w szczelinie tworzy linię na poziomie instrukcji tuż za nią (pusta linia tylko zmienia poziom – `setLevel`). Wysoki kursor stoi też przed instrukcją wielolinijkową (początek linii `if/for/while/…`). Nie ma szarego zaznaczenia obszaru; zaznaczone linie to jeden jasnoniebieski prostokąt (od najpłytszego poziomu zaznaczenia do szarych kresek), a zakres rozszerza się poziomami: zaznaczenie sięgające poza blok instrukcji obejmuje też tę instrukcję (`progLineSpan`), else/else if zawsze z całą instrukcją. Przeciąganie można zacząć od symbolu działania (zaznaczenie zaczyna się przed nim lub za nim). Kopiowanie linii zachowuje układ (wklejany jest mniejszy program); prawdziwe zaznaczenie to jasnoniebieskie podświetlenie linii przeciągnięte myszą (`Caret.lines`, `lineSelectionBetween`): Delete/Backspace usuwa je razem z blokami, kopiowanie daje mniejszy program, wpisanie znaku je zastępuje. Wysoki kursor przed instrukcją jest jedną linią pionową przy lewej kresce instrukcji. Dolna linia instrukcji jest z nią związana: nie da się jej usunąć ani wyprowadzić z bloku, a usunięcie instrukcji usuwa też blok (`removeOpener`); `∈` jest częścią `for`; `else`, `break`, `continue`, `try`, `on error` nie mają miejsca z prawej strony (kursor za nimi zamienia się w zaznaczenie słowa, → z zaznaczonego `else` wchodzi do jego wnętrza). Silnik: `parseProg`/`runProg` w `MathEval.ts` (zmienne lokalne w kopii środowiska, limit 1 000 000 kroków, `for` po macierzy kolumnami).
 - **Porównania i logika** (menu Operatory › Porównania): `<` `>`; `≤` `≥` powstają przez `=` zaraz po `<` / `>` (także na zaznaczonym znaku); gruby `=` (logiczne „równe”) to `Ctrl+=`
   (tylko w edytowanym wzorze; poza nim `Ctrl+=` nadal powiększa), `≠` `Ctrl+3` (w przeglądarce Chrome zajmuje je przełączanie kart, w Tauri działa), `∧` `Ctrl+Shift+7`, `∨` `Ctrl+Shift+2`,
   `¬` `Ctrl+Shift+1`. Prawda to 1, fałsz 0: `1<2=` daje 1. Niezerowa wartość jest prawdą. Priorytet od najsłabszego: `∨`, `∧`, `¬`, porównania, `+ −`, reszta;
@@ -298,7 +303,7 @@ historia zostają w `Worksheet.ts`, interfejs nie powinien znać logiki oblicze�
   albo globalnie – `lib.mjs::loadPlaywright()` szuka obu. Specyfikacje `*.spec.mjs`: `editing` (pisanie, undo, zaznaczanie), `symbols` (klik w operatory,
   nawiasy, kreski ułamka, pierwiastki, `:=`, `!`, konwersje klawiszami), `matrices`, `numbers` (notacje, zera, zakres: dokument/zaznaczone/edytowane, reset),
   `units`, `document` (widoki, siatka, marginesy, zoom, dokładanie stron), `dialogs` (funkcje, o programie, ustawienia, wyszukiwarka poleceń, właściwości,
-  paski), `files` (Equation Break, schowek, cofanie, karty, pytanie o niezapisane zmiany), `operators` (menu Operatory, porównania i logika, skróty), `fixes` (regresje: stopień pierwiastka, kursor po cofnięciu, podgląd przeciągania między stronami). Pomocnicy `lib.mjs`: `newSheetPage`, `sheetBox`, `clickTool` (klika przycisk w menu Operatory), `typeField`
+  paski), `files` (Equation Break, schowek, cofanie, karty, pytanie o niezapisane zmiany), `operators` (menu Operatory, porównania i logika, skróty), `programming` (menu Programming, Enter, poziomy, skróty), `fixes` (regresje: stopień pierwiastka, kursor po cofnięciu, podgląd przeciągania między stronami). Pomocnicy `lib.mjs`: `newSheetPage`, `sheetBox`, `clickTool` (klika przycisk w menu Operatory), `typeField`
   (`>` = →, `\t` Tab, `\n` Enter), `typeKeys`, `deselect`, `regionTexts`, `clickCenter`.
   Wzorzec do nowych: Ctrl+N, `[data-testid=sheet-page]` → `boundingBox`, klik w arkusz = plusik, Escape zatwierdza i zostawia pole zaznaczone (stąd zakres paska
   opcji), klik w pustym miejscu odznacza. Pozycje menu Widok (`keepOpen`) nie zamykają menu. Wysokość arkusza rośnie, gdy plusik zejdzie na nową stronę
@@ -321,6 +326,7 @@ historia zostają w `Worksheet.ts`, interfejs nie powinien znać logiki oblicze�
 - Funkcje tylko rzeczywiste: `max, min, median, stdev, var, prod, sort, csort, rsort, rank, rref, mod, floor, ceil, round, trunc, sign, root, linterp…`.
 - `eigenvals/eigenvecs`: przy powtarzających się wartościach własnych macierzy niesymetrycznej wektory mogą różnić się od Mathcada (dowolność bazy).
 - Macierze zagnieżdżone: bez odwracania i wyznacznika. Zakres macierzy ≤ 40×40 w edytorze (`MAT_MAX`).
+- Programowanie: `break`/`continue` poza pętlą i `else` bez `if` dają błąd; skróty Ctrl+… programowania pochodzą z listy skrótów Mathcad Prime i działają wyłącznie w edytowanym wzorze.
 - Menu Operatory ma wyszarzone pozycje bez działania (rachunek różniczkowy, `∈`, `⊕`, `÷` w linii, `%`, iloczyn wektorowy, norma itd.). Ctrl+9/Ctrl+0 (`≤`/`≥` w Mathcadzie) zostają przy powiększaniu.
 
 

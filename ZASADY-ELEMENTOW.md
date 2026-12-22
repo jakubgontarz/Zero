@@ -46,3 +46,5 @@ Brak któregokolwiek = element jest niedokończony. Przy każdej prośbie o nowy
 - Opis w `README.md` (składnia, przykład, ograniczenia).
 - Test logiki (`npx tsx`, wzorem `/tmp/t/mtNN.ts` – budowa ciała przez `ME.typeKey`, obliczenie `evalSheet`) i test w przeglądarce (Playwright): wpisanie, kliknięcie symbolu (liczba elementów `.mopedit`), zamiana klawiszem, obliczenie, zapis/odczyt pliku.
 - `npx tsc --noEmit` i `npx vite build` bez błędów.
+- Słowa kluczowe programowania, `←` i `∈` są operatorami (`isProgCh`): `isOp`, `isStrongOp`, `isEditOp`; słowa kluczowe są przedrostkowe (`isUnary`), a miejsce na operand mają tylko `KW_EXPR`. Blok `prog` jest elementem z symbolem (lewa kreska, `opFirst`) – poruszanie się po liniach jak po komórkach macierzy, Backspace na pustej linii usuwa linię, a w pustym programie – program.
+- Zaznaczenie w programie: jasnoniebieskie (`Caret.lines`), bez szarego obszaru; szare kreski po prawej nigdy nie zmieniają koloru; podwójna kreska bloku ma 3 stany strzałek (przed kreską → zaznaczona, pulsuje biało-niebiesko → wnętrze).

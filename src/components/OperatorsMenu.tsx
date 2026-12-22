@@ -5,8 +5,8 @@
 
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Brackets, ChevronDown, Radical } from 'lucide-react';
-import { KEY_BRK, KEY_EQ, KEY_MATRIX, KEY_TR } from '../core/MathEdit.ts';
+import { Brackets, ChevronDown, Code2, Radical } from 'lucide-react';
+import { KEY_BRK, KEY_EQ, KEY_KW, KEY_MATRIX, KEY_PROG, KEY_TR } from '../core/MathEdit.ts';
 
 /**
  * Menu „Operatory” (jak w Mathcad Prime): wszystkie znaki działań w jednym rozwijanym panelu z kategoriami.
@@ -137,6 +137,29 @@ export const OPERATOR_GROUPS: Group[] = [
   },
 ];
 
+const KB = (c: React.ReactNode) => <b className="font-[Segoe_UI,Arial,sans-serif] text-[12px]">{c}</b>;
+/** Menu „Programming” (jak w Mathcad Prime): operatory programowania. Wszystkie są operatorami edytora (zaznaczalne, zamieniane klawiszem, kasowane). */
+export const PROGRAMMING_GROUPS: Group[] = [
+  {
+    name: 'Programowanie',
+    items: [
+      { keys: [KEY_PROG], label: '‖', title: 'Dodaj linię / program (]; Enter dodaje linię w programie)', id: 'prog' },
+      { keys: ['{'], label: '←', title: 'Przypisanie lokalne ({)', id: 'prog-assign' },
+      { keys: [KEY_KW.if], label: KB('if'), title: 'if – warunek (})', id: 'prog-if' },
+      { keys: [KEY_KW.else], label: KB('else'), title: 'else – w przeciwnym razie (Ctrl+Shift+})', id: 'prog-else' },
+      { keys: [KEY_KW.elseif], label: KB('else if'), title: 'else if – kolejny warunek (Ctrl+;)', id: 'prog-elseif' },
+      { keys: [KEY_KW.alsoif], label: KB('also if'), title: 'also if – warunek niezależny od poprzednich (Ctrl+Shift+?)', id: 'prog-alsoif' },
+      { keys: [KEY_KW.while], label: KB('while'), title: 'while – pętla z warunkiem (Ctrl+])', id: 'prog-while' },
+      { keys: [KEY_KW.for], label: KB('for'), title: 'for – pętla po zakresie lub wektorze (Ctrl+Shift+")', id: 'prog-for' },
+      { keys: [KEY_KW.break], label: KB('break'), title: 'break – przerwij pętlę (Ctrl+Shift+{)', id: 'prog-break' },
+      { keys: [KEY_KW.continue], label: KB('continue'), title: 'continue – następny obieg pętli (Ctrl+Shift+:)', id: 'prog-continue' },
+      { keys: [KEY_KW.return], label: KB('return'), title: 'return – zwróć wartość (Ctrl+\\)', id: 'prog-return' },
+      { keys: [KEY_KW.try], label: KB('try'), title: 'try – obsługa błędów (Ctrl+[)', id: 'prog-try' },
+      { keys: [KEY_KW.onerror], label: KB('on error'), title: 'on error – gdy w try wystąpi błąd', id: 'prog-onerror' },
+    ],
+  },
+];
+
 const ITEM =
   'h-7 min-w-[44px] px-1.5 rounded flex items-center justify-center text-[14px] leading-none border border-transparent text-[color:var(--h-eeeeee,#eeeeee)] font-[Cambria_Math,STIX_Two_Math,Cambria,serif]';
 
@@ -144,9 +167,15 @@ interface Props {
   /** wstawia klawisz do edytowanego wzoru (albo zakłada pole w miejscu plusika) */
   onInsert: (key: string) => void;
   btnClass: string;
+  /** grupy pozycji (domyślnie operatory), identyfikator do `data-testid` i opis przycisku */
+  groups?: Group[];
+  id?: string;
+  label?: string;
+  hint?: string;
+  cols?: number;
 }
 
-export const OperatorsMenu: React.FC<Props> = ({ onInsert, btnClass }) => {
+export const OperatorsMenu: React.FC<Props> = ({ onInsert, btnClass, groups = OPERATOR_GROUPS, id = 'operators', label = 'Operatory', hint = 'Operatory – znaki działań, porównań i struktur', cols = 5 }) => {
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState<{ left: number; top: number; maxH: number } | null>(null);
   const btn = useRef<HTMLButtonElement>(null);
@@ -201,15 +230,15 @@ export const OperatorsMenu: React.FC<Props> = ({ onInsert, btnClass }) => {
       <button
         ref={btn}
         type="button"
-        data-testid="tool-operators"
+        data-testid={`tool-${id}`}
         aria-haspopup="menu"
         aria-expanded={open}
-        title="Operatory – znaki działań, porównań i struktur"
+        title={hint}
         className={`${btnClass} gap-1 !px-2 ${open ? '!border-[color:var(--h-007acc,#007acc)]' : ''}`}
         onClick={() => setOpen((o) => !o)}
       >
-        <Radical size={14} />
-        <span className="text-[12px]">Operatory</span>
+        {id === 'operators' ? <Radical size={14} /> : <Code2 size={14} />}
+        <span className="text-[12px]">{label}</span>
         <ChevronDown size={11} className="opacity-70" />
       </button>
       {open &&
@@ -217,16 +246,16 @@ export const OperatorsMenu: React.FC<Props> = ({ onInsert, btnClass }) => {
         createPortal(
           <div
             ref={panel}
-            data-testid="operators-panel"
+            data-testid={`${id}-panel`}
             role="menu"
             onMouseDown={(e) => e.preventDefault()}
             className="fixed overflow-y-auto rounded border border-[color:var(--h-007acc,#007acc)] bg-[color:var(--h-1e1e1e,#1e1e1e)] shadow-[0_6px_18px_rgba(0,0,0,0.45)] text-xs"
             style={{ left: pos.left, top: pos.top, maxHeight: pos.maxH, width: 284, zIndex: 2147483000 }}
           >
-            {OPERATOR_GROUPS.map((g) => (
-              <div key={g.name} data-testid={`operators-group-${g.name}`}>
+            {groups.map((g) => (
+              <div key={g.name} data-testid={`${id}-group-${g.name}`}>
                 <div className="px-2 py-1 text-[11px] font-semibold text-[color:var(--h-9a9a9a,#9a9a9a)] bg-[color:var(--h-2b2b2b,#2b2b2b)]">{g.name}</div>
-                <div className="grid grid-cols-5 gap-0.5 p-1">
+                <div className="grid gap-0.5 p-1" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
                   {g.items.map((it, i) => (
                     <button
                       key={i}
